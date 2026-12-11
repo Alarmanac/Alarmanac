@@ -1,3 +1,9 @@
 <resources>
-    <string name="app_name">Alarmanac</string>
+    <string name="app_name" translatable="false">Alarmanac</string>
+
+    <!-- Alarm list screen -->
+    <string name="alarm_list_title">Alarms</string>
+    <string name="alarm_list_empty">No alarms</string>
+    <string name="alarm_list_empty_hint">Tap the + button to add an alarm.</string>
+    <string name="action_add_alarm">Add alarm</string>
 </resources>
