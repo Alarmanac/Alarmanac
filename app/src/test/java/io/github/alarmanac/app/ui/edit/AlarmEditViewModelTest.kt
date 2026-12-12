@@ -1,0 +1,106 @@
+package io.github.alarmanac.app.ui.edit
+
+import io.github.alarmanac.app.data.Alarm
+import io.github.alarmanac.app.data.FakeAlarmRepository
+import io.github.alarmanac.app.data.NEW_ALARM_ID
+import io.github.alarmanac.app.ui.MainDispatcherRule
+import java.time.DayOfWeek.MONDAY
+import java.time.DayOfWeek.TUESDAY
+import kotlinx.coroutines.test.runTest
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+
+class AlarmEditViewModelTest {
+
+    @get:Rule
+    val mainDispatcherRule = MainDispatcherRule()
+
+    private val existing = Alarm(
+        id = 3,
+        hour = 6,
+        minute = 15,
+        repeatDays = setOf(MONDAY),
+        enabled = false,
+        label = "Run",
+        readBriefing = true,
+        snoozedUntil = 123L,
+    )
+
+    @Test
+    fun newAlarm_startsWithDefaults() {
+        val state = AlarmEditViewModel(FakeAlarmRepository(), NEW_ALARM_ID).uiState.value
+        assertFalse(state.isLoading)
+        assertTrue(state.isNew)
+        assertEquals(DEFAULT_HOUR, state.hour)
+        assertEquals(0, state.minute)
+    }
+
+    @Test
+    fun existingAlarm_isLoaded() {
+        val state = AlarmEditViewModel(FakeAlarmRepository(listOf(existing)), existing.id).uiState.value
+        assertFalse(state.isNew)
+        assertEquals(6, state.hour)
+        assertEquals(15, state.minute)
+        assertEquals(setOf(MONDAY), state.repeatDays)
+        assertEquals("Run", state.label)
+        assertTrue(state.readBriefing)
+    }
+
+    @Test
+    fun missingAlarm_finishesImmediately() {
+        val state = AlarmEditViewModel(FakeAlarmRepository(), 99).uiState.value
+        assertTrue(state.isFinished)
+    }
+
+    @Test
+    fun toggleDay_addsAndRemoves() {
+        val viewModel = AlarmEditViewModel(FakeAlarmRepository(), NEW_ALARM_ID)
+        viewModel.toggleDay(MONDAY)
+        viewModel.toggleDay(TUESDAY)
+        viewModel.toggleDay(MONDAY)
+        assertEquals(setOf(TUESDAY), viewModel.uiState.value.repeatDays)
+    }
+
+    @Test
+    fun save_newAlarm_insertsEnabledAlarmAndFinishes() = runTest {
+        val repository = FakeAlarmRepository()
+        val viewModel = AlarmEditViewModel(repository, NEW_ALARM_ID)
+        viewModel.setTime(21, 45)
+        viewModel.setLabel("  Bed  ")
+        viewModel.setReadBriefing(true)
+
+        viewModel.save()
+
+        val saved = repository.alarms.value.single()
+        assertEquals(Alarm(id = saved.id, hour = 21, minute = 45, label = "Bed", readBriefing = true), saved)
+        assertTrue(viewModel.uiState.value.isFinished)
+    }
+
+    @Test
+    fun save_existingAlarm_updatesItEnablesItAndClearsSnooze() = runTest {
+        val repository = FakeAlarmRepository(listOf(existing))
+        val viewModel = AlarmEditViewModel(repository, existing.id)
+        viewModel.setTime(7, 0)
+
+        viewModel.save()
+
+        val saved = repository.get(existing.id)!!
+        assertEquals(existing.copy(hour = 7, minute = 0, enabled = true, snoozedUntil = null), saved)
+        assertEquals(1, repository.alarms.value.size)
+    }
+
+    @Test
+    fun delete_removesAlarmAndFinishes() = runTest {
+        val repository = FakeAlarmRepository(listOf(existing))
+        val viewModel = AlarmEditViewModel(repository, existing.id)
+
+        viewModel.delete()
+
+        assertNull(repository.get(existing.id))
+        assertTrue(viewModel.uiState.value.isFinished)
+    }
+}

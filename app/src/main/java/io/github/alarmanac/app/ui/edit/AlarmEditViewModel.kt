@@ -1,0 +1,114 @@
+package io.github.alarmanac.app.ui.edit
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
+import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import io.github.alarmanac.app.AlarmanacApplication
+import io.github.alarmanac.app.data.Alarm
+import io.github.alarmanac.app.data.AlarmRepository
+import io.github.alarmanac.app.data.NEW_ALARM_ID
+import java.time.DayOfWeek
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+
+data class AlarmEditUiState(
+    val isLoading: Boolean = true,
+    val isNew: Boolean = true,
+    val hour: Int = DEFAULT_HOUR,
+    val minute: Int = 0,
+    val repeatDays: Set<DayOfWeek> = emptySet(),
+    val label: String = "",
+    val readBriefing: Boolean = false,
+    /** True once the alarm was saved or deleted, or could not be found: the screen should close. */
+    val isFinished: Boolean = false,
+)
+
+/** Time shown when creating a new alarm. */
+const val DEFAULT_HOUR = 7
+
+/**
+ * Holds the form state for creating ([NEW_ALARM_ID]) or editing one alarm.
+ */
+class AlarmEditViewModel(
+    private val repository: AlarmRepository,
+    private val alarmId: Long,
+) : ViewModel() {
+
+    private val _uiState = MutableStateFlow(AlarmEditUiState())
+    val uiState: StateFlow<AlarmEditUiState> = _uiState.asStateFlow()
+
+    init {
+        if (alarmId == NEW_ALARM_ID) {
+            _uiState.update { it.copy(isLoading = false) }
+        } else {
+            viewModelScope.launch {
+                val alarm = repository.get(alarmId)
+                _uiState.value = alarm?.toUiState() ?: AlarmEditUiState(isLoading = false, isFinished = true)
+            }
+        }
+    }
+
+    fun setTime(hour: Int, minute: Int) = _uiState.update { it.copy(hour = hour, minute = minute) }
+
+    fun toggleDay(day: DayOfWeek) = _uiState.update {
+        it.copy(repeatDays = if (day in it.repeatDays) it.repeatDays - day else it.repeatDays + day)
+    }
+
+    fun setLabel(label: String) = _uiState.update { it.copy(label = label) }
+
+    fun setReadBriefing(enabled: Boolean) = _uiState.update { it.copy(readBriefing = enabled) }
+
+    /** Saves the alarm. Saving always enables it and clears any pending snooze. */
+    fun save() {
+        val state = _uiState.value
+        if (state.isLoading || state.isFinished) return
+        viewModelScope.launch {
+            repository.save(
+                Alarm(
+                    id = alarmId,
+                    hour = state.hour,
+                    minute = state.minute,
+                    repeatDays = state.repeatDays,
+                    enabled = true,
+                    label = state.label.trim(),
+                    readBriefing = state.readBriefing,
+                    snoozedUntil = null,
+                ),
+            )
+            _uiState.update { it.copy(isFinished = true) }
+        }
+    }
+
+    fun delete() {
+        if (alarmId == NEW_ALARM_ID || _uiState.value.isFinished) return
+        viewModelScope.launch {
+            repository.delete(alarmId)
+            _uiState.update { it.copy(isFinished = true) }
+        }
+    }
+
+    private fun Alarm.toUiState() = AlarmEditUiState(
+        isLoading = false,
+        isNew = false,
+        hour = hour,
+        minute = minute,
+        repeatDays = repeatDays,
+        label = label,
+        readBriefing = readBriefing,
+    )
+
+    companion object {
+        fun factory(alarmId: Long): ViewModelProvider.Factory = viewModelFactory {
+            initializer {
+                val app = this[APPLICATION_KEY] as AlarmanacApplication
+                AlarmEditViewModel(app.alarmRepository, alarmId)
+            }
+        }
+    }
+}

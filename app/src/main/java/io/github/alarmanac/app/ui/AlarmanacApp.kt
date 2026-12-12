@@ -1,0 +1,66 @@
+package io.github.alarmanac.app.ui
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import io.github.alarmanac.app.data.NEW_ALARM_ID
+import io.github.alarmanac.app.ui.edit.AlarmEditScreen
+import io.github.alarmanac.app.ui.edit.AlarmEditViewModel
+import io.github.alarmanac.app.ui.list.AlarmListScreen
+import io.github.alarmanac.app.ui.list.AlarmListViewModel
+
+/**
+ * Root composable. Switches between the list and the edit screen with plain state
+ * instead of a navigation library (two screens only, see docs/MVP_PLAN.md).
+ */
+@Composable
+fun AlarmanacApp() {
+    // Id of the alarm being edited (NEW_ALARM_ID for a new one), or null when showing the list.
+    var editingId by rememberSaveable { mutableStateOf<Long?>(null) }
+    // Incremented each time the edit screen opens, so every edit session gets a fresh
+    // ViewModel (which still survives screen rotation). Finished sessions keep a small
+    // idle ViewModel until the activity is destroyed; acceptable for the MVP.
+    var editSession by rememberSaveable { mutableIntStateOf(0) }
+
+    fun openEditor(id: Long) {
+        editSession++
+        editingId = id
+    }
+
+    val id = editingId
+    if (id == null) {
+        val listViewModel: AlarmListViewModel = viewModel(factory = AlarmListViewModel.Factory)
+        val uiState by listViewModel.uiState.collectAsStateWithLifecycle()
+        AlarmListScreen(
+            uiState = uiState,
+            onAddAlarm = { openEditor(NEW_ALARM_ID) },
+            onAlarmClick = ::openEditor,
+            onEnabledChange = listViewModel::setEnabled,
+        )
+    } else {
+        val editViewModel: AlarmEditViewModel = viewModel(
+            key = "edit-$editSession",
+            factory = AlarmEditViewModel.factory(id),
+        )
+        val uiState by editViewModel.uiState.collectAsStateWithLifecycle()
+        LaunchedEffect(uiState.isFinished) {
+            if (uiState.isFinished) editingId = null
+        }
+        AlarmEditScreen(
+            uiState = uiState,
+            onTimeChange = editViewModel::setTime,
+            onToggleDay = editViewModel::toggleDay,
+            onLabelChange = editViewModel::setLabel,
+            onReadBriefingChange = editViewModel::setReadBriefing,
+            onSave = editViewModel::save,
+            onDelete = editViewModel::delete,
+            onBack = { editingId = null },
+        )
+    }
+}

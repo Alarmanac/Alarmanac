@@ -6,4 +6,23 @@
     <string name="alarm_list_empty">No alarms</string>
     <string name="alarm_list_empty_hint">Tap the + button to add an alarm.</string>
     <string name="action_add_alarm">Add alarm</string>
+    <!-- Accessibility label of the on/off switch of one alarm. %1$s: the alarm time, e.g. 7:30. -->
+    <string name="alarm_enabled_switch">Alarm at %1$s</string>
+
+    <!-- Repeat summary shown under the alarm time -->
+    <string name="repeat_once">Once</string>
+    <string name="repeat_every_day">Every day</string>
+    <string name="repeat_weekdays">Weekdays</string>
+    <string name="repeat_weekends">Weekends</string>
+
+    <!-- Alarm edit screen -->
+    <string name="alarm_edit_title_new">New alarm</string>
+    <string name="alarm_edit_title">Edit alarm</string>
+    <string name="alarm_repeat">Repeat</string>
+    <string name="alarm_label">Label</string>
+    <string name="alarm_read_briefing">Read today\'s events</string>
+    <string name="alarm_read_briefing_summary">After you turn off the alarm</string>
+    <string name="action_back">Back</string>
+    <string name="action_save">Save</string>
+    <string name="action_delete">Delete</string>
 </resources>
