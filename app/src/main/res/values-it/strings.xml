@@ -24,8 +24,12 @@
     <string name="action_delete">Elimina</string>
 
     <!-- Notifications -->
-    <string name="notification_channel_alarms">Sveglie</string>
+    <string name="notification_channel_ringing">Sveglie che suonano</string>
     <string name="notification_alarm_title">Sveglia</string>
+
+    <!-- Ring screen and ringing notification -->
+    <string name="ring_dismiss">Spegni</string>
+    <string name="ring_snooze">Posponi</string>
     <string name="notification_permission_title">Consenti le notifiche</string>
     <string name="notification_permission_text">Alarmanac usa una notifica per avvisarti quando suona una sveglia. Senza, le sveglie potrebbero non essere visibili.</string>
     <string name="action_continue">Continua</string>

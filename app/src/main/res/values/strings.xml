@@ -27,8 +27,12 @@
     <string name="action_delete">Delete</string>
 
     <!-- Notifications -->
-    <string name="notification_channel_alarms">Alarms</string>
+    <string name="notification_channel_ringing">Ringing alarms</string>
     <string name="notification_alarm_title">Alarm</string>
+
+    <!-- Ring screen and ringing notification -->
+    <string name="ring_dismiss">Dismiss</string>
+    <string name="ring_snooze">Snooze</string>
     <string name="notification_permission_title">Allow notifications</string>
     <string name="notification_permission_text">Alarmanac uses a notification to alert you when an alarm goes off. Without it, alarms may not be visible.</string>
     <string name="action_continue">Continue</string>

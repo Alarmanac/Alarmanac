@@ -19,6 +19,6 @@ class AlarmanacApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        AlarmNotifications.createChannel(this)
+        AlarmNotifications.createChannels(this)
     }
 }

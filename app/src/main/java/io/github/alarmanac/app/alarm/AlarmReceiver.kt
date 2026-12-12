@@ -8,8 +8,8 @@ import androidx.core.net.toUri
 /**
  * Receives the system alarm when an alarm fires.
  *
- * For now (MVP step 4) it only posts a notification; ringing with sound and the
- * ring screen come in step 5.
+ * Hands over to [AlarmService] at once: starting a foreground service from the
+ * background is allowed here because the broadcast comes from an exact alarm.
  */
 class AlarmReceiver : BroadcastReceiver() {
 
@@ -17,7 +17,7 @@ class AlarmReceiver : BroadcastReceiver() {
         if (intent.action != ACTION_FIRE) return
         val alarmId = intent.getLongExtra(EXTRA_ALARM_ID, -1L)
         if (alarmId < 0) return
-        AlarmNotifications.showFired(context, alarmId)
+        context.startForegroundService(AlarmService.ringIntent(context, alarmId))
     }
 
     companion object {
