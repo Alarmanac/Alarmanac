@@ -39,7 +39,7 @@
     <string name="action_not_now">Not now</string>
 
     <!-- Banners on the alarm list when a setting blocks reliable alarms -->
-    <string name="issue_notifications">Notifications are off for Alarmanac. Alarms will ring, but no ring screen or Dismiss button will appear.</string>
+    <string name="issue_notifications">Notifications are off for Alarmanac. Alarms will ring, but to stop them you will have to open Alarmanac.</string>
     <string name="issue_full_screen">Full-screen alarms are off. Alarms will appear only as a notification instead of covering the screen.</string>
     <string name="issue_exact_alarms">"The \"Alarms &amp; reminders\" permission is off. Alarms will not ring on time."</string>
     <string name="issue_open_settings">Open settings</string>

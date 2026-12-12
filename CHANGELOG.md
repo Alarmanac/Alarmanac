@@ -17,4 +17,6 @@ project uses [Semantic Versioning](https://semver.org/).
 - Alarms scheduled again after a reboot, clock or time-zone change and app update.
 - Warnings on the alarm list when notifications, full-screen alarms or exact alarms
   are not allowed.
+- With notifications blocked, opening Alarmanac while an alarm rings shows the ring
+  screen, so the alarm can always be dismissed.
 - English and Italian translations.
