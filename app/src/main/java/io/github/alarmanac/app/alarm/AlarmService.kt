@@ -48,6 +48,7 @@ class AlarmService : Service() {
     private var player: MediaPlayer? = null
     private var wakeLock: PowerManager.WakeLock? = null
     private var timeoutJob: Job? = null
+    private val audioFocus by lazy { AlarmAudioFocus(this) }
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -125,6 +126,7 @@ class AlarmService : Service() {
     }
 
     private fun startOutput() {
+        audioFocus.acquire()
         player = createPlayer()
         if (player == null) Log.w(TAG, "No alarm sound available; vibrating only")
         val vibrator = getSystemService(VibratorManager::class.java).defaultVibrator
@@ -178,12 +180,14 @@ class AlarmService : Service() {
     }
 
     private fun stopService() {
+        audioFocus.release()
         ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
         stopSelf()
     }
 
     override fun onDestroy() {
         stopOutput()
+        audioFocus.release()
         timeoutJob?.cancel()
         scope.cancel()
         RingingAlarm.set(null)
