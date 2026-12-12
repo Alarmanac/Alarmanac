@@ -13,12 +13,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
@@ -39,6 +41,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import io.github.alarmanac.app.BuildConfig
 import io.github.alarmanac.app.R
 import io.github.alarmanac.app.ui.dayName
 import io.github.alarmanac.app.ui.firstDayOfWeek
@@ -63,8 +66,23 @@ fun AlarmEditScreen(
     onDelete: () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
+    onPreviewBriefing: () -> Unit = {},
+    onClosePreview: () -> Unit = {},
 ) {
     BackHandler(onBack = onBack)
+
+    if (uiState.showBriefingPreview) {
+        AlertDialog(
+            onDismissRequest = onClosePreview,
+            title = { Text(stringResource(R.string.briefing_preview)) },
+            text = {
+                Text(uiState.briefingPreview ?: stringResource(R.string.briefing_preview_no_access))
+            },
+            confirmButton = {
+                TextButton(onClick = onClosePreview) { Text(stringResource(R.string.action_ok)) }
+            },
+        )
+    }
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -95,6 +113,7 @@ fun AlarmEditScreen(
             onToggleDay = onToggleDay,
             onLabelChange = onLabelChange,
             onReadBriefingChange = onReadBriefingChange,
+            onPreviewBriefing = onPreviewBriefing,
             onSave = onSave,
             onDelete = onDelete,
             modifier = Modifier
@@ -112,6 +131,7 @@ private fun AlarmEditForm(
     onToggleDay: (DayOfWeek) -> Unit,
     onLabelChange: (String) -> Unit,
     onReadBriefingChange: (Boolean) -> Unit,
+    onPreviewBriefing: () -> Unit,
     onSave: () -> Unit,
     onDelete: () -> Unit,
     modifier: Modifier = Modifier,
@@ -168,6 +188,11 @@ private fun AlarmEditForm(
                 )
             }
             Switch(checked = uiState.readBriefing, onCheckedChange = onReadBriefingChange)
+        }
+
+        // Lets developers check the text without waiting for an alarm.
+        if (BuildConfig.DEBUG && uiState.readBriefing) {
+            OutlinedButton(onClick = onPreviewBriefing) { Text(stringResource(R.string.briefing_preview)) }
         }
 
         Row(

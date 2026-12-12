@@ -5,6 +5,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
@@ -38,6 +39,10 @@ fun AlarmanacApp() {
 
     // Asked when an alarm is enabled or saved (saving always enables it).
     val requestNotificationPermission = rememberNotificationPermissionRequest()
+
+    // Set by the edit screen while it is shown; receives the calendar permission result.
+    var onCalendarResult by remember { mutableStateOf<(Boolean) -> Unit>({}) }
+    val requestCalendarPermission = rememberCalendarPermissionRequest { granted -> onCalendarResult(granted) }
 
     val id = editingId
     if (id == null) {
@@ -75,7 +80,17 @@ fun AlarmanacApp() {
             onTimeChange = editViewModel::setTime,
             onToggleDay = editViewModel::toggleDay,
             onLabelChange = editViewModel::setLabel,
-            onReadBriefingChange = editViewModel::setReadBriefing,
+            onReadBriefingChange = { enabled ->
+                if (enabled) {
+                    // The switch turns on only once calendar access is allowed.
+                    onCalendarResult = editViewModel::setReadBriefing
+                    requestCalendarPermission()
+                } else {
+                    editViewModel.setReadBriefing(false)
+                }
+            },
+            onPreviewBriefing = editViewModel::previewBriefing,
+            onClosePreview = editViewModel::closeBriefingPreview,
             onSave = {
                 requestNotificationPermission()
                 editViewModel.save()

@@ -40,4 +40,37 @@
     <string name="issue_full_screen">Le sveglie a schermo intero sono disattivate. Le sveglie compariranno solo come notifica.</string>
     <string name="issue_exact_alarms">"Il permesso \"Sveglie e promemoria\" è disattivato. Le sveglie non suoneranno in orario."</string>
     <string name="issue_open_settings">Apri impostazioni</string>
+
+    <!-- Spoken briefing of today's calendar events -->
+    <string name="briefing_greeting_morning">Buongiorno.</string>
+    <string name="briefing_greeting_afternoon">Buon pomeriggio.</string>
+    <string name="briefing_greeting_evening">Buonasera.</string>
+    <string name="briefing_no_events">Oggi non hai impegni.</string>
+    <plurals name="briefing_event_count">
+        <item quantity="one">Oggi hai %d impegno.</item>
+        <item quantity="many">Oggi hai %d impegni.</item>
+        <item quantity="other">Oggi hai %d impegni.</item>
+    </plurals>
+    <!-- %1$s: titolo dell'impegno -->
+    <string name="briefing_all_day">Tutto il giorno: %1$s.</string>
+    <!-- %1$s: ora, %2$s: titolo dell'impegno -->
+    <string name="briefing_at">Alle %1$s, %2$s.</string>
+    <!-- Impegno già in corso. %1$s: ora di fine, %2$s: titolo -->
+    <string name="briefing_until">Fino alle %1$s, %2$s.</string>
+    <plurals name="briefing_more">
+        <item quantity="one">E ancora %d impegno.</item>
+        <item quantity="many">E ancora %d impegni.</item>
+        <item quantity="other">E ancora %d impegni.</item>
+    </plurals>
+    <string name="briefing_untitled">un impegno senza titolo</string>
+
+    <!-- Permesso calendario -->
+    <string name="calendar_permission_title">Consenti l\'accesso al calendario</string>
+    <string name="calendar_permission_text">Per leggere ad alta voce gli impegni di oggi, Alarmanac deve leggere il tuo calendario. Gli impegni vengono letti solo su questo telefono e non vengono mai salvati né inviati.</string>
+    <string name="calendar_permission_denied">L\'accesso al calendario è disattivato, quindi gli impegni di oggi non possono essere letti. Puoi consentirlo nelle impostazioni di sistema, in App, Alarmanac, Autorizzazioni.</string>
+    <string name="action_ok">OK</string>
+
+    <!-- Anteprima del riepilogo (solo build di debug) -->
+    <string name="briefing_preview">Anteprima del riepilogo</string>
+    <string name="briefing_preview_no_access">L\'accesso al calendario è disattivato.</string>
 </resources>

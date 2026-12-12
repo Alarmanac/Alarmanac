@@ -43,4 +43,35 @@
     <string name="issue_full_screen">Full-screen alarms are off. Alarms will appear only as a notification instead of covering the screen.</string>
     <string name="issue_exact_alarms">"The \"Alarms &amp; reminders\" permission is off. Alarms will not ring on time."</string>
     <string name="issue_open_settings">Open settings</string>
+
+    <!-- Spoken briefing of today's calendar events -->
+    <string name="briefing_greeting_morning">Good morning.</string>
+    <string name="briefing_greeting_afternoon">Good afternoon.</string>
+    <string name="briefing_greeting_evening">Good evening.</string>
+    <string name="briefing_no_events">You have no events today.</string>
+    <plurals name="briefing_event_count">
+        <item quantity="one">Today you have %d event.</item>
+        <item quantity="other">Today you have %d events.</item>
+    </plurals>
+    <!-- %1$s: event title -->
+    <string name="briefing_all_day">All day: %1$s.</string>
+    <!-- %1$s: time, %2$s: event title -->
+    <string name="briefing_at">At %1$s, %2$s.</string>
+    <!-- An event already in progress. %1$s: end time, %2$s: event title -->
+    <string name="briefing_until">Until %1$s, %2$s.</string>
+    <plurals name="briefing_more">
+        <item quantity="one">And %d more event.</item>
+        <item quantity="other">And %d more events.</item>
+    </plurals>
+    <string name="briefing_untitled">an event without a title</string>
+
+    <!-- Calendar permission -->
+    <string name="calendar_permission_title">Allow calendar access</string>
+    <string name="calendar_permission_text">To read today\'s events aloud, Alarmanac needs to read your calendar. Events are read on this phone only and are never stored or sent.</string>
+    <string name="calendar_permission_denied">Calendar access is off, so today\'s events cannot be read. You can allow it in the system settings, under Apps, Alarmanac, Permissions.</string>
+    <string name="action_ok">OK</string>
+
+    <!-- Debug-only preview of the briefing -->
+    <string name="briefing_preview">Preview briefing</string>
+    <string name="briefing_preview_no_access">Calendar access is off.</string>
 </resources>

@@ -7,6 +7,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import io.github.alarmanac.app.AlarmanacApplication
+import io.github.alarmanac.app.calendar.BriefingSource
 import io.github.alarmanac.app.data.Alarm
 import io.github.alarmanac.app.data.AlarmRepository
 import io.github.alarmanac.app.data.NEW_ALARM_ID
@@ -25,6 +26,9 @@ data class AlarmEditUiState(
     val repeatDays: Set<DayOfWeek> = emptySet(),
     val label: String = "",
     val readBriefing: Boolean = false,
+    /** Debug-only briefing preview: shown or not, and its text (null without calendar access). */
+    val showBriefingPreview: Boolean = false,
+    val briefingPreview: String? = null,
     /** True once the alarm was saved or deleted, or could not be found: the screen should close. */
     val isFinished: Boolean = false,
 )
@@ -38,6 +42,7 @@ const val DEFAULT_HOUR = 7
 class AlarmEditViewModel(
     private val repository: AlarmRepository,
     private val alarmId: Long,
+    private val briefingSource: BriefingSource = BriefingSource { null },
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(AlarmEditUiState())
@@ -63,6 +68,16 @@ class AlarmEditViewModel(
     fun setLabel(label: String) = _uiState.update { it.copy(label = label) }
 
     fun setReadBriefing(enabled: Boolean) = _uiState.update { it.copy(readBriefing = enabled) }
+
+    /** Builds today's briefing and shows it (debug builds only). */
+    fun previewBriefing() {
+        viewModelScope.launch {
+            val text = briefingSource.todaysBriefing()
+            _uiState.update { it.copy(showBriefingPreview = true, briefingPreview = text) }
+        }
+    }
+
+    fun closeBriefingPreview() = _uiState.update { it.copy(showBriefingPreview = false, briefingPreview = null) }
 
     /** Saves the alarm. Saving always enables it and clears any pending snooze. */
     fun save() {
@@ -107,7 +122,7 @@ class AlarmEditViewModel(
         fun factory(alarmId: Long): ViewModelProvider.Factory = viewModelFactory {
             initializer {
                 val app = this[APPLICATION_KEY] as AlarmanacApplication
-                AlarmEditViewModel(app.alarmRepository, alarmId)
+                AlarmEditViewModel(app.alarmRepository, alarmId, app.briefingSource)
             }
         }
     }

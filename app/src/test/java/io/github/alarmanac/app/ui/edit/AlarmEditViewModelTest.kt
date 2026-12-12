@@ -103,4 +103,25 @@ class AlarmEditViewModelTest {
         assertNull(repository.get(existing.id))
         assertTrue(viewModel.uiState.value.isFinished)
     }
+
+    @Test
+    fun previewBriefing_showsTextThenCloses() = runTest {
+        val viewModel = AlarmEditViewModel(FakeAlarmRepository(), NEW_ALARM_ID) { "Good morning." }
+
+        viewModel.previewBriefing()
+        assertTrue(viewModel.uiState.value.showBriefingPreview)
+        assertEquals("Good morning.", viewModel.uiState.value.briefingPreview)
+
+        viewModel.closeBriefingPreview()
+        assertFalse(viewModel.uiState.value.showBriefingPreview)
+    }
+
+    @Test
+    fun previewBriefing_withoutCalendarAccess_hasNoText() = runTest {
+        val viewModel = AlarmEditViewModel(FakeAlarmRepository(), NEW_ALARM_ID) { null }
+
+        viewModel.previewBriefing()
+        assertTrue(viewModel.uiState.value.showBriefingPreview)
+        assertNull(viewModel.uiState.value.briefingPreview)
+    }
 }

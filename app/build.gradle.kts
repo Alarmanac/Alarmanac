@@ -37,6 +37,8 @@ android {
     }
     buildFeatures {
         compose = true
+        // BuildConfig.DEBUG shows developer-only tools such as the briefing preview.
+        buildConfig = true
     }
 }
 

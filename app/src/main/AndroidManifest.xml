@@ -21,6 +21,10 @@
     <!-- Reschedule alarms after a reboot (the system deletes them on shutdown). -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
+    <!-- Today's events for the spoken briefing; asked only when the user turns it on.
+         Read on the device only, never stored or sent. -->
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
+
     <application
         android:name=".AlarmanacApplication"
         android:allowBackup="true"
