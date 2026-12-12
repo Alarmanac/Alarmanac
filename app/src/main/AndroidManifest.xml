@@ -25,6 +25,14 @@
          Read on the device only, never stored or sent. -->
     <uses-permission android:name="android.permission.READ_CALENDAR" />
 
+    <!-- Lets the app see the text-to-speech engine that reads the briefing (Android 11+
+         package visibility, as the TextToSpeech reference asks). -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
     <application
         android:name=".AlarmanacApplication"
         android:allowBackup="true"

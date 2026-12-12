@@ -26,6 +26,11 @@
     <!-- Notifications -->
     <string name="notification_channel_ringing">Sveglie che suonano</string>
     <string name="notification_alarm_title">Sveglia</string>
+    <string name="notification_channel_hints">Suggerimenti</string>
+    <string name="notification_briefing_title">Lettura degli impegni di oggi</string>
+    <string name="notification_briefing_stop">Interrompi</string>
+    <string name="notification_voice_data_title">Voce non installata</string>
+    <string name="notification_voice_data_text">Non c\'è una voce per %1$s, quindi i tuoi impegni sono stati letti con la voce predefinita. Puoi aggiungerla nelle impostazioni di sintesi vocale del sistema.</string>
 
     <!-- Ring screen and ringing notification -->
     <string name="ring_dismiss">Spegni</string>

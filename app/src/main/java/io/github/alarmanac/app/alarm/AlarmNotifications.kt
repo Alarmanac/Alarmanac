@@ -6,6 +6,7 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
 import io.github.alarmanac.app.R
 import io.github.alarmanac.app.ui.ring.RingActivity
 
@@ -13,6 +14,8 @@ import io.github.alarmanac.app.ui.ring.RingActivity
 object AlarmNotifications {
 
     private const val CHANNEL_RINGING = "ringing"
+    private const val CHANNEL_HINTS = "hints"
+    private const val HINT_NOTIFICATION_ID = 2
 
     /** Channel of MVP step 4 (a plain notification with sound); replaced by [CHANNEL_RINGING]. */
     private const val OBSOLETE_CHANNEL_ALARMS = "alarms"
@@ -31,6 +34,46 @@ object AlarmNotifications {
             enableVibration(false)
         }
         manager.createNotificationChannel(channel)
+        manager.createNotificationChannel(
+            NotificationChannel(
+                CHANNEL_HINTS,
+                context.getString(R.string.notification_channel_hints),
+                NotificationManager.IMPORTANCE_DEFAULT,
+            ),
+        )
+    }
+
+    /** Ongoing notification while the briefing is spoken, with a Stop action. */
+    fun briefing(context: Context): Notification =
+        NotificationCompat.Builder(context, CHANNEL_RINGING)
+            .setSmallIcon(R.drawable.ic_alarm)
+            .setContentTitle(context.getString(R.string.notification_briefing_title))
+            .setCategory(NotificationCompat.CATEGORY_ALARM)
+            .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+            .setOngoing(true)
+            .setSilent(true)
+            .addAction(
+                0,
+                context.getString(R.string.notification_briefing_stop),
+                AlarmService.actionIntent(context, AlarmService.ACTION_STOP_BRIEFING),
+            )
+            .build()
+
+    /** Tells the user that the app language has no text-to-speech voice installed. */
+    fun showVoiceDataHint(context: Context) {
+        val locale = context.resources.configuration.locales[0]
+        val text = context.getString(R.string.notification_voice_data_text, locale.getDisplayName(locale))
+        val notification = NotificationCompat.Builder(context, CHANNEL_HINTS)
+            .setSmallIcon(R.drawable.ic_alarm)
+            .setContentTitle(context.getString(R.string.notification_voice_data_title))
+            .setContentText(text)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(text))
+            .setAutoCancel(true)
+            .build()
+        // Silently skipped if notifications are not allowed.
+        if (NotificationManagerCompat.from(context).areNotificationsEnabled()) {
+            context.getSystemService(NotificationManager::class.java).notify(HINT_NOTIFICATION_ID, notification)
+        }
     }
 
     /**

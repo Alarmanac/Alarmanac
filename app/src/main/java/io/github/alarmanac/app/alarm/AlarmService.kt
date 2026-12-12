@@ -1,5 +1,6 @@
 package io.github.alarmanac.app.alarm
 
+import android.app.Notification
 import android.app.PendingIntent
 import android.app.Service
 import android.content.Context
@@ -21,6 +22,7 @@ import androidx.core.app.ServiceCompat
 import io.github.alarmanac.app.AlarmanacApplication
 import io.github.alarmanac.app.R
 import io.github.alarmanac.app.data.Alarm
+import io.github.alarmanac.app.speech.TtsBriefingSpeaker
 import java.util.Calendar
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -33,7 +35,9 @@ import kotlinx.coroutines.launch
 /**
  * Foreground service that rings one alarm: sound on the alarm stream, vibration and
  * the ongoing notification that opens the ring screen. Ends on Dismiss, Snooze or
- * after [RING_TIMEOUT_MINUTES] (treated as Dismiss).
+ * after [RING_TIMEOUT_MINUTES] (treated as Dismiss, but without briefing). After a
+ * Dismiss of an alarm with the briefing on, it stays in the foreground while
+ * [DismissBriefing] reads today's events aloud; Stop in its notification ends it.
  *
  * If another alarm fires while one is ringing, the ringing one is finished as if it
  * had been dismissed and the new one takes over (simplest behaviour that never leaves
@@ -42,12 +46,19 @@ import kotlinx.coroutines.launch
 class AlarmService : Service() {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
-    private val repository by lazy { (application as AlarmanacApplication).alarmRepository }
+    private val app by lazy { application as AlarmanacApplication }
+    private val repository by lazy { app.alarmRepository }
+    private val dismissBriefing by lazy {
+        DismissBriefing(app.briefingSource, TtsBriefingSpeaker(this)) {
+            AlarmNotifications.showVoiceDataHint(this)
+        }
+    }
 
     private var ringing: Alarm? = null
     private var player: MediaPlayer? = null
     private var wakeLock: PowerManager.WakeLock? = null
     private var timeoutJob: Job? = null
+    private var briefingJob: Job? = null
     private val audioFocus by lazy { AlarmAudioFocus(this) }
 
     override fun onBind(intent: Intent?): IBinder? = null
@@ -56,11 +67,12 @@ class AlarmService : Service() {
         when (intent?.action) {
             ACTION_RING -> {
                 // Must go to the foreground right away, before any slow work.
-                goForeground(getString(R.string.notification_alarm_title), "")
+                goForeground(AlarmNotifications.ringing(this, getString(R.string.notification_alarm_title), ""))
                 ring(intent.getLongExtra(EXTRA_ALARM_ID, -1L))
             }
-            ACTION_DISMISS -> finish { it.afterDismiss() }
-            ACTION_SNOOZE -> finish { it.afterSnooze(System.currentTimeMillis()) }
+            ACTION_DISMISS -> finish(readBriefing = true) { it.afterDismiss() }
+            ACTION_SNOOZE -> finish(readBriefing = false) { it.afterSnooze(System.currentTimeMillis()) }
+            ACTION_STOP_BRIEFING -> stopBriefing()
             else -> stopIfIdle()
         }
         return START_NOT_STICKY
@@ -68,6 +80,9 @@ class AlarmService : Service() {
 
     private fun ring(alarmId: Long) {
         acquireWakeLock()
+        // A new alarm interrupts a briefing that is still being read.
+        briefingJob?.cancel()
+        briefingJob = null
         scope.launch {
             val previous = ringing
             if (previous != null) {
@@ -84,18 +99,22 @@ class AlarmService : Service() {
             }
             ringing = alarm
             RingingAlarm.set(alarm)
-            goForeground(timeText(alarm), alarm.label)
+            goForeground(AlarmNotifications.ringing(this@AlarmService, timeText(alarm), alarm.label))
             startOutput()
             timeoutJob?.cancel()
             timeoutJob = launch {
                 delay(RING_TIMEOUT_MINUTES * 60_000)
-                finish { it.afterDismiss() }
+                // Nobody turned it off, so nobody is listening: no briefing.
+                finish(readBriefing = false) { it.afterDismiss() }
             }
         }
     }
 
-    /** Stops ringing, stores the alarm's new state (which reschedules it) and ends the service. */
-    private fun finish(update: (Alarm) -> Alarm) {
+    /**
+     * Stops ringing and stores the alarm's new state (which reschedules it). Then reads
+     * the briefing if asked and the alarm has it on, otherwise ends the service.
+     */
+    private fun finish(readBriefing: Boolean, update: (Alarm) -> Alarm) {
         scope.launch {
             val alarm = ringing ?: return@launch stopIfIdle()
             ringing = null
@@ -103,15 +122,36 @@ class AlarmService : Service() {
             stopOutput()
             RingingAlarm.set(null)
             repository.save(update(alarm))
-            stopService()
+            if (readBriefing && alarm.readBriefing) {
+                startBriefing(alarm)
+            } else {
+                stopService()
+            }
         }
     }
 
-    private fun stopIfIdle() {
-        if (ringing == null) stopService()
+    /** Speaks the briefing while staying in the foreground, then ends the service. */
+    private fun startBriefing(alarm: Alarm) {
+        goForeground(AlarmNotifications.briefing(this))
+        briefingJob = scope.launch {
+            val result = dismissBriefing.run(alarm)
+            Log.i(TAG, "Briefing finished: $result")
+            briefingJob = null
+            stopIfIdle()
+        }
     }
 
-    private fun goForeground(title: String, text: String) {
+    private fun stopBriefing() {
+        briefingJob?.cancel()
+        briefingJob = null
+        stopIfIdle()
+    }
+
+    private fun stopIfIdle() {
+        if (ringing == null && briefingJob == null) stopService()
+    }
+
+    private fun goForeground(notification: Notification) {
         val type = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
             ServiceInfo.FOREGROUND_SERVICE_TYPE_SYSTEM_EXEMPTED
         } else {
@@ -120,7 +160,7 @@ class AlarmService : Service() {
         ServiceCompat.startForeground(
             this,
             NOTIFICATION_ID,
-            AlarmNotifications.ringing(this, title, text),
+            notification,
             type,
         )
     }
@@ -215,6 +255,7 @@ class AlarmService : Service() {
         private const val ACTION_RING = "io.github.alarmanac.app.action.RING"
         const val ACTION_DISMISS = "io.github.alarmanac.app.action.DISMISS"
         const val ACTION_SNOOZE = "io.github.alarmanac.app.action.SNOOZE"
+        const val ACTION_STOP_BRIEFING = "io.github.alarmanac.app.action.STOP_BRIEFING"
         private const val EXTRA_ALARM_ID = "alarm_id"
 
         /** Off/on durations in milliseconds, repeated. */

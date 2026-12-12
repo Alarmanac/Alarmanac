@@ -29,6 +29,11 @@
     <!-- Notifications -->
     <string name="notification_channel_ringing">Ringing alarms</string>
     <string name="notification_alarm_title">Alarm</string>
+    <string name="notification_channel_hints">Tips</string>
+    <string name="notification_briefing_title">Reading today\'s events</string>
+    <string name="notification_briefing_stop">Stop</string>
+    <string name="notification_voice_data_title">Voice not installed</string>
+    <string name="notification_voice_data_text">There is no voice for %1$s, so the default voice read your events. You can add it in the system text-to-speech settings.</string>
 
     <!-- Ring screen and ringing notification -->
     <string name="ring_dismiss">Dismiss</string>
