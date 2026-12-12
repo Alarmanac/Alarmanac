@@ -22,4 +22,9 @@ project uses [Semantic Versioning](https://semver.org/).
 - Briefing text of today's calendar events (read on the device only): calendar
   access is asked when "Read today's events" is first turned on. Debug builds show a
   "Preview briefing" button.
+- Spoken briefing: after Dismiss, today's events are read aloud in the app language
+  on the alarm stream; "Stop" in the notification or a new alarm interrupts it. If
+  the voice for the app language is missing, the default voice is used and a
+  notification explains how to add it. The debug preview is read aloud too.
+- Audio focus is requested while an alarm rings.
 - English and Italian translations.
