@@ -1,0 +1,20 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the
+project uses [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Added
+
+- Alarm list with on/off switches; create, edit and delete alarms with time,
+  repeat days and label.
+- Alarms saved on the device (Room database).
+- Exact alarms with `setAlarmClock`, including daylight-saving changes.
+- Ringing with the default alarm sound, vibration, a full-screen ring screen over
+  the lock screen, Dismiss and Snooze (10 minutes); automatic stop after 10 minutes.
+- Alarms scheduled again after a reboot, clock or time-zone change and app update.
+- Warnings on the alarm list when notifications, full-screen alarms or exact alarms
+  are not allowed.
+- English and Italian translations.
