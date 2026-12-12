@@ -3,9 +3,12 @@ package io.github.alarmanac.app.ui.edit
 import io.github.alarmanac.app.data.Alarm
 import io.github.alarmanac.app.data.FakeAlarmRepository
 import io.github.alarmanac.app.data.NEW_ALARM_ID
+import io.github.alarmanac.app.speech.BriefingSpeaker
+import io.github.alarmanac.app.speech.SpeechResult
 import io.github.alarmanac.app.ui.MainDispatcherRule
 import java.time.DayOfWeek.MONDAY
 import java.time.DayOfWeek.TUESDAY
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -123,5 +126,40 @@ class AlarmEditViewModelTest {
         viewModel.previewBriefing()
         assertTrue(viewModel.uiState.value.showBriefingPreview)
         assertNull(viewModel.uiState.value.briefingPreview)
+    }
+
+    @Test
+    fun previewBriefing_readsTextAloud_untilClosed() = runTest {
+        val spoken = mutableListOf<String>()
+        var stopped = false
+        val speaker = BriefingSpeaker { text ->
+            spoken += text
+            try {
+                awaitCancellation()
+            } finally {
+                stopped = true
+            }
+        }
+        val viewModel = AlarmEditViewModel(FakeAlarmRepository(), NEW_ALARM_ID, speaker) { "Good morning." }
+
+        viewModel.previewBriefing()
+        assertEquals(listOf("Good morning."), spoken)
+        assertFalse(stopped)
+
+        viewModel.closeBriefingPreview()
+        assertTrue(stopped)
+    }
+
+    @Test
+    fun previewBriefing_withoutCalendarAccess_readsNothing() = runTest {
+        val spoken = mutableListOf<String>()
+        val speaker = BriefingSpeaker { text ->
+            spoken += text
+            SpeechResult.SPOKEN
+        }
+        val viewModel = AlarmEditViewModel(FakeAlarmRepository(), NEW_ALARM_ID, speaker) { null }
+
+        viewModel.previewBriefing()
+        assertTrue(spoken.isEmpty())
     }
 }

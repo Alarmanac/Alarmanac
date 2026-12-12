@@ -11,7 +11,11 @@ import io.github.alarmanac.app.calendar.BriefingSource
 import io.github.alarmanac.app.data.Alarm
 import io.github.alarmanac.app.data.AlarmRepository
 import io.github.alarmanac.app.data.NEW_ALARM_ID
+import io.github.alarmanac.app.speech.BriefingSpeaker
+import io.github.alarmanac.app.speech.SpeechResult
+import io.github.alarmanac.app.speech.TtsBriefingSpeaker
 import java.time.DayOfWeek
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -42,11 +46,14 @@ const val DEFAULT_HOUR = 7
 class AlarmEditViewModel(
     private val repository: AlarmRepository,
     private val alarmId: Long,
+    private val speaker: BriefingSpeaker = BriefingSpeaker { SpeechResult.FAILED },
     private val briefingSource: BriefingSource = BriefingSource { null },
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(AlarmEditUiState())
     val uiState: StateFlow<AlarmEditUiState> = _uiState.asStateFlow()
+
+    private var previewJob: Job? = null
 
     init {
         if (alarmId == NEW_ALARM_ID) {
@@ -69,15 +76,22 @@ class AlarmEditViewModel(
 
     fun setReadBriefing(enabled: Boolean) = _uiState.update { it.copy(readBriefing = enabled) }
 
-    /** Builds today's briefing and shows it (debug builds only). */
+    /** Builds today's briefing, shows it and reads it aloud (debug builds only). */
     fun previewBriefing() {
-        viewModelScope.launch {
+        previewJob?.cancel()
+        previewJob = viewModelScope.launch {
             val text = briefingSource.todaysBriefing()
             _uiState.update { it.copy(showBriefingPreview = true, briefingPreview = text) }
+            if (text != null) speaker.speak(text)
         }
     }
 
-    fun closeBriefingPreview() = _uiState.update { it.copy(showBriefingPreview = false, briefingPreview = null) }
+    /** Closes the preview and stops reading it. */
+    fun closeBriefingPreview() {
+        previewJob?.cancel()
+        previewJob = null
+        _uiState.update { it.copy(showBriefingPreview = false, briefingPreview = null) }
+    }
 
     /** Saves the alarm. Saving always enables it and clears any pending snooze. */
     fun save() {
@@ -122,7 +136,7 @@ class AlarmEditViewModel(
         fun factory(alarmId: Long): ViewModelProvider.Factory = viewModelFactory {
             initializer {
                 val app = this[APPLICATION_KEY] as AlarmanacApplication
-                AlarmEditViewModel(app.alarmRepository, alarmId, app.briefingSource)
+                AlarmEditViewModel(app.alarmRepository, alarmId, TtsBriefingSpeaker(app), app.briefingSource)
             }
         }
     }
