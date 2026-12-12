@@ -19,4 +19,7 @@ project uses [Semantic Versioning](https://semver.org/).
   are not allowed.
 - With notifications blocked, opening Alarmanac while an alarm rings shows the ring
   screen, so the alarm can always be dismissed.
+- Briefing text of today's calendar events (read on the device only): calendar
+  access is asked when "Read today's events" is first turned on. Debug builds show a
+  "Preview briefing" button.
 - English and Italian translations.
