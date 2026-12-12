@@ -1,5 +1,6 @@
 package io.github.alarmanac.app.data
 
+import io.github.alarmanac.app.alarm.AlarmScheduler
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
@@ -14,24 +15,40 @@ interface AlarmRepository {
     suspend fun delete(id: Long)
 }
 
-class RoomAlarmRepository(private val dao: AlarmDao) : AlarmRepository {
+/**
+ * Stores alarms with Room and keeps the system alarms in sync: every change is
+ * followed by scheduling (or cancelling) that alarm.
+ */
+class RoomAlarmRepository(
+    private val dao: AlarmDao,
+    private val scheduler: AlarmScheduler,
+) : AlarmRepository {
 
     override val alarms: Flow<List<Alarm>> =
         dao.observeAll().map { rows -> rows.map { it.toAlarm() } }
 
     override suspend fun get(id: Long): Alarm? = dao.getById(id)?.toAlarm()
 
-    override suspend fun save(alarm: Alarm): Long =
-        if (alarm.id == NEW_ALARM_ID) {
+    override suspend fun save(alarm: Alarm): Long {
+        val id = if (alarm.id == NEW_ALARM_ID) {
             dao.insert(alarm.toEntity())
         } else {
             dao.update(alarm.toEntity())
             alarm.id
         }
+        scheduler.schedule(alarm.copy(id = id))
+        return id
+    }
 
-    override suspend fun setEnabled(id: Long, enabled: Boolean) = dao.setEnabled(id, enabled)
+    override suspend fun setEnabled(id: Long, enabled: Boolean) {
+        dao.setEnabled(id, enabled)
+        get(id)?.let(scheduler::schedule)
+    }
 
-    override suspend fun delete(id: Long) = dao.deleteById(id)
+    override suspend fun delete(id: Long) {
+        dao.deleteById(id)
+        scheduler.cancel(id)
+    }
 }
 
 /** Id of an alarm that has not been saved yet. */

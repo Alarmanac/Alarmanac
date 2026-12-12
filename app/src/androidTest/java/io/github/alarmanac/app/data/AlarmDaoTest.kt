@@ -3,6 +3,8 @@ package io.github.alarmanac.app.data
 import androidx.room.Room
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import io.github.alarmanac.app.alarm.AlarmScheduler
+import io.github.alarmanac.app.alarm.ExactAlarmClock
 import java.time.DayOfWeek.SATURDAY
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -19,11 +21,22 @@ class AlarmDaoTest {
     private lateinit var db: AppDatabase
     private lateinit var repository: RoomAlarmRepository
 
+    /** Ids currently "registered with the system", recorded instead of using AlarmManager. */
+    private val scheduled = mutableSetOf<Long>()
+    private val clock = object : ExactAlarmClock {
+        override fun set(alarmId: Long, triggerAtMillis: Long) {
+            scheduled += alarmId
+        }
+        override fun cancel(alarmId: Long) {
+            scheduled -= alarmId
+        }
+    }
+
     @Before
     fun createDb() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         db = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java).build()
-        repository = RoomAlarmRepository(db.alarmDao())
+        repository = RoomAlarmRepository(db.alarmDao(), AlarmScheduler(clock))
     }
 
     @After
@@ -64,6 +77,21 @@ class AlarmDaoTest {
         repository.setEnabled(id, false)
 
         assertEquals(Alarm(id = id, hour = 7, minute = 0, label = "Keep", enabled = false), repository.get(id))
+    }
+
+    @Test
+    fun schedulerFollowsSaveToggleAndDelete() = runBlocking {
+        val id = repository.save(Alarm(id = NEW_ALARM_ID, hour = 7, minute = 0))
+        assertEquals(setOf(id), scheduled)
+
+        repository.setEnabled(id, false)
+        assertEquals(emptySet<Long>(), scheduled)
+
+        repository.setEnabled(id, true)
+        assertEquals(setOf(id), scheduled)
+
+        repository.delete(id)
+        assertEquals(emptySet<Long>(), scheduled)
     }
 
     @Test

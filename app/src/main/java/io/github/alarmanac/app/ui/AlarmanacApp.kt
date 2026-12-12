@@ -33,6 +33,9 @@ fun AlarmanacApp() {
         editingId = id
     }
 
+    // Asked when an alarm is enabled or saved (saving always enables it).
+    val requestNotificationPermission = rememberNotificationPermissionRequest()
+
     val id = editingId
     if (id == null) {
         val listViewModel: AlarmListViewModel = viewModel(factory = AlarmListViewModel.Factory)
@@ -41,7 +44,10 @@ fun AlarmanacApp() {
             uiState = uiState,
             onAddAlarm = { openEditor(NEW_ALARM_ID) },
             onAlarmClick = ::openEditor,
-            onEnabledChange = listViewModel::setEnabled,
+            onEnabledChange = { alarmId, enabled ->
+                if (enabled) requestNotificationPermission()
+                listViewModel.setEnabled(alarmId, enabled)
+            },
         )
     } else {
         val editViewModel: AlarmEditViewModel = viewModel(
@@ -58,7 +64,10 @@ fun AlarmanacApp() {
             onToggleDay = editViewModel::toggleDay,
             onLabelChange = editViewModel::setLabel,
             onReadBriefingChange = editViewModel::setReadBriefing,
-            onSave = editViewModel::save,
+            onSave = {
+                requestNotificationPermission()
+                editViewModel.save()
+            },
             onDelete = editViewModel::delete,
             onBack = { editingId = null },
         )

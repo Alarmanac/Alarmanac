@@ -25,4 +25,12 @@
     <string name="action_back">Back</string>
     <string name="action_save">Save</string>
     <string name="action_delete">Delete</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_alarms">Alarms</string>
+    <string name="notification_alarm_title">Alarm</string>
+    <string name="notification_permission_title">Allow notifications</string>
+    <string name="notification_permission_text">Alarmanac uses a notification to alert you when an alarm goes off. Without it, alarms may not be visible.</string>
+    <string name="action_continue">Continue</string>
+    <string name="action_not_now">Not now</string>
 </resources>

@@ -22,4 +22,12 @@
     <string name="action_back">Indietro</string>
     <string name="action_save">Salva</string>
     <string name="action_delete">Elimina</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_alarms">Sveglie</string>
+    <string name="notification_alarm_title">Sveglia</string>
+    <string name="notification_permission_title">Consenti le notifiche</string>
+    <string name="notification_permission_text">Alarmanac usa una notifica per avvisarti quando suona una sveglia. Senza, le sveglie potrebbero non essere visibili.</string>
+    <string name="action_continue">Continua</string>
+    <string name="action_not_now">Non ora</string>
 </resources>
