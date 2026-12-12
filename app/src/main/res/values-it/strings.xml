@@ -34,4 +34,10 @@
     <string name="notification_permission_text">Alarmanac usa una notifica per avvisarti quando suona una sveglia. Senza, le sveglie potrebbero non essere visibili.</string>
     <string name="action_continue">Continua</string>
     <string name="action_not_now">Non ora</string>
+
+    <!-- Banners on the alarm list when a setting blocks reliable alarms -->
+    <string name="issue_notifications">Le notifiche di Alarmanac sono disattivate. Le sveglie suoneranno, ma senza schermata della sveglia né pulsante Spegni.</string>
+    <string name="issue_full_screen">Le sveglie a schermo intero sono disattivate. Le sveglie compariranno solo come notifica.</string>
+    <string name="issue_exact_alarms">"Il permesso \"Sveglie e promemoria\" è disattivato. Le sveglie non suoneranno in orario."</string>
+    <string name="issue_open_settings">Apri impostazioni</string>
 </resources>

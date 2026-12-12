@@ -2,6 +2,7 @@ package io.github.alarmanac.app.ui.list
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -11,7 +12,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
@@ -19,6 +22,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -31,6 +35,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import io.github.alarmanac.app.R
+import io.github.alarmanac.app.alarm.ReliabilityIssue
 import io.github.alarmanac.app.data.Alarm
 import io.github.alarmanac.app.ui.firstDayOfWeek
 import io.github.alarmanac.app.ui.formatTime
@@ -50,6 +55,8 @@ fun AlarmListScreen(
     onAlarmClick: (id: Long) -> Unit,
     onEnabledChange: (id: Long, enabled: Boolean) -> Unit,
     modifier: Modifier = Modifier,
+    issues: List<ReliabilityIssue> = emptyList(),
+    onFixIssue: (ReliabilityIssue) -> Unit = {},
 ) {
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -65,26 +72,50 @@ fun AlarmListScreen(
             }
         },
     ) { innerPadding ->
-        when {
-            uiState.isLoading -> Unit // Loading is near-instant; avoid flashing the empty state.
-            uiState.alarms.isEmpty() -> EmptyAlarmList(modifier = Modifier.padding(innerPadding))
-            else -> LazyColumn(
-                contentPadding = PaddingValues(
-                    start = 16.dp,
-                    end = 16.dp,
-                    top = innerPadding.calculateTopPadding() + 8.dp,
-                    // Leave room so the FAB does not cover the last row's switch.
-                    bottom = innerPadding.calculateBottomPadding() + 88.dp,
-                ),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                items(uiState.alarms, key = { it.id }) { alarm ->
-                    AlarmRow(
-                        alarm = alarm,
-                        onClick = { onAlarmClick(alarm.id) },
-                        onEnabledChange = { onEnabledChange(alarm.id, it) },
-                    )
-                }
+        Column(modifier = Modifier.padding(top = innerPadding.calculateTopPadding())) {
+            issues.forEach { issue ->
+                IssueBanner(
+                    issue = issue,
+                    onFix = { onFixIssue(issue) },
+                    modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp),
+                )
+            }
+            AlarmListContent(uiState, innerPadding, onAlarmClick, onEnabledChange)
+        }
+    }
+}
+
+@Composable
+private fun ColumnScope.AlarmListContent(
+    uiState: AlarmListUiState,
+    innerPadding: PaddingValues,
+    onAlarmClick: (id: Long) -> Unit,
+    onEnabledChange: (id: Long, enabled: Boolean) -> Unit,
+) {
+    when {
+        uiState.isLoading -> Unit // Loading is near-instant; avoid flashing the empty state.
+        uiState.alarms.isEmpty() -> EmptyAlarmList(
+            modifier = Modifier
+                .weight(1f)
+                .padding(bottom = innerPadding.calculateBottomPadding()),
+        )
+        else -> LazyColumn(
+            modifier = Modifier.weight(1f),
+            contentPadding = PaddingValues(
+                start = 16.dp,
+                end = 16.dp,
+                top = 8.dp,
+                // Leave room so the FAB does not cover the last row's switch.
+                bottom = innerPadding.calculateBottomPadding() + 88.dp,
+            ),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            items(uiState.alarms, key = { it.id }) { alarm ->
+                AlarmRow(
+                    alarm = alarm,
+                    onClick = { onAlarmClick(alarm.id) },
+                    onEnabledChange = { onEnabledChange(alarm.id, it) },
+                )
             }
         }
     }
@@ -130,6 +161,35 @@ private fun AlarmRow(
 }
 
 @Composable
+private fun IssueBanner(issue: ReliabilityIssue, onFix: () -> Unit, modifier: Modifier = Modifier) {
+    val text = when (issue) {
+        ReliabilityIssue.NOTIFICATIONS -> R.string.issue_notifications
+        ReliabilityIssue.FULL_SCREEN -> R.string.issue_full_screen
+        ReliabilityIssue.EXACT_ALARMS -> R.string.issue_exact_alarms
+    }
+    Card(
+        modifier = modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.errorContainer,
+            contentColor = MaterialTheme.colorScheme.onErrorContainer,
+        ),
+    ) {
+        Column(modifier = Modifier.padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 4.dp)) {
+            Text(text = stringResource(text), style = MaterialTheme.typography.bodyMedium)
+            TextButton(
+                onClick = onFix,
+                modifier = Modifier.align(Alignment.End),
+                colors = ButtonDefaults.textButtonColors(
+                    contentColor = MaterialTheme.colorScheme.onErrorContainer,
+                ),
+            ) {
+                Text(stringResource(R.string.issue_open_settings))
+            }
+        }
+    }
+}
+
+@Composable
 private fun EmptyAlarmList(modifier: Modifier = Modifier) {
     Column(
         modifier = modifier
@@ -169,6 +229,7 @@ private fun AlarmListScreenPreview() {
             onAddAlarm = {},
             onAlarmClick = {},
             onEnabledChange = { _, _ -> },
+            issues = listOf(ReliabilityIssue.FULL_SCREEN),
         )
     }
 }

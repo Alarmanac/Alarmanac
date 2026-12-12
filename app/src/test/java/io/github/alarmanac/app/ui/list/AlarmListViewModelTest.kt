@@ -1,5 +1,6 @@
 package io.github.alarmanac.app.ui.list
 
+import io.github.alarmanac.app.alarm.ReliabilityIssue
 import io.github.alarmanac.app.data.Alarm
 import io.github.alarmanac.app.data.FakeAlarmRepository
 import io.github.alarmanac.app.ui.MainDispatcherRule
@@ -39,5 +40,19 @@ class AlarmListViewModelTest {
         viewModel.setEnabled(1, false)
 
         assertFalse(repository.get(1)!!.enabled)
+    }
+
+    @Test
+    fun issues_emptyUntilRefreshed_thenFollowChecker() {
+        var current = listOf(ReliabilityIssue.NOTIFICATIONS)
+        val viewModel = AlarmListViewModel(FakeAlarmRepository()) { current }
+        assertEquals(emptyList<ReliabilityIssue>(), viewModel.issues.value)
+
+        viewModel.refreshIssues()
+        assertEquals(listOf(ReliabilityIssue.NOTIFICATIONS), viewModel.issues.value)
+
+        current = emptyList() // e.g. the user allowed notifications in Settings
+        viewModel.refreshIssues()
+        assertEquals(emptyList<ReliabilityIssue>(), viewModel.issues.value)
     }
 }

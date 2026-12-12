@@ -7,6 +7,8 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.alarmanac.app.data.NEW_ALARM_ID
@@ -14,6 +16,7 @@ import io.github.alarmanac.app.ui.edit.AlarmEditScreen
 import io.github.alarmanac.app.ui.edit.AlarmEditViewModel
 import io.github.alarmanac.app.ui.list.AlarmListScreen
 import io.github.alarmanac.app.ui.list.AlarmListViewModel
+import io.github.alarmanac.app.ui.list.openSettingsFor
 
 /**
  * Root composable. Switches between the list and the edit screen with plain state
@@ -40,6 +43,13 @@ fun AlarmanacApp() {
     if (id == null) {
         val listViewModel: AlarmListViewModel = viewModel(factory = AlarmListViewModel.Factory)
         val uiState by listViewModel.uiState.collectAsStateWithLifecycle()
+        val issues by listViewModel.issues.collectAsStateWithLifecycle()
+        val context = LocalContext.current
+        // Permissions can change in Settings while the app is in the background.
+        LifecycleResumeEffect(listViewModel) {
+            listViewModel.refreshIssues()
+            onPauseOrDispose {}
+        }
         AlarmListScreen(
             uiState = uiState,
             onAddAlarm = { openEditor(NEW_ALARM_ID) },
@@ -48,6 +58,8 @@ fun AlarmanacApp() {
                 if (enabled) requestNotificationPermission()
                 listViewModel.setEnabled(alarmId, enabled)
             },
+            issues = issues,
+            onFixIssue = { openSettingsFor(context, it) },
         )
     } else {
         val editViewModel: AlarmEditViewModel = viewModel(
