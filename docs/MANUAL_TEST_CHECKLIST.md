@@ -65,5 +65,5 @@ Legend: ✅ passed (date) · ⏳ to do · ➖ not possible on this device
 | Check | Result |
 |---|---|
 | Ring screen stays open during the briefing; volume keys change the alarm volume and the voice; alarm volume restored at the end | ✅ 2026-12-13 |
-| Stop (Interrompi) button on the briefing screen stops the speech, closes the screen and restores the alarm volume | ⏳ |
-| A new alarm arriving during the briefing stops the briefing and rings normally | ⏳ |
+| Stop (Interrompi) button on the briefing screen stops the speech, closes the screen and restores the alarm volume | ✅ 2026-12-13 |
+| A new alarm arriving during the briefing stops the briefing and rings normally | ✅ 2026-12-13 |
