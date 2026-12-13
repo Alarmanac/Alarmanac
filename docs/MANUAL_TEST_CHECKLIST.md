@@ -1,0 +1,57 @@
+# Manual test checklist
+
+Run on a real phone before every release. Record the date, device and result.
+Device so far: Samsung SM-A576B, Android 17 (API 37).
+
+Legend: ✅ passed (date) · ⏳ to do · ➖ not possible on this device
+
+## Release 0.1.0
+
+### Alarms
+
+| Check | Result |
+|---|---|
+| Create, edit, toggle and delete an alarm; data kept after force-stop | ✅ 2026-12-12 |
+| One-time alarm rings once and turns itself off | ✅ 2026-12-12 |
+| Repeating alarm: rings on the chosen days only | ⏳ |
+| Locked phone, screen off: screen turns on, alarm rings, Dismiss stops it | ✅ 2026-12-12 |
+| Snooze: rings again after 10 minutes | ✅ 2026-12-12 |
+| Unanswered alarm stops by itself after 10 minutes | ⏳ |
+| Alarm volume stays constant for 60 s or more (Android 17 audio hardening) | ✅ 2026-12-13 |
+| Overnight alarm, phone unplugged (Doze) | ⏳ |
+| Silent mode: the alarm still rings | ⏳ |
+| Do Not Disturb on: the alarm still rings | ⏳ |
+
+### Reliability
+
+| Check | Result |
+|---|---|
+| Reboot, then unlock: an alarm set 5 minutes ahead still rings | ⏳ |
+| App update (reinstall): alarms rescheduled | ✅ 2026-12-12 |
+| Time-zone change in Settings, then back: alarms still at the right local time | ⏳ |
+| Notifications blocked: banner shown; alarm sounds; opening the app shows the ring screen | ✅ 2026-12-12 |
+| Full-screen alarms not allowed: banner shown, button opens the right settings page | ✅ 2026-12-12 |
+| Exact-alarm banner on Android 12 (API 31-32) | ➖ no device |
+
+### Briefing
+
+| Check | Result |
+|---|---|
+| Calendar permission asked only when the briefing is first turned on; "Not now" and denial leave it off | ✅ 2026-12-12 |
+| Preview matches today's calendar (timed, all-day, recurring events) | ✅ 2026-12-12 |
+| After Dismiss on a locked phone, the briefing is read completely in Italian | ✅ 2026-12-13 |
+| Same in English (app language English) | ✅ 2026-12-13 |
+| Briefing off: nothing is read after Dismiss | ⏳ |
+| No TTS voice for the app language: default voice used, notification shown | ⏳ |
+
+### Options, Info, languages
+
+| Check | Result |
+|---|---|
+| Theme light/dark/system, also the system bar icons | ✅ 2026-12-13 |
+| 12/24-hour in the list, time picker, ring screen and briefing | ✅ 2026-12-13 |
+| Options kept after removing the app from recents | ✅ 2026-12-13 |
+| Ring screen shows the current time | ✅ 2026-12-13 |
+| Info: version 0.1.0, "What's new" readable offline | ⏳ (0.1.0 build) |
+| Report a bug and source code link open GitHub (logged in; 404 while the repository is private) | ✅ 2026-12-13 |
+| App language Italian and English (per-app language setting) | ✅ 2026-12-13 |
