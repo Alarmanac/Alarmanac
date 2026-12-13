@@ -1,67 +1,59 @@
 package io.github.alarmanac.app.speech
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class BriefingVolumeTest {
 
-    private class FakeStream(override var current: Int, override val min: Int = 1, override val max: Int = 15) :
-        VolumeStream {
+    /** [accepts] false simulates Android ignoring the change. */
+    private class FakeStream(override var current: Int, var accepts: Boolean = true) : VolumeStream {
         val changes = mutableListOf<Int>()
-        override fun set(index: Int) {
+        override fun set(index: Int): Boolean {
             changes += index
-            current = index
+            if (accepts) current = index
+            return accepts
         }
-    }
-
-    @Test
-    fun keys_changeVolumeOneStepAtATime() {
-        val stream = FakeStream(current = 6)
-        val volume = BriefingVolume(stream).apply { start() }
-        assertEquals(7, volume.adjust(1))
-        assertEquals(8, volume.adjust(+5))
-        assertEquals(7, volume.adjust(-1))
-        assertEquals(listOf(7, 8, 7), stream.changes)
-    }
-
-    @Test
-    fun keys_stayWithinMinAndMax() {
-        val stream = FakeStream(current = 1, min = 1, max = 2)
-        val volume = BriefingVolume(stream).apply { start() }
-        assertEquals(1, volume.adjust(-1))
-        assertEquals(2, volume.adjust(1))
-        assertEquals(2, volume.adjust(1))
-        assertEquals(listOf(2), stream.changes)
     }
 
     @Test
     fun finish_restoresVolumeFromStart() {
         val stream = FakeStream(current = 6)
         val volume = BriefingVolume(stream).apply { start() }
-        volume.adjust(-1)
-        volume.adjust(-1)
-        volume.finish()
+        stream.current = 4 // Volume keys during the briefing.
+        assertTrue(volume.finish())
         assertEquals(6, stream.current)
     }
 
     @Test
     fun finish_withoutChanges_touchesNothing() {
         val stream = FakeStream(current = 6)
-        BriefingVolume(stream).apply { start(); finish() }
+        val volume = BriefingVolume(stream).apply { start() }
+        assertTrue(volume.finish())
         assertEquals(emptyList<Int>(), stream.changes)
+    }
+
+    @Test
+    fun finish_reportsIgnoredRestore() {
+        val stream = FakeStream(current = 6, accepts = false)
+        val volume = BriefingVolume(stream).apply { start() }
+        stream.current = 8
+        assertFalse(volume.finish())
     }
 
     @Test
     fun finish_twiceOrWithoutStart_isSafe() {
         val stream = FakeStream(current = 6)
         val volume = BriefingVolume(stream)
-        volume.finish()
+        assertTrue(volume.finish())
         volume.start()
-        volume.adjust(1)
+        stream.current = 7
         volume.finish()
-        stream.set(3) // The user changes the volume later, outside the briefing.
+        stream.current = 3 // The user changes the volume later, outside the briefing.
         volume.finish()
         assertEquals(3, stream.current)
+        assertEquals(listOf(6), stream.changes)
     }
 
     @Test
@@ -69,7 +61,7 @@ class BriefingVolumeTest {
         val stream = FakeStream(current = 6)
         val volume = BriefingVolume(stream)
         volume.start()
-        volume.adjust(1)
+        stream.current = 7
         volume.start()
         volume.finish()
         assertEquals(6, stream.current)

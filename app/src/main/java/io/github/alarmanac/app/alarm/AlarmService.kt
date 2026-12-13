@@ -22,7 +22,8 @@ import androidx.core.app.ServiceCompat
 import io.github.alarmanac.app.AlarmanacApplication
 import io.github.alarmanac.app.R
 import io.github.alarmanac.app.data.Alarm
-import io.github.alarmanac.app.speech.BriefingVolumeKeys
+import io.github.alarmanac.app.speech.AlarmVolumeStream
+import io.github.alarmanac.app.speech.BriefingVolume
 import io.github.alarmanac.app.speech.TtsBriefingSpeaker
 import java.util.Calendar
 import kotlinx.coroutines.CoroutineScope
@@ -61,7 +62,7 @@ class AlarmService : Service() {
     private var timeoutJob: Job? = null
     private var briefingJob: Job? = null
     private val audioFocus by lazy { AlarmAudioFocus(this) }
-    private val volumeKeys by lazy { BriefingVolumeKeys(this) }
+    private val briefingVolume by lazy { BriefingVolume(AlarmVolumeStream(this)) }
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -122,9 +123,15 @@ class AlarmService : Service() {
             ringing = null
             timeoutJob?.cancel()
             stopOutput()
+            val withBriefing = readBriefing && alarm.readBriefing
+            if (withBriefing) {
+                // Before the ring screen sees that ringing ended, so it stays open.
+                briefingVolume.start()
+                RingingAlarm.setBriefing(true)
+            }
             RingingAlarm.set(null)
             repository.save(update(alarm))
-            if (readBriefing && alarm.readBriefing) {
+            if (withBriefing) {
                 startBriefing(alarm)
             } else {
                 stopService()
@@ -132,22 +139,30 @@ class AlarmService : Service() {
         }
     }
 
-    /** Speaks the briefing while staying in the foreground, then ends the service. */
+    /**
+     * Speaks the briefing while staying in the foreground, then ends the service. The
+     * ring screen stays open meanwhile; its volume keys change the alarm stream.
+     */
     private fun startBriefing(alarm: Alarm) {
         goForeground(AlarmNotifications.briefing(this))
         briefingJob = scope.launch {
-            // Volume keys change the voice; the alarm volume is restored at the end,
-            // also when the briefing is stopped or interrupted.
-            volumeKeys.start()
             try {
                 val result = dismissBriefing.run(alarm)
                 Log.i(TAG, "Briefing finished: $result")
             } finally {
-                volumeKeys.stop()
+                // Also when stopped or interrupted. Done while the ring screen is still
+                // open, because Android 17 may ignore volume changes from the background.
+                endBriefing()
             }
             briefingJob = null
             stopIfIdle()
         }
+    }
+
+    /** Puts the alarm volume back and lets the ring screen close. Safe to call twice. */
+    private fun endBriefing() {
+        briefingVolume.finish()
+        RingingAlarm.setBriefing(false)
     }
 
     private fun stopBriefing() {
@@ -239,7 +254,7 @@ class AlarmService : Service() {
         audioFocus.release()
         timeoutJob?.cancel()
         // Right away: the briefing's own cleanup would only run after the service is gone.
-        if (briefingJob != null) volumeKeys.stop()
+        endBriefing()
         scope.cancel()
         RingingAlarm.set(null)
         wakeLock?.takeIf { it.isHeld }?.release()

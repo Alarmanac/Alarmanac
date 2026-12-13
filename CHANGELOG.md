@@ -8,8 +8,9 @@ project uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
-- The volume keys change the volume of the spoken briefing, also on the lock
-  screen. When the briefing ends, the alarm volume goes back to its previous value.
+- The ring screen stays open while the briefing is read, with a Stop button.
+  The volume keys change the volume of the alarm and of the spoken briefing; when
+  the briefing ends, the alarm volume goes back to its previous value.
 
 ## [0.1.0] - 2026-12-13
 

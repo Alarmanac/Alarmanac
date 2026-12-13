@@ -2,6 +2,7 @@ package io.github.alarmanac.app.ui.ring
 
 import android.content.Context
 import android.content.Intent
+import android.media.AudioManager
 import android.os.Bundle
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
@@ -47,7 +48,9 @@ import java.time.LocalTime
 
 /**
  * Full-screen ring screen, shown over the lock screen. It only displays the ringing
- * alarm and forwards Dismiss/Snooze to [AlarmService]; it closes when ringing ends.
+ * alarm and forwards Dismiss/Snooze to [AlarmService]. After a Dismiss with the
+ * briefing on, it stays open with a Stop button while the events are read; it closes
+ * when ringing (and the briefing) ends.
  */
 class RingActivity : ComponentActivity() {
 
@@ -57,6 +60,8 @@ class RingActivity : ComponentActivity() {
         setTurnScreenOn(true)
         // Without this the lock screen turns the display off again after a few seconds.
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        // The volume keys change the alarm stream: the ringing sound and the briefing voice.
+        volumeControlStream = AudioManager.STREAM_ALARM
         enableEdgeToEdge()
         setAlarmanacContent { RingContent() }
     }
@@ -64,12 +69,13 @@ class RingActivity : ComponentActivity() {
     @Composable
     private fun RingContent() {
         val alarm by RingingAlarm.current.collectAsStateWithLifecycle()
+        val briefing by RingingAlarm.briefing.collectAsStateWithLifecycle()
         // The service publishes the alarm a moment after the screen may open.
         var seenAlarm by remember { mutableStateOf(false) }
-        LaunchedEffect(alarm) {
+        LaunchedEffect(alarm, briefing) {
             when {
-                alarm != null -> seenAlarm = true
-                seenAlarm -> finish() // Dismissed, snoozed or timed out.
+                alarm != null || briefing -> seenAlarm = true
+                seenAlarm -> finish() // Dismissed, snoozed, timed out or briefing over.
                 else -> {
                     delay(STALE_SCREEN_TIMEOUT_MS)
                     finish() // Opened without a ringing alarm.
@@ -78,12 +84,14 @@ class RingActivity : ComponentActivity() {
         }
         // Back must not hide a ringing alarm by accident.
         BackHandler {}
-        alarm?.let {
-            RingScreen(
-                alarm = it,
+        val ringing = alarm
+        when {
+            ringing != null -> RingScreen(
+                alarm = ringing,
                 onSnooze = { sendToService(AlarmService.ACTION_SNOOZE) },
                 onDismiss = { sendToService(AlarmService.ACTION_DISMISS) },
             )
+            briefing -> BriefingScreen(onStop = { sendToService(AlarmService.ACTION_STOP_BRIEFING) })
         }
     }
 
@@ -132,6 +140,34 @@ private fun RingScreen(alarm: Alarm, onSnooze: () -> Unit, onDismiss: () -> Unit
                 Button(onClick = onDismiss, modifier = Modifier.weight(1f).height(64.dp)) {
                     Text(stringResource(R.string.ring_dismiss), style = MaterialTheme.typography.titleMedium)
                 }
+            }
+        }
+    }
+}
+
+/** Shown while today's events are read aloud after Dismiss. */
+@Composable
+private fun BriefingScreen(onStop: () -> Unit) {
+    Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .safeDrawingPadding()
+                .padding(24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
+        ) {
+            val now = rememberCurrentMinute()
+            Text(text = formatTime(now.hour, now.minute), style = MaterialTheme.typography.displayLarge)
+            Spacer(modifier = Modifier.height(8.dp))
+            Text(
+                text = stringResource(R.string.notification_briefing_title),
+                style = MaterialTheme.typography.headlineSmall,
+                textAlign = TextAlign.Center,
+            )
+            Spacer(modifier = Modifier.height(64.dp))
+            FilledTonalButton(onClick = onStop, modifier = Modifier.fillMaxWidth().height(64.dp)) {
+                Text(stringResource(R.string.notification_briefing_stop), style = MaterialTheme.typography.titleMedium)
             }
         }
     }
