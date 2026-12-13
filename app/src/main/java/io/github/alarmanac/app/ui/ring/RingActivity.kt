@@ -26,6 +26,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -42,6 +43,7 @@ import io.github.alarmanac.app.data.Alarm
 import io.github.alarmanac.app.ui.formatTime
 import io.github.alarmanac.app.ui.theme.AlarmanacTheme
 import kotlinx.coroutines.delay
+import java.time.LocalTime
 
 /**
  * Full-screen ring screen, shown over the lock screen. It only displays the ringing
@@ -108,7 +110,10 @@ private fun RingScreen(alarm: Alarm, onSnooze: () -> Unit, onDismiss: () -> Unit
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
-            Text(text = formatTime(alarm.hour, alarm.minute), style = MaterialTheme.typography.displayLarge)
+            // The current time, like the stock clock: after a snooze or a long ring it
+            // differs from the alarm's set time.
+            val now = rememberCurrentMinute()
+            Text(text = formatTime(now.hour, now.minute), style = MaterialTheme.typography.displayLarge)
             Spacer(modifier = Modifier.height(8.dp))
             Text(
                 text = alarm.label.ifEmpty { stringResource(R.string.notification_alarm_title) },
@@ -129,6 +134,20 @@ private fun RingScreen(alarm: Alarm, onSnooze: () -> Unit, onDismiss: () -> Unit
             }
         }
     }
+}
+
+/** The local time, updated at the start of every minute (time-zone changes included). */
+@Composable
+private fun rememberCurrentMinute(): LocalTime {
+    val now by produceState(initialValue = LocalTime.now()) {
+        while (true) {
+            val current = LocalTime.now()
+            value = current
+            // Sleep until just after the next minute starts.
+            delay(60_000L - current.second * 1_000L - current.nano / 1_000_000L + 50L)
+        }
+    }
+    return now
 }
 
 @Preview(showBackground = true)
