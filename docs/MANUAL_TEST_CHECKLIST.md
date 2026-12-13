@@ -2,6 +2,8 @@
 
 Run on a real phone before every release. Record the date, device and result.
 Device so far: Samsung SM-A576B, Android 17 (API 37).
+On this phone the text-to-speech settings are under Accessibility > TalkBack >
+Settings > Text-to-speech.
 
 Legend: ✅ passed (date) · ⏳ to do · ➖ not possible on this device
 
@@ -42,7 +44,7 @@ Legend: ✅ passed (date) · ⏳ to do · ➖ not possible on this device
 | After Dismiss on a locked phone, the briefing is read completely in Italian | ✅ 2026-12-13 |
 | Same in English (app language English) | ✅ 2026-12-13 |
 | Briefing off: nothing is read after Dismiss | ✅ 2026-12-13 |
-| No TTS voice for the app language: default voice used, notification shown (covered by DismissBriefingTest) | ➖ 2026-12-13 |
+| No TTS voice for the app language: default voice used, notification shown. Not reproducible on this phone: the Samsung and Google engines both have Italian and installed voices cannot be deleted; covered by `DismissBriefingTest.missingVoice_showsHint` | ➖ 2026-12-13 |
 
 ### Options, Info, languages
 
