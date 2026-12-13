@@ -3,8 +3,25 @@
 An open-source alarm clock for Android that can read today's calendar events aloud
 after you dismiss an alarm.
 
-> **Status: work in progress.** The first version (MVP) is being built step by step,
-> following [docs/MVP_PLAN.md](docs/MVP_PLAN.md). There is no release yet.
+## Why this app exists
+
+Until a few months ago my mornings went like this: the alarm on my Android phone
+went off, I turned it off, and the Google Assistant read me the day's appointments
+from Google Calendar. Small thing, big help before the first coffee.
+
+Then it stopped. As far as I can tell, alarm routines like this one belong to the
+Google Assistant, and they don't carry over to Gemini, which is replacing the
+Assistant on Android phones. I'm sure Google will bring something like it back
+sooner or later, and when that happens this app can happily retire. Until then, I
+missed my morning briefing, so I built one.
+
+Alarmanac is a hobby project, made for fun in my spare time. If it helps even one
+other person who misses that feature, it was worth it. It's free and it stays free:
+no ads, no in-app purchases, no "buy me a coffee" button. If you like it, a nice
+review is all the payment I need. 🙂
+
+> **Status:** version 0.1.0, the first version (MVP), built step by step following
+> [docs/MVP_PLAN.md](docs/MVP_PLAN.md). Not yet published on a store.
 
 ## Features
 
