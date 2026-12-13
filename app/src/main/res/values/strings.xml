@@ -79,4 +79,35 @@
     <!-- Debug-only preview of the briefing -->
     <string name="briefing_preview">Preview briefing</string>
     <string name="briefing_preview_no_access">Calendar access is off.</string>
+
+    <!-- Overflow menu of the alarm list -->
+    <string name="action_more_options">More options</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="menu_options">Options</string>
+    <string name="menu_report_bug">Report a bug</string>
+    <string name="menu_info">Info</string>
+
+    <!-- Options screen -->
+    <string name="options_title">Options</string>
+    <string name="options_same_as_system">Same as system</string>
+    <string name="options_time_format">Time format</string>
+    <string name="options_time_12h">12-hour</string>
+    <string name="options_time_24h">24-hour</string>
+    <string name="options_theme">Theme</string>
+    <string name="options_theme_light">Light</string>
+    <string name="options_theme_dark">Dark</string>
+
+    <!-- Report a bug -->
+    <string name="bug_report_title">Report a bug</string>
+    <string name="bug_report_text">This opens the Alarmanac page on GitHub in your browser, where you can describe the problem. You need a free GitHub account. The form is filled in with the app version, Android version, phone model and app language; nothing else is sent, and nothing is sent until you submit the form.</string>
+    <string name="bug_report_continue">Open GitHub</string>
+    <string name="no_browser">No browser found to open the page.</string>
+
+    <!-- Info screen -->
+    <string name="info_title">Info</string>
+    <!-- %1$s: version name, e.g. 1.0 -->
+    <string name="info_version">Version %1$s</string>
+    <string name="info_description">Open-source alarm clock that can read today\'s calendar events aloud. Free software under the GNU GPL v3.</string>
+    <string name="info_whats_new">What\'s new</string>
+    <string name="info_source_code">Source code on GitHub</string>
 </resources>

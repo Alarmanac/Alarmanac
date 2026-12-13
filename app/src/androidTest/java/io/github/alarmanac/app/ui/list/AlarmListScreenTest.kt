@@ -48,6 +48,37 @@ class AlarmListScreenTest {
     }
 
     @Test
+    fun overflowMenu_showsOptionsReportBugInfo_andReportsClicks() {
+        val clicked = mutableListOf<String>()
+        composeRule.setContent {
+            AlarmanacTheme {
+                AlarmListScreen(
+                    uiState = AlarmListUiState(isLoading = false),
+                    onAddAlarm = {},
+                    onAlarmClick = {},
+                    onEnabledChange = { _, _ -> },
+                    onOpenOptions = { clicked += "options" },
+                    onReportBug = { clicked += "bug" },
+                    onOpenInfo = { clicked += "info" },
+                )
+            }
+        }
+
+        val entries = listOf(
+            R.string.menu_options to "options",
+            R.string.menu_report_bug to "bug",
+            R.string.menu_info to "info",
+        )
+        entries.forEach { (label, _) ->
+            composeRule.onNodeWithContentDescription(context.getString(R.string.action_more_options)).performClick()
+            entries.forEach { (shown, _) -> composeRule.onNodeWithText(context.getString(shown)).assertIsDisplayed() }
+            composeRule.onNodeWithText(context.getString(label)).performClick()
+        }
+
+        assertEquals(listOf("options", "bug", "info"), clicked)
+    }
+
+    @Test
     fun alarmRow_showsLabelAndSummary_andReportsClicks() {
         var clickedId: Long? = null
         var toggled: Pair<Long, Boolean>? = null

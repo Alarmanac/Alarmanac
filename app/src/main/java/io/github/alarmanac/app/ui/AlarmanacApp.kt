@@ -1,5 +1,8 @@
 package io.github.alarmanac.app.ui
 
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -12,12 +15,37 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.compose.ui.res.stringResource
+import io.github.alarmanac.app.BuildConfig
+import io.github.alarmanac.app.R
 import io.github.alarmanac.app.data.NEW_ALARM_ID
+import io.github.alarmanac.app.ui.info.ChangelogScreen
+import io.github.alarmanac.app.ui.info.InfoScreen
+import io.github.alarmanac.app.ui.info.Links
+import io.github.alarmanac.app.ui.info.bugReportUrl
+import io.github.alarmanac.app.ui.info.currentBugReportInfo
+import io.github.alarmanac.app.ui.info.openInBrowser
+import io.github.alarmanac.app.ui.options.OptionsScreen
+import io.github.alarmanac.app.ui.options.OptionsViewModel
 import io.github.alarmanac.app.ui.edit.AlarmEditScreen
 import io.github.alarmanac.app.ui.edit.AlarmEditViewModel
 import io.github.alarmanac.app.ui.list.AlarmListScreen
 import io.github.alarmanac.app.ui.list.AlarmListViewModel
 import io.github.alarmanac.app.ui.list.openSettingsFor
+
+private enum class Page { LIST, OPTIONS, INFO, CHANGELOG }
+
+/** Explains what "Report a bug" does before leaving the app. */
+@Composable
+private fun BugReportDialog(onContinue: () -> Unit, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.bug_report_title)) },
+        text = { Text(stringResource(R.string.bug_report_text)) },
+        confirmButton = { TextButton(onClick = onContinue) { Text(stringResource(R.string.bug_report_continue)) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } },
+    )
+}
 
 /**
  * Root composable. Switches between the list and the edit screen with plain state
@@ -44,12 +72,44 @@ fun AlarmanacApp() {
     var onCalendarResult by remember { mutableStateOf<(Boolean) -> Unit>({}) }
     val requestCalendarPermission = rememberCalendarPermissionRequest { granted -> onCalendarResult(granted) }
 
+    // Secondary screen opened from the list's ⋮ menu.
+    var page by rememberSaveable { mutableStateOf(Page.LIST) }
+    var showBugReportDialog by rememberSaveable { mutableStateOf(false) }
+    val context = LocalContext.current
+
+    if (showBugReportDialog) {
+        BugReportDialog(
+            onContinue = {
+                showBugReportDialog = false
+                openInBrowser(context, bugReportUrl(currentBugReportInfo(context)))
+            },
+            onDismiss = { showBugReportDialog = false },
+        )
+    }
+
     val id = editingId
-    if (id == null) {
+    if (id == null && page == Page.OPTIONS) {
+        val optionsViewModel: OptionsViewModel = viewModel(factory = OptionsViewModel.Factory)
+        val settings by optionsViewModel.settings.collectAsStateWithLifecycle()
+        OptionsScreen(
+            settings = settings,
+            onTimeFormatChange = optionsViewModel::setTimeFormat,
+            onThemeModeChange = optionsViewModel::setThemeMode,
+            onBack = { page = Page.LIST },
+        )
+    } else if (id == null && page == Page.INFO) {
+        InfoScreen(
+            versionName = BuildConfig.VERSION_NAME,
+            onWhatsNew = { page = Page.CHANGELOG },
+            onOpenRepository = { openInBrowser(context, Links.REPOSITORY) },
+            onBack = { page = Page.LIST },
+        )
+    } else if (id == null && page == Page.CHANGELOG) {
+        ChangelogScreen(onBack = { page = Page.INFO })
+    } else if (id == null) {
         val listViewModel: AlarmListViewModel = viewModel(factory = AlarmListViewModel.Factory)
         val uiState by listViewModel.uiState.collectAsStateWithLifecycle()
         val issues by listViewModel.issues.collectAsStateWithLifecycle()
-        val context = LocalContext.current
         // Permissions can change in Settings while the app is in the background.
         LifecycleResumeEffect(listViewModel) {
             listViewModel.refreshIssues()
@@ -65,6 +125,9 @@ fun AlarmanacApp() {
             },
             issues = issues,
             onFixIssue = { openSettingsFor(context, it) },
+            onOpenOptions = { page = Page.OPTIONS },
+            onReportBug = { showBugReportDialog = true },
+            onOpenInfo = { page = Page.INFO },
         )
     } else {
         val editViewModel: AlarmEditViewModel = viewModel(

@@ -77,5 +77,35 @@
 
     <!-- Anteprima del riepilogo (solo build di debug) -->
     <string name="briefing_preview">Anteprima del riepilogo</string>
+
+    <!-- Menu della lista sveglie -->
+    <string name="action_more_options">Altre opzioni</string>
+    <string name="action_cancel">Annulla</string>
+    <string name="menu_options">Opzioni</string>
+    <string name="menu_report_bug">Segnala un bug</string>
+    <string name="menu_info">Info</string>
+
+    <!-- Schermata Opzioni -->
+    <string name="options_title">Opzioni</string>
+    <string name="options_same_as_system">Come il sistema</string>
+    <string name="options_time_format">Formato orario</string>
+    <string name="options_time_12h">12 ore</string>
+    <string name="options_time_24h">24 ore</string>
+    <string name="options_theme">Tema</string>
+    <string name="options_theme_light">Chiaro</string>
+    <string name="options_theme_dark">Scuro</string>
+
+    <!-- Segnala un bug -->
+    <string name="bug_report_title">Segnala un bug</string>
+    <string name="bug_report_text">Si apre nel browser la pagina di Alarmanac su GitHub, dove puoi descrivere il problema. Serve un account GitHub gratuito. Il modulo viene compilato con la versione dell\'app, la versione di Android, il modello del telefono e la lingua dell\'app; nient\'altro viene inviato, e niente viene inviato finché non invii il modulo.</string>
+    <string name="bug_report_continue">Apri GitHub</string>
+    <string name="no_browser">Nessun browser trovato per aprire la pagina.</string>
+
+    <!-- Schermata Info -->
+    <string name="info_title">Info</string>
+    <string name="info_version">Versione %1$s</string>
+    <string name="info_description">Sveglia open source che può leggere ad alta voce gli impegni di oggi del calendario. Software libero con licenza GNU GPL v3.</string>
+    <string name="info_whats_new">Novità</string>
+    <string name="info_source_code">Codice sorgente su GitHub</string>
     <string name="briefing_preview_no_access">L\'accesso al calendario è disattivato.</string>
 </resources>

@@ -1,6 +1,7 @@
 package io.github.alarmanac.app.ui.list
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
@@ -15,9 +16,12 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
@@ -25,6 +29,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -57,11 +65,17 @@ fun AlarmListScreen(
     modifier: Modifier = Modifier,
     issues: List<ReliabilityIssue> = emptyList(),
     onFixIssue: (ReliabilityIssue) -> Unit = {},
+    onOpenOptions: () -> Unit = {},
+    onReportBug: () -> Unit = {},
+    onOpenInfo: () -> Unit = {},
 ) {
     Scaffold(
         modifier = modifier.fillMaxSize(),
         topBar = {
-            TopAppBar(title = { Text(stringResource(R.string.alarm_list_title)) })
+            TopAppBar(
+                title = { Text(stringResource(R.string.alarm_list_title)) },
+                actions = { OverflowMenu(onOpenOptions, onReportBug, onOpenInfo) },
+            )
         },
         floatingActionButton = {
             FloatingActionButton(onClick = onAddAlarm) {
@@ -81,6 +95,37 @@ fun AlarmListScreen(
                 )
             }
             AlarmListContent(uiState, innerPadding, onAlarmClick, onEnabledChange)
+        }
+    }
+}
+
+/** The ⋮ button and its menu: Options, Report a bug, Info. */
+@Composable
+private fun OverflowMenu(onOpenOptions: () -> Unit, onReportBug: () -> Unit, onOpenInfo: () -> Unit) {
+    // `by remember { mutableStateOf(...) }`: state kept across recompositions; changing
+    // it redraws the menu.
+    var expanded by remember { mutableStateOf(false) }
+    Box {
+        IconButton(onClick = { expanded = true }) {
+            Icon(
+                painter = painterResource(R.drawable.ic_more_vert),
+                contentDescription = stringResource(R.string.action_more_options),
+            )
+        }
+        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            listOf(
+                R.string.menu_options to onOpenOptions,
+                R.string.menu_report_bug to onReportBug,
+                R.string.menu_info to onOpenInfo,
+            ).forEach { (label, action) ->
+                DropdownMenuItem(
+                    text = { Text(stringResource(label)) },
+                    onClick = {
+                        expanded = false
+                        action()
+                    },
+                )
+            }
         }
     }
 }

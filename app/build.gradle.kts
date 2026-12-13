@@ -42,6 +42,34 @@ android {
     }
 }
 
+/** Copies the repository's CHANGELOG.md into the app's assets, so there is one source. */
+abstract class CopyChangelogTask : DefaultTask() {
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val changelog: RegularFileProperty
+
+    @get:OutputDirectory
+    abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun copy() {
+        val out = outputDir.get().asFile
+        out.deleteRecursively()
+        out.mkdirs()
+        changelog.get().asFile.copyTo(out.resolve("CHANGELOG.md"))
+    }
+}
+
+val copyChangelog = tasks.register<CopyChangelogTask>("copyChangelog") {
+    changelog.set(rootProject.layout.projectDirectory.file("CHANGELOG.md"))
+}
+
+androidComponents {
+    onVariants { variant ->
+        variant.sources.assets?.addGeneratedSourceDirectory(copyChangelog, CopyChangelogTask::outputDir)
+    }
+}
+
 room {
     // Exported schemas are committed so that future database migrations can be tested.
     schemaDirectory("$projectDir/schemas")

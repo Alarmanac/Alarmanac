@@ -64,6 +64,11 @@ Minimum Android version: 12 (API 31).
 
 ## Contributing
 
+To report a bug, use "Report a bug" in the app's ⋮ menu, or open a
+[new issue](https://github.com/Alarmanac/Alarmanac/issues/new/choose). Both need a
+GitHub account. The in-app entry opens the form in the browser with the app version,
+Android version, phone model and app language filled in; the app itself sends nothing.
+
 See [CONTRIBUTING.md](CONTRIBUTING.md). Third-party material and its licenses are
 listed in [THIRD_PARTY.md](THIRD_PARTY.md); changes in [CHANGELOG.md](CHANGELOG.md).
 
