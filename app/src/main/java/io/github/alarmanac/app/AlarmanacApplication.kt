@@ -1,6 +1,8 @@
 package io.github.alarmanac.app
 
 import android.app.Application
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.datastore.preferences.preferencesDataStoreFile
 import io.github.alarmanac.app.alarm.AlarmNotifications
 import io.github.alarmanac.app.alarm.AlarmScheduler
 import io.github.alarmanac.app.alarm.SystemExactAlarmClock
@@ -9,7 +11,9 @@ import io.github.alarmanac.app.calendar.CalendarBriefingSource
 import io.github.alarmanac.app.calendar.ContentResolverCalendarReader
 import io.github.alarmanac.app.data.AlarmRepository
 import io.github.alarmanac.app.data.AppDatabase
+import io.github.alarmanac.app.data.DataStoreSettingsRepository
 import io.github.alarmanac.app.data.RoomAlarmRepository
+import io.github.alarmanac.app.data.SettingsRepository
 
 /** Holds the app-wide singletons (simple manual dependency injection). */
 class AlarmanacApplication : Application() {
@@ -22,6 +26,14 @@ class AlarmanacApplication : Application() {
 
     val alarmRepository: AlarmRepository by lazy {
         RoomAlarmRepository(AppDatabase.create(this).alarmDao(), alarmScheduler)
+    }
+
+    val settingsRepository: SettingsRepository by lazy {
+        DataStoreSettingsRepository(
+            PreferenceDataStoreFactory.create {
+                preferencesDataStoreFile(DataStoreSettingsRepository.FILE_NAME)
+            },
+        )
     }
 
     override fun onCreate() {

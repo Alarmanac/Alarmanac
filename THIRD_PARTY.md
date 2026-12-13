@@ -23,6 +23,8 @@ ringtone or notification sound as fallbacks), chosen by the user in the system s
 | AndroidX Core, Activity, Lifecycle (incl. ViewModel Compose) | Apache-2.0 |
 | Jetpack Compose (UI, Material 3, tooling preview) | Apache-2.0 |
 | AndroidX Room | Apache-2.0 |
+| AndroidX DataStore (Preferences), with Okio | Apache-2.0 |
+| Protocol Buffers runtime, repackaged inside DataStore (`datastore-preferences-external-protobuf`) | BSD-3-Clause |
 | Kotlin standard library, kotlinx.coroutines | Apache-2.0 |
 
 ## Build and test tools (not shipped in the app)
