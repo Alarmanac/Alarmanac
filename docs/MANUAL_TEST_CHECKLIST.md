@@ -18,7 +18,7 @@ Legend: ✅ passed (date) · ⏳ to do · ➖ not possible on this device
 | Snooze: rings again after 10 minutes | ✅ 2026-12-12 |
 | Unanswered alarm stops by itself after 10 minutes | ⏳ |
 | Alarm volume stays constant for 60 s or more (Android 17 audio hardening) | ✅ 2026-12-13 |
-| Overnight alarm, phone unplugged (Doze) | ⏳ |
+| Overnight alarm, phone unplugged (Doze) | ✅ 2026-12-13 (light idle; forced deep idle via adb with min_time_to_alarm lowered to 1 min, then restored; heard on time) |
 | Silent mode: the alarm still rings | ✅ 2026-12-13 |
 | Do Not Disturb on: the alarm still rings | ✅ 2026-12-13 |
 
@@ -52,6 +52,6 @@ Legend: ✅ passed (date) · ⏳ to do · ➖ not possible on this device
 | 12/24-hour in the list, time picker, ring screen and briefing | ✅ 2026-12-13 |
 | Options kept after removing the app from recents | ✅ 2026-12-13 |
 | Ring screen shows the current time | ✅ 2026-12-13 |
-| Info: version 0.1.0, "What's new" readable offline | ⏳ (0.1.0 build) |
+| Info: version 0.1.0, "What's new" readable offline | ✅ 2026-12-13 |
 | Report a bug and source code link open GitHub (logged in; 404 while the repository is private) | ✅ 2026-12-13 |
 | App language Italian and English (per-app language setting) | ✅ 2026-12-13 |
