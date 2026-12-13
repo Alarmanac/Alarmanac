@@ -13,10 +13,10 @@ Legend: ✅ passed (date) · ⏳ to do · ➖ not possible on this device
 |---|---|
 | Create, edit, toggle and delete an alarm; data kept after force-stop | ✅ 2026-12-12 |
 | One-time alarm rings once and turns itself off | ✅ 2026-12-12 |
-| Repeating alarm: rings on the chosen days only | ⏳ |
+| Repeating alarm: rings on the chosen days only | ✅ 2026-12-13 |
 | Locked phone, screen off: screen turns on, alarm rings, Dismiss stops it | ✅ 2026-12-12 |
 | Snooze: rings again after 10 minutes | ✅ 2026-12-12 |
-| Unanswered alarm stops by itself after 10 minutes | ⏳ |
+| Unanswered alarm stops by itself after 10 minutes | ✅ 2026-12-13 |
 | Alarm volume stays constant for 60 s or more (Android 17 audio hardening) | ✅ 2026-12-13 |
 | Overnight alarm, phone unplugged (Doze) | ✅ 2026-12-13 (light idle; forced deep idle via adb with min_time_to_alarm lowered to 1 min, then restored; heard on time) |
 | Silent mode: the alarm still rings | ✅ 2026-12-13 |
@@ -41,8 +41,8 @@ Legend: ✅ passed (date) · ⏳ to do · ➖ not possible on this device
 | Preview matches today's calendar (timed, all-day, recurring events) | ✅ 2026-12-12 |
 | After Dismiss on a locked phone, the briefing is read completely in Italian | ✅ 2026-12-13 |
 | Same in English (app language English) | ✅ 2026-12-13 |
-| Briefing off: nothing is read after Dismiss | ⏳ |
-| No TTS voice for the app language: default voice used, notification shown | ⏳ |
+| Briefing off: nothing is read after Dismiss | ✅ 2026-12-13 |
+| No TTS voice for the app language: default voice used, notification shown (covered by DismissBriefingTest) | ➖ 2026-12-13 |
 
 ### Options, Info, languages
 
