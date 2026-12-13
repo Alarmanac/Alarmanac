@@ -20,6 +20,8 @@ other person who misses that feature, it was worth it. It's free and it stays fr
 no ads, no in-app purchases, no "buy me a coffee" button. If you like it, a nice
 review is all the payment I need. 🙂
 
+*Alarmanac is an independent project and is not affiliated with or endorsed by Google.*
+
 > **Status:** version 0.1.0, the first version (MVP), built step by step following
 > [docs/MVP_PLAN.md](docs/MVP_PLAN.md). Not yet published on a store.
 
