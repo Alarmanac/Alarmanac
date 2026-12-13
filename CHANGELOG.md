@@ -6,6 +6,11 @@ project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- The volume keys change the volume of the spoken briefing, also on the lock
+  screen. When the briefing ends, the alarm volume goes back to its previous value.
+
 ## [0.1.0] - 2026-12-13
 
 First version (MVP).

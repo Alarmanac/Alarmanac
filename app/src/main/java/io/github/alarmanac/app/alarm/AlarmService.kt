@@ -22,6 +22,7 @@ import androidx.core.app.ServiceCompat
 import io.github.alarmanac.app.AlarmanacApplication
 import io.github.alarmanac.app.R
 import io.github.alarmanac.app.data.Alarm
+import io.github.alarmanac.app.speech.BriefingVolumeKeys
 import io.github.alarmanac.app.speech.TtsBriefingSpeaker
 import java.util.Calendar
 import kotlinx.coroutines.CoroutineScope
@@ -60,6 +61,7 @@ class AlarmService : Service() {
     private var timeoutJob: Job? = null
     private var briefingJob: Job? = null
     private val audioFocus by lazy { AlarmAudioFocus(this) }
+    private val volumeKeys by lazy { BriefingVolumeKeys(this) }
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -134,8 +136,15 @@ class AlarmService : Service() {
     private fun startBriefing(alarm: Alarm) {
         goForeground(AlarmNotifications.briefing(this))
         briefingJob = scope.launch {
-            val result = dismissBriefing.run(alarm)
-            Log.i(TAG, "Briefing finished: $result")
+            // Volume keys change the voice; the alarm volume is restored at the end,
+            // also when the briefing is stopped or interrupted.
+            volumeKeys.start()
+            try {
+                val result = dismissBriefing.run(alarm)
+                Log.i(TAG, "Briefing finished: $result")
+            } finally {
+                volumeKeys.stop()
+            }
             briefingJob = null
             stopIfIdle()
         }
@@ -229,6 +238,8 @@ class AlarmService : Service() {
         stopOutput()
         audioFocus.release()
         timeoutJob?.cancel()
+        // Right away: the briefing's own cleanup would only run after the service is gone.
+        if (briefingJob != null) volumeKeys.stop()
         scope.cancel()
         RingingAlarm.set(null)
         wakeLock?.takeIf { it.isHeld }?.release()
