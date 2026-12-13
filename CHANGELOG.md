@@ -27,4 +27,12 @@ project uses [Semantic Versioning](https://semver.org/).
   the voice for the app language is missing, the default voice is used and a
   notification explains how to add it. The debug preview is read aloud too.
 - Audio focus is requested while an alarm rings.
+- The ring screen shows the current time.
+- Menu (⋮) on the alarm list with Options, Report a bug and Info.
+- Options: time format (same as system, 12-hour, 24-hour) and theme (same as system,
+  light, dark), also used by the spoken briefing.
+- Report a bug: opens the bug report form on GitHub in the browser, with the app
+  version, Android version, phone model and app language filled in. Needs a GitHub
+  account; the app itself sends nothing.
+- Info: version, this changelog (readable offline) and a link to the source code.
 - English and Italian translations.
