@@ -11,7 +11,7 @@ Everything listed here is used under a license compatible with GPL-3.0.
 | `app/src/main/res/drawable/ic_arrow_back.xml` | "arrow_back" icon, Material Icons by Google | Apache-2.0 |
 | `app/src/main/res/drawable/ic_more_vert.xml` | "more_vert" icon, Material Icons by Google | Apache-2.0 |
 | `app/src/main/res/drawable/ic_campaign.xml` | "campaign" icon, [Material Symbols](https://github.com/google/material-design-icons) (outlined) by Google | Apache-2.0 |
-| `app/src/main/res/mipmap-*/ic_launcher*`, `drawable/ic_launcher_*` | Default launcher icon from the Android Studio project template (placeholder, to be replaced by an original logo) | Apache-2.0 |
+| `app/src/main/res/mipmap-*/ic_launcher*`, `values/ic_launcher_background.xml`, `docs/art/icon-source.jpg` | App icon: original artwork by the project author (Alberto) | GPL-3.0, same as the project |
 
 ## Sounds
 

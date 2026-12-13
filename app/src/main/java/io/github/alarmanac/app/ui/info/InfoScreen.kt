@@ -2,6 +2,7 @@ package io.github.alarmanac.app.ui.info
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -26,6 +27,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
@@ -92,14 +94,22 @@ fun InfoScreen(
 }
 
 /**
- * The launcher icon, drawn from its two layers (Compose cannot draw an adaptive icon
- * directly). Placeholder until the original logo exists.
+ * The launcher icon, drawn from its two layers: the background color and the
+ * foreground bitmap (Compose cannot draw an adaptive icon directly).
  */
 @Composable
 private fun AppLogo() {
-    Box(modifier = Modifier.size(96.dp).clip(CircleShape)) {
-        Image(painterResource(R.drawable.ic_launcher_background), contentDescription = null)
-        Image(painterResource(R.drawable.ic_launcher_foreground), contentDescription = null)
+    Box(
+        modifier = Modifier
+            .size(96.dp)
+            .clip(CircleShape)
+            .background(colorResource(R.color.ic_launcher_background)),
+    ) {
+        Image(
+            painterResource(R.mipmap.ic_launcher_foreground),
+            contentDescription = null,
+            modifier = Modifier.fillMaxSize(),
+        )
     }
 }
 

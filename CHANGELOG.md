@@ -13,6 +13,10 @@ project uses [Semantic Versioning](https://semver.org/).
   the briefing ends, the alarm volume goes back to its previous value.
 - A megaphone icon in the alarm list marks the alarms that read today's events.
 
+### Changed
+
+- New app icon.
+
 ## [0.1.0] - 2026-12-13
 
 First version (MVP).
