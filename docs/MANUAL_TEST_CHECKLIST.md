@@ -19,16 +19,16 @@ Legend: ✅ passed (date) · ⏳ to do · ➖ not possible on this device
 | Unanswered alarm stops by itself after 10 minutes | ⏳ |
 | Alarm volume stays constant for 60 s or more (Android 17 audio hardening) | ✅ 2026-12-13 |
 | Overnight alarm, phone unplugged (Doze) | ⏳ |
-| Silent mode: the alarm still rings | ⏳ |
-| Do Not Disturb on: the alarm still rings | ⏳ |
+| Silent mode: the alarm still rings | ✅ 2026-12-13 |
+| Do Not Disturb on: the alarm still rings | ✅ 2026-12-13 |
 
 ### Reliability
 
 | Check | Result |
 |---|---|
-| Reboot, then unlock: an alarm set 5 minutes ahead still rings | ⏳ |
+| Reboot, then unlock: an alarm set 5 minutes ahead still rings | ✅ 2026-12-13 |
 | App update (reinstall): alarms rescheduled | ✅ 2026-12-12 |
-| Time-zone change in Settings, then back: alarms still at the right local time | ⏳ |
+| Time-zone change in Settings, then back: alarms still at the right local time | ✅ 2026-12-13 |
 | Notifications blocked: banner shown; alarm sounds; opening the app shows the ring screen | ✅ 2026-12-12 |
 | Full-screen alarms not allowed: banner shown, button opens the right settings page | ✅ 2026-12-12 |
 | Exact-alarm banner on Android 12 (API 31-32) | ➖ no device |
