@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -190,11 +192,23 @@ private fun AlarmRow(
                 if (alarm.label.isNotEmpty()) {
                     Text(text = alarm.label, style = MaterialTheme.typography.bodyLarge, color = contentColor)
                 }
-                Text(
-                    text = repeatSummaryText(repeatSummary(alarm.repeatDays, firstDayOfWeek())),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        text = repeatSummaryText(repeatSummary(alarm.repeatDays, firstDayOfWeek())),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    if (alarm.readBriefing) {
+                        Spacer(modifier = Modifier.width(8.dp))
+                        // Megaphone: this alarm reads today's events after Dismiss.
+                        Icon(
+                            painter = painterResource(R.drawable.ic_campaign),
+                            contentDescription = stringResource(R.string.alarm_reads_briefing),
+                            modifier = Modifier.size(18.dp),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
             }
             Switch(
                 checked = alarm.enabled,

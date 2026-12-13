@@ -11,6 +11,7 @@ project uses [Semantic Versioning](https://semver.org/).
 - The ring screen stays open while the briefing is read, with a Stop button.
   The volume keys change the volume of the alarm and of the spoken briefing; when
   the briefing ends, the alarm volume goes back to its previous value.
+- A megaphone icon in the alarm list marks the alarms that read today's events.
 
 ## [0.1.0] - 2026-12-13
 

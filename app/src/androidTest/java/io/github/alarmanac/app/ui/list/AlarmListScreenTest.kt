@@ -1,9 +1,11 @@
 package io.github.alarmanac.app.ui.list
 
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -108,5 +110,30 @@ class AlarmListScreenTest {
         )
         switch.assertIsOff().performClick()
         assertEquals(5L to true, toggled)
+    }
+
+    @Test
+    fun megaphoneIcon_shownOnlyForAlarmsWithBriefing() {
+        composeRule.setContent {
+            AlarmanacTheme {
+                AlarmListScreen(
+                    uiState = AlarmListUiState(
+                        isLoading = false,
+                        alarms = listOf(
+                            Alarm(id = 1, hour = 7, minute = 0, label = "With", readBriefing = true),
+                            Alarm(id = 2, hour = 8, minute = 0, label = "Without", readBriefing = false),
+                        ),
+                    ),
+                    onAddAlarm = {},
+                    onAlarmClick = {},
+                    onEnabledChange = { _, _ -> },
+                )
+            }
+        }
+
+        composeRule.onNodeWithText("Without").assertIsDisplayed()
+        composeRule.onAllNodesWithContentDescription(context.getString(R.string.alarm_reads_briefing))
+            .assertCountEquals(1)[0]
+            .assertIsDisplayed()
     }
 }

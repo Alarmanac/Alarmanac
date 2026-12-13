@@ -5,6 +5,7 @@
     <string name="alarm_list_empty_hint">Tocca il pulsante + per aggiungere una sveglia.</string>
     <string name="action_add_alarm">Aggiungi sveglia</string>
     <string name="alarm_enabled_switch">Sveglia delle %1$s</string>
+    <string name="alarm_reads_briefing">Legge gli impegni di oggi</string>
 
     <!-- Repeat summary shown under the alarm time -->
     <string name="repeat_once">Una volta</string>
