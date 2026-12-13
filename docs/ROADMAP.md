@@ -4,14 +4,10 @@ Planned work after the 0.1.0 MVP. Versions follow SemVer: patch releases
 for fixes, minor releases for features, 1.0.0 for the first public store
 release. The order can change; each item is designed and tested on its own.
 
-## 0.1.1 — Finish the base
+## 0.1.1 — Done
 
-- Run the manual checks still open in `docs/MANUAL_TEST_CHECKLIST.md`:
-  - repeat only on the selected days;
-  - automatic stop after 10 minutes of ringing;
-  - alarm with the briefing turned off;
-  - briefing when the TTS voice for the app language is missing.
-- Fix whatever these checks find.
+Closed 2026-12-13: all checks passed or covered, no fixes needed, no 0.1.1
+release (see `docs/MANUAL_TEST_CHECKLIST.md`).
 
 ## 0.2.0 — Everyday improvements
 
