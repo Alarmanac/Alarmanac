@@ -101,7 +101,7 @@ fun InfoScreen(
 private fun AppLogo() {
     Box(
         modifier = Modifier
-            .size(96.dp)
+            .size(144.dp)
             .clip(CircleShape)
             .background(colorResource(R.color.ic_launcher_background)),
     ) {
