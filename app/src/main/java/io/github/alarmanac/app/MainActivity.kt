@@ -2,7 +2,6 @@ package io.github.alarmanac.app
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
-import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -10,17 +9,15 @@ import androidx.lifecycle.repeatOnLifecycle
 import io.github.alarmanac.app.alarm.RingingAlarm
 import io.github.alarmanac.app.ui.ring.RingActivity
 import io.github.alarmanac.app.ui.AlarmanacApp
-import io.github.alarmanac.app.ui.theme.AlarmanacTheme
+import io.github.alarmanac.app.ui.setAlarmanacContent
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContent {
-            AlarmanacTheme {
-                AlarmanacApp()
-            }
+        setAlarmanacContent {
+            AlarmanacApp()
         }
         showRingScreenWhileRinging()
     }

@@ -4,10 +4,13 @@ import android.icu.text.ListFormatter
 import android.text.format.DateFormat
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import io.github.alarmanac.app.R
+import io.github.alarmanac.app.data.TimeFormat
+import io.github.alarmanac.app.data.use24Hour
 import io.github.alarmanac.app.ui.list.RepeatSummary
 import java.time.DayOfWeek
 import java.time.LocalTime
@@ -21,9 +24,13 @@ import java.util.Locale
 @ReadOnlyComposable
 fun currentLocale(): Locale = LocalConfiguration.current.locales[0]
 
-/** Whether the user chose a 24-hour clock in the system settings. */
+/** The time format chosen in the app options, provided by [AlarmanacContent]. */
+val LocalTimeFormat = staticCompositionLocalOf { TimeFormat.SYSTEM }
+
+/** Whether times use the 24-hour clock: the app option, or else the phone setting. */
 @Composable
-fun is24HourClock(): Boolean = DateFormat.is24HourFormat(LocalContext.current)
+fun is24HourClock(): Boolean =
+    LocalTimeFormat.current.use24Hour(DateFormat.is24HourFormat(LocalContext.current))
 
 @Composable
 fun firstDayOfWeek(): DayOfWeek = WeekFields.of(currentLocale()).firstDayOfWeek

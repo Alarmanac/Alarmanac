@@ -14,6 +14,7 @@ import io.github.alarmanac.app.data.AppDatabase
 import io.github.alarmanac.app.data.DataStoreSettingsRepository
 import io.github.alarmanac.app.data.RoomAlarmRepository
 import io.github.alarmanac.app.data.SettingsRepository
+import kotlinx.coroutines.flow.first
 
 /** Holds the app-wide singletons (simple manual dependency injection). */
 class AlarmanacApplication : Application() {
@@ -21,7 +22,11 @@ class AlarmanacApplication : Application() {
     val alarmScheduler: AlarmScheduler by lazy { AlarmScheduler(SystemExactAlarmClock(this)) }
 
     val briefingSource: BriefingSource by lazy {
-        CalendarBriefingSource(this, ContentResolverCalendarReader(this))
+        CalendarBriefingSource(
+            context = this,
+            reader = ContentResolverCalendarReader(this),
+            timeFormat = { settingsRepository.settings.first().timeFormat },
+        )
     }
 
     val alarmRepository: AlarmRepository by lazy {

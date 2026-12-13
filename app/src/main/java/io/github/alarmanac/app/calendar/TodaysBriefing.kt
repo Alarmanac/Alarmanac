@@ -3,6 +3,8 @@ package io.github.alarmanac.app.calendar
 import android.content.Context
 import android.text.format.DateFormat
 import io.github.alarmanac.app.R
+import io.github.alarmanac.app.data.TimeFormat
+import io.github.alarmanac.app.data.use24Hour
 import java.time.LocalTime
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
@@ -19,6 +21,8 @@ fun interface BriefingSource {
 class CalendarBriefingSource(
     context: Context,
     private val reader: CalendarReader,
+    /** The time format chosen in the app options. */
+    private val timeFormat: suspend () -> TimeFormat = { TimeFormat.SYSTEM },
     private val now: () -> ZonedDateTime = { ZonedDateTime.now() },
 ) : BriefingSource {
 
@@ -31,7 +35,7 @@ class CalendarBriefingSource(
             events = eventsOn(instances, now.toLocalDate(), now.zone),
             now = now.toLocalTime(),
             strings = ResourceBriefingStrings(context),
-            formatTime = timeFormatter(context),
+            formatTime = timeFormatter(context, timeFormat()),
         )
     }
 }
@@ -57,10 +61,10 @@ class ResourceBriefingStrings(private val context: Context) : BriefingStrings {
     override fun untitled() = context.getString(R.string.briefing_untitled)
 }
 
-/** Formats times for the app's locale and the system 12/24-hour setting. */
-fun timeFormatter(context: Context): (LocalTime) -> String {
+/** Formats times for the app's locale and the chosen (or system) 12/24-hour setting. */
+fun timeFormatter(context: Context, timeFormat: TimeFormat): (LocalTime) -> String {
     val locale = context.resources.configuration.locales[0]
-    val skeleton = if (DateFormat.is24HourFormat(context)) "Hm" else "hm"
+    val skeleton = if (timeFormat.use24Hour(DateFormat.is24HourFormat(context))) "Hm" else "hm"
     val formatter = DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, skeleton), locale)
     return { it.format(formatter) }
 }

@@ -6,7 +6,6 @@ import android.os.Bundle
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
-import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -41,6 +40,7 @@ import io.github.alarmanac.app.alarm.AlarmService
 import io.github.alarmanac.app.alarm.RingingAlarm
 import io.github.alarmanac.app.data.Alarm
 import io.github.alarmanac.app.ui.formatTime
+import io.github.alarmanac.app.ui.setAlarmanacContent
 import io.github.alarmanac.app.ui.theme.AlarmanacTheme
 import kotlinx.coroutines.delay
 import java.time.LocalTime
@@ -58,31 +58,32 @@ class RingActivity : ComponentActivity() {
         // Without this the lock screen turns the display off again after a few seconds.
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         enableEdgeToEdge()
-        setContent {
-            AlarmanacTheme {
-                val alarm by RingingAlarm.current.collectAsStateWithLifecycle()
-                // The service publishes the alarm a moment after the screen may open.
-                var seenAlarm by remember { mutableStateOf(false) }
-                LaunchedEffect(alarm) {
-                    when {
-                        alarm != null -> seenAlarm = true
-                        seenAlarm -> finish() // Dismissed, snoozed or timed out.
-                        else -> {
-                            delay(STALE_SCREEN_TIMEOUT_MS)
-                            finish() // Opened without a ringing alarm.
-                        }
-                    }
-                }
-                // Back must not hide a ringing alarm by accident.
-                BackHandler {}
-                alarm?.let {
-                    RingScreen(
-                        alarm = it,
-                        onSnooze = { sendToService(AlarmService.ACTION_SNOOZE) },
-                        onDismiss = { sendToService(AlarmService.ACTION_DISMISS) },
-                    )
+        setAlarmanacContent { RingContent() }
+    }
+
+    @Composable
+    private fun RingContent() {
+        val alarm by RingingAlarm.current.collectAsStateWithLifecycle()
+        // The service publishes the alarm a moment after the screen may open.
+        var seenAlarm by remember { mutableStateOf(false) }
+        LaunchedEffect(alarm) {
+            when {
+                alarm != null -> seenAlarm = true
+                seenAlarm -> finish() // Dismissed, snoozed or timed out.
+                else -> {
+                    delay(STALE_SCREEN_TIMEOUT_MS)
+                    finish() // Opened without a ringing alarm.
                 }
             }
+        }
+        // Back must not hide a ringing alarm by accident.
+        BackHandler {}
+        alarm?.let {
+            RingScreen(
+                alarm = it,
+                onSnooze = { sendToService(AlarmService.ACTION_SNOOZE) },
+                onDismiss = { sendToService(AlarmService.ACTION_DISMISS) },
+            )
         }
     }
 
