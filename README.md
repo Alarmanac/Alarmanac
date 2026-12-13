@@ -22,12 +22,25 @@ Working now:
 - Banners on the alarm list when a setting stops alarms from working properly
   (notifications, full-screen alarms, exact alarms), with a button to the right
   settings page.
+- Per alarm, a spoken briefing of today's calendar events after Dismiss, in the app
+  language (text-to-speech on the alarm volume).
+- Options: 12/24-hour format and light/dark theme, each "Same as system" by default.
+- Info screen with version, changelog and source code link; "Report a bug" opens the
+  GitHub issue form in the browser.
 - English and Italian.
 
-Planned for the MVP:
+## Known limitations (0.1.0)
 
-- Per alarm, a spoken briefing of today's calendar events after Dismiss.
-- Options (12/24-hour format, light/dark theme) and an Info screen.
+- If Alarmanac's notifications are blocked, the alarm still sounds but the ring
+  screen cannot open by itself: open the app to reach Dismiss and Snooze.
+- After a reboot, alarms are scheduled again only after the first unlock (no
+  direct-boot support yet).
+- If the phone has no text-to-speech voice for the app language, the default voice is
+  used and a notification explains how to add one (not yet tested on a device).
+- Android 17 logs a warning that it "would ignore" the app's audio focus request
+  while ringing. Today the request is granted; this is re-checked after Android updates.
+- Tested on one Android 17 phone only; Android 12 (API 31-32) has not been tested on
+  a device.
 
 ## Building
 
@@ -53,14 +66,14 @@ Minimum Android version: 12 (API 31).
 | `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_SYSTEM_EXEMPTED` | Keep playing the alarm while the app is in the background. |
 | `VIBRATE`, `WAKE_LOCK` | Vibrate and keep the device awake while ringing. |
 | `RECEIVE_BOOT_COMPLETED` | Schedule the alarms again after a reboot. |
-| `READ_CALENDAR` (planned) | Read today's events for the spoken briefing; asked only when you turn the briefing on. |
+| `READ_CALENDAR` | Read today's events for the spoken briefing; asked only when you turn the briefing on. |
 
 ## Privacy
 
 - No `INTERNET` permission: the app cannot send anything anywhere.
 - No Google Play Services, Firebase, analytics or ads.
-- Calendar events (planned feature) are read from the calendars already on your
-  device, only when the briefing is spoken. They are never stored or sent.
+- Calendar events are read from the calendars already on your device, only when the
+  briefing is spoken. They are never stored or sent. See [PRIVACY.md](PRIVACY.md).
 
 ## Contributing
 

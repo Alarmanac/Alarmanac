@@ -6,6 +6,10 @@ project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-13
+
+First version (MVP).
+
 ### Added
 
 - Alarm list with on/off switches; create, edit and delete alarms with time,
