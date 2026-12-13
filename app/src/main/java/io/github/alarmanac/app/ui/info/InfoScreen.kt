@@ -105,7 +105,9 @@ fun ChangelogScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
     BackHandler(onBack = onBack)
     val context = LocalContext.current
     val text = remember {
-        context.assets.open(CHANGELOG_ASSET).bufferedReader().use { it.readText() }
+        withoutEmptySections(
+            context.assets.open(CHANGELOG_ASSET).bufferedReader().use { it.readText() },
+        )
     }
     Scaffold(
         modifier = modifier.fillMaxSize(),
