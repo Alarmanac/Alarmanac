@@ -6,8 +6,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -189,22 +191,29 @@ private fun AlarmRow(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(text = time, style = MaterialTheme.typography.displaySmall, color = contentColor)
-                if (alarm.label.isNotEmpty()) {
-                    Text(text = alarm.label, style = MaterialTheme.typography.bodyLarge, color = contentColor)
-                }
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        text = repeatSummaryText(repeatSummary(alarm.repeatDays, firstDayOfWeek())),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+                // IntrinsicSize.Min: the row is as tall as its text lines, so the icon
+                // (fillMaxHeight) spans the label and the repeat line together.
+                Row(
+                    modifier = Modifier.height(IntrinsicSize.Min),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column {
+                        if (alarm.label.isNotEmpty()) {
+                            Text(text = alarm.label, style = MaterialTheme.typography.bodyLarge, color = contentColor)
+                        }
+                        Text(
+                            text = repeatSummaryText(repeatSummary(alarm.repeatDays, firstDayOfWeek())),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                     if (alarm.readBriefing) {
-                        Spacer(modifier = Modifier.width(8.dp))
+                        Spacer(modifier = Modifier.width(12.dp))
                         // Megaphone: this alarm reads today's events after Dismiss.
                         Icon(
                             painter = painterResource(R.drawable.ic_campaign),
                             contentDescription = stringResource(R.string.alarm_reads_briefing),
-                            modifier = Modifier.size(18.dp),
+                            modifier = Modifier.fillMaxHeight().aspectRatio(1f),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
