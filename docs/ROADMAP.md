@@ -1,0 +1,47 @@
+# Alarmanac roadmap
+
+Planned work after the 0.1.0 MVP. Versions follow SemVer: patch releases
+for fixes, minor releases for features, 1.0.0 for the first public store
+release. The order can change; each item is designed and tested on its own.
+
+## 0.1.1 — Finish the base
+
+- Run the manual checks still open in `docs/MANUAL_TEST_CHECKLIST.md`:
+  - repeat only on the selected days;
+  - automatic stop after 10 minutes of ringing;
+  - alarm with the briefing turned off;
+  - briefing when the TTS voice for the app language is missing.
+- Fix whatever these checks find.
+
+## 0.2.0 — Everyday improvements
+
+- Briefing volume follows the volume keys while the briefing is spoken.
+- Megaphone icon on alarms that have the briefing turned on.
+- Advanced options at the bottom of the alarm detail:
+  - ringtone choice;
+  - gradually increasing alarm volume (to be checked against the Android 17
+    background audio rules).
+- Choose which calendars the briefing reads (for example, skip work or
+  birthdays).
+- Small polish of the "What's new" screen.
+- Start the Google Play closed test (at least 12 testers for 14 consecutive
+  days are required for new personal developer accounts before production).
+
+## 0.3.0 — Look and feel
+
+- Redesigned alarm detail screen (design to be discussed first).
+- Custom color per alarm, decided inside the new design.
+- "Alarm in 1 hour" notification with a button to skip that ring.
+- Home screen widgets (screenshots of the desired widgets needed first).
+
+## 0.4.0 — More natural voices
+
+- Option to choose the TTS engine installed on the phone.
+- Short guide to free, offline TTS engines with better voices.
+- No bundled neural voice: it would make the app much larger and is not
+  needed to stay offline and F-Droid friendly.
+
+## Ideas not scheduled yet
+
+- Optional "first event tomorrow" at the end of the briefing.
+- Configurable snooze length and "skip next" for repeating alarms.
