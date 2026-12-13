@@ -15,7 +15,7 @@ Assistant on Android phones. I'm sure Google will bring something like it back
 sooner or later, and when that happens this app can happily retire. Until then, I
 missed my morning briefing, so I built one.
 
-Alarmanac is a hobby project, made for fun in my spare time. If it helps even one
+Alarmanac is a hobby project, made for fun in my spare time with the help of Claude Code. If it helps even one
 other person who misses that feature, it was worth it. It's free and it stays free:
 no ads, no in-app purchases, no "buy me a coffee" button. If you like it, a nice
 review is all the payment I need. 🙂
