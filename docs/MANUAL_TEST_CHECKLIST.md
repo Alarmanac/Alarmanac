@@ -57,3 +57,13 @@ Legend: ✅ passed (date) · ⏳ to do · ➖ not possible on this device
 | Info: version 0.1.0, "What's new" readable offline | ✅ 2026-12-13 |
 | Report a bug and source code link open GitHub (logged in; 404 while the repository is private) | ✅ 2026-12-13 |
 | App language Italian and English (per-app language setting) | ✅ 2026-12-13 |
+
+## Release 0.2.0
+
+### Briefing screen and volume
+
+| Check | Result |
+|---|---|
+| Ring screen stays open during the briefing; volume keys change the alarm volume and the voice; alarm volume restored at the end | ✅ 2026-12-13 |
+| Stop (Interrompi) button on the briefing screen stops the speech, closes the screen and restores the alarm volume | ⏳ |
+| A new alarm arriving during the briefing stops the briefing and rings normally | ⏳ |
