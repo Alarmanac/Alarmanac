@@ -5,6 +5,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -27,7 +28,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -104,8 +109,8 @@ private fun AppLogo() {
 fun ChangelogScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
     BackHandler(onBack = onBack)
     val context = LocalContext.current
-    val text = remember {
-        withoutEmptySections(
+    val blocks = remember {
+        parseChangelog(
             context.assets.open(CHANGELOG_ASSET).bufferedReader().use { it.readText() },
         )
     }
@@ -118,15 +123,56 @@ fun ChangelogScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
             )
         },
     ) { innerPadding ->
-        Text(
-            text = text,
-            style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
+        Column(
             modifier = Modifier
                 .padding(innerPadding)
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
                 .padding(16.dp),
+        ) {
+            blocks.forEachIndexed { index, block -> ChangelogBlockView(block, first = index == 0) }
+        }
+    }
+}
+
+@Composable
+private fun ChangelogBlockView(block: ChangelogBlock, first: Boolean) {
+    when (block) {
+        is ChangelogBlock.Version -> Text(
+            text = block.text,
+            style = MaterialTheme.typography.titleLarge,
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.padding(top = if (first) 0.dp else 24.dp, bottom = 8.dp),
         )
+        is ChangelogBlock.Group -> Text(
+            text = block.text,
+            style = MaterialTheme.typography.titleSmall,
+            modifier = Modifier.padding(top = 12.dp, bottom = 4.dp),
+        )
+        is ChangelogBlock.Paragraph -> Text(
+            text = withCode(block.text),
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.padding(vertical = 4.dp),
+        )
+        is ChangelogBlock.Bullet -> Row(modifier = Modifier.padding(vertical = 3.dp)) {
+            Text(
+                text = "•",
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.padding(start = 4.dp, end = 8.dp),
+            )
+            Text(text = withCode(block.text), style = MaterialTheme.typography.bodyMedium)
+        }
+    }
+}
+
+/** Shows `code` spans in a monospace font, without the backticks. */
+private fun withCode(text: String): AnnotatedString = buildAnnotatedString {
+    text.split('`').forEachIndexed { i, part ->
+        if (i % 2 == 1) {
+            withStyle(SpanStyle(fontFamily = FontFamily.Monospace)) { append(part) }
+        } else {
+            append(part)
+        }
     }
 }
 

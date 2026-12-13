@@ -25,3 +25,72 @@ fun withoutEmptySections(markdown: String): String {
     }
     return kept.joinToString("\n")
 }
+
+/** One block of the changelog as the "What's new" screen shows it. */
+sealed interface ChangelogBlock {
+    /** A version heading ("## [0.1.0] - 2026-12-13" becomes "0.1.0 - 2026-12-13"). */
+    data class Version(val text: String) : ChangelogBlock
+
+    /** A group heading inside a version, such as "Added". */
+    data class Group(val text: String) : ChangelogBlock
+
+    data class Bullet(val text: String) : ChangelogBlock
+
+    data class Paragraph(val text: String) : ChangelogBlock
+}
+
+/**
+ * Turns the small Markdown subset used in CHANGELOG.md into blocks. Only the version
+ * sections are kept: the file title and the introduction are for developers. Empty
+ * sections are dropped (see [withoutEmptySections]). Wrapped lines of a bullet or a
+ * paragraph are joined; links keep only their text; `code` marks are kept for the
+ * screen to style.
+ */
+fun parseChangelog(markdown: String): List<ChangelogBlock> {
+    val blocks = mutableListOf<ChangelogBlock>()
+    var current: StringBuilder? = null
+    var currentIsBullet = false
+    var inVersions = false
+
+    fun flush() {
+        val text = current?.toString()?.let(::inline) ?: return
+        blocks += if (currentIsBullet) ChangelogBlock.Bullet(text) else ChangelogBlock.Paragraph(text)
+        current = null
+    }
+
+    for (raw in withoutEmptySections(markdown).lines()) {
+        val line = raw.trimEnd()
+        when {
+            line.startsWith("## ") -> {
+                flush()
+                inVersions = true
+                blocks += ChangelogBlock.Version(inline(line.removePrefix("## ")))
+            }
+            !inVersions -> Unit
+            line.startsWith("### ") -> {
+                flush()
+                blocks += ChangelogBlock.Group(inline(line.removePrefix("### ")))
+            }
+            line.startsWith("- ") -> {
+                flush()
+                current = StringBuilder(line.removePrefix("- ").trim())
+                currentIsBullet = true
+            }
+            line.isBlank() -> flush()
+            current != null -> current!!.append(' ').append(line.trim())
+            else -> {
+                current = StringBuilder(line.trim())
+                currentIsBullet = false
+            }
+        }
+    }
+    flush()
+    return blocks
+}
+
+private val LINK = Regex("""\[([^\]]+)]\([^)]*\)""")
+private val BRACKETED = Regex("""\[([^\]]+)]""")
+
+/** "[text](url)" becomes "text"; "[0.1.0]" becomes "0.1.0". */
+private fun inline(text: String): String =
+    text.replace(LINK, "$1").replace(BRACKETED, "$1")
