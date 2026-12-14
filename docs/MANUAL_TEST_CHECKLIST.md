@@ -67,3 +67,16 @@ Legend: ✅ passed (date) · ⏳ to do · ➖ not possible on this device
 | Ring screen stays open during the briefing; volume keys change the alarm volume and the voice; alarm volume restored at the end | ✅ 2026-12-13 |
 | Stop (Interrompi) button on the briefing screen stops the speech, closes the screen and restores the alarm volume | ✅ 2026-12-13 |
 | A new alarm arriving during the briefing stops the briefing and rings normally | ✅ 2026-12-13 |
+
+### Advanced options (ringtone, gradual volume)
+
+| Check | Result |
+|---|---|
+| App update with data kept: database migrated to version 2, alarms kept and rescheduled | ✅ 2026-12-14 |
+| Ringtone: a Samsung sound chosen in the picker is the one that rings | ✅ 2026-12-14 |
+| Ringtone "Default": the default alarm sound rings | ✅ 2026-12-14 |
+| Gradual volume 30 s on a locked phone: starts quietly, reaches full volume; Android 17 log shows only the known "would be ignored/muted" warnings, focus granted | ✅ 2026-12-14 |
+| Snooze: the alarm rings again after 10 minutes with its own sound, the ramp starts again, then the briefing is read | ✅ 2026-12-14 |
+| Chosen sound deleted: "Ringtone not available" shown, the default alarm sound rings | ⏳ |
+| User-added sound (from the picker's "add" option) | ⏳ |
+| Bundled fallback beeps (needs every system sound to fail; covered by `AlarmSoundsTest`) | ➖ 2026-12-14 |
