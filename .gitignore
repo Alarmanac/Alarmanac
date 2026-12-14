@@ -29,3 +29,6 @@ keystore.properties
 
 # Local instructions for the AI assistant (kept out of the public repository)
 CLAUDE.md
+
+# Personal notes for the Google Play release (not part of the project)
+docs/play/
