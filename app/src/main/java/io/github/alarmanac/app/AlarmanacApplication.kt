@@ -16,7 +16,12 @@ import io.github.alarmanac.app.data.RoomAlarmRepository
 import io.github.alarmanac.app.data.SettingsRepository
 import kotlinx.coroutines.flow.first
 
-/** Holds the app-wide singletons (simple manual dependency injection). */
+/**
+ * Holds the app-wide singletons (simple manual dependency injection): screens, the
+ * ringing service and the broadcast receivers all reach them through
+ * `application as AlarmanacApplication`. They are `lazy`, so each one is created on
+ * first use, for example the database only when alarms are first read.
+ */
 class AlarmanacApplication : Application() {
 
     val alarmScheduler: AlarmScheduler by lazy { AlarmScheduler(SystemExactAlarmClock(this)) }

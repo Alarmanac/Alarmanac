@@ -6,6 +6,10 @@ import androidx.room.Query
 import androidx.room.Update
 import kotlinx.coroutines.flow.Flow
 
+/**
+ * Database queries for the `alarms` table. Room generates the code at build time (KSP)
+ * from these annotations; the SQL is checked against [AlarmEntity] when compiling.
+ */
 @Dao
 interface AlarmDao {
 

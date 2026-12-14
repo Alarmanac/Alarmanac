@@ -51,6 +51,8 @@ fun eventsOn(instances: List<CalendarInstance>, date: LocalDate, zone: ZoneId): 
                 val last = instance.end.atZone(ZoneOffset.UTC).toLocalDate().minusDays(1)
                 if (date in first..maxOf(first, last)) DayEvent(instance.title, allDay = true) else null
             } else {
+                // Starts before the day ends and ends after it starts. The second test also
+                // keeps zero-length events (end == begin) that start on this day.
                 val overlaps = instance.begin < dayEnd && (instance.end > dayStart || instance.begin >= dayStart)
                 if (!overlaps) return@mapNotNull null
                 val start = instance.begin.takeIf { it >= dayStart }?.atZone(zone)?.toLocalTime()

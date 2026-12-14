@@ -12,6 +12,11 @@ import io.github.alarmanac.app.ui.AlarmanacApp
 import io.github.alarmanac.app.ui.setAlarmanacContent
 import kotlinx.coroutines.launch
 
+/**
+ * The app's only regular screen: the alarm list, the alarm detail, the options and the
+ * info screen are composables switched by [AlarmanacApp]. The ring screen is a
+ * separate activity ([RingActivity]) because it must show over the lock screen.
+ */
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

@@ -18,6 +18,11 @@ interface ExactAlarmClock {
 /**
  * Keeps the system alarm for one [Alarm] in sync with its settings.
  *
+ * Only the next occurrence is registered with the system. When the alarm is dismissed,
+ * snoozed or stops by itself, the ringing service saves it again, which schedules the
+ * next one. Time-zone and clock changes, reboots and app updates are handled by
+ * [RescheduleReceiver], which calls this again for every alarm.
+ *
  * @param now current time in the device's time zone; a parameter for tests.
  */
 class AlarmScheduler(

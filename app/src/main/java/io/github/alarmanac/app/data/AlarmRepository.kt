@@ -42,6 +42,8 @@ class RoomAlarmRepository(
 
     override suspend fun setEnabled(id: Long, enabled: Boolean) {
         dao.setEnabled(id, enabled)
+        // Read the alarm back so the scheduler sees all its fields: it registers the next
+        // occurrence when enabled, and cancels the system alarm when disabled.
         get(id)?.let(scheduler::schedule)
     }
 
