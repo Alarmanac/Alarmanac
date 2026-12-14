@@ -25,6 +25,7 @@ import io.github.alarmanac.app.ui.info.Links
 import io.github.alarmanac.app.ui.info.bugReportUrl
 import io.github.alarmanac.app.ui.info.currentBugReportInfo
 import io.github.alarmanac.app.ui.info.openInBrowser
+import io.github.alarmanac.app.ui.options.CalendarsScreen
 import io.github.alarmanac.app.ui.options.OptionsScreen
 import io.github.alarmanac.app.ui.options.OptionsViewModel
 import io.github.alarmanac.app.ui.edit.AlarmEditScreen
@@ -33,7 +34,7 @@ import io.github.alarmanac.app.ui.list.AlarmListScreen
 import io.github.alarmanac.app.ui.list.AlarmListViewModel
 import io.github.alarmanac.app.ui.list.openSettingsFor
 
-private enum class Page { LIST, OPTIONS, INFO, CHANGELOG }
+private enum class Page { LIST, OPTIONS, CALENDARS, INFO, CHANGELOG }
 
 /** Explains what "Report a bug" does before leaving the app. */
 @Composable
@@ -88,7 +89,8 @@ fun AlarmanacApp() {
     }
 
     val id = editingId
-    if (id == null && page == Page.OPTIONS) {
+    if (id == null && (page == Page.OPTIONS || page == Page.CALENDARS)) {
+        // Both pages share one OptionsViewModel (it lives as long as the activity).
         val optionsViewModel: OptionsViewModel = viewModel(factory = OptionsViewModel.Factory)
         val settings by optionsViewModel.settings.collectAsStateWithLifecycle()
         val calendars by optionsViewModel.calendars.collectAsStateWithLifecycle()
@@ -97,18 +99,28 @@ fun AlarmanacApp() {
             optionsViewModel.refreshCalendars()
             onPauseOrDispose {}
         }
-        OptionsScreen(
-            settings = settings,
-            onTimeFormatChange = optionsViewModel::setTimeFormat,
-            onThemeModeChange = optionsViewModel::setThemeMode,
-            calendars = calendars,
-            onCalendarReadChange = optionsViewModel::setCalendarRead,
-            onRequestCalendarAccess = {
-                onCalendarResult = { granted -> if (granted) optionsViewModel.refreshCalendars() }
-                requestCalendarPermission()
-            },
-            onBack = { page = Page.LIST },
-        )
+        if (page == Page.OPTIONS) {
+            OptionsScreen(
+                settings = settings,
+                onTimeFormatChange = optionsViewModel::setTimeFormat,
+                onThemeModeChange = optionsViewModel::setThemeMode,
+                calendars = calendars,
+                onOpenCalendars = { page = Page.CALENDARS },
+                onBack = { page = Page.LIST },
+            )
+        } else {
+            CalendarsScreen(
+                state = calendars,
+                excluded = settings?.excludedCalendarIds.orEmpty(),
+                allCalendarsOff = optionsViewModel.allCalendarsOff,
+                onCalendarReadChange = optionsViewModel::setCalendarRead,
+                onRequestCalendarAccess = {
+                    onCalendarResult = { granted -> if (granted) optionsViewModel.refreshCalendars() }
+                    requestCalendarPermission()
+                },
+                onBack = { page = Page.OPTIONS },
+            )
+        }
     } else if (id == null && page == Page.INFO) {
         InfoScreen(
             versionName = BuildConfig.VERSION_NAME,

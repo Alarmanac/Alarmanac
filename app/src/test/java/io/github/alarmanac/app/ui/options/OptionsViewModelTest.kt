@@ -11,6 +11,9 @@ import io.github.alarmanac.app.ui.MainDispatcherRule
 import java.time.LocalDate
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -82,6 +85,24 @@ class OptionsViewModelTest {
         val viewModel = OptionsViewModel(settings, FakeReader(listOf(work)))
         viewModel.setCalendarRead(work.id, read = false)
         assertEquals(emptySet<Long>(), settings.state.value.excludedCalendarIds)
+    }
+
+    @Test
+    fun untickingTheLastCalendar_announcesItOnce() = runTest(UnconfinedTestDispatcher()) {
+        val viewModel = OptionsViewModel(FakeSettings(), FakeReader(listOf(work, home)))
+        viewModel.refreshCalendars()
+        val notices = mutableListOf<Unit>()
+        backgroundScope.launch { viewModel.allCalendarsOff.collect { notices += it } }
+
+        viewModel.setCalendarRead(work.id, read = false)
+        assertEquals(0, notices.size)
+
+        viewModel.setCalendarRead(home.id, read = false)
+        assertEquals(1, notices.size)
+
+        // Ticking a calendar again is not announced.
+        viewModel.setCalendarRead(home.id, read = true)
+        assertEquals(1, notices.size)
     }
 
     @Test

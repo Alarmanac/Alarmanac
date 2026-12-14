@@ -13,7 +13,10 @@ import io.github.alarmanac.app.data.AppSettings
 import io.github.alarmanac.app.data.SettingsRepository
 import io.github.alarmanac.app.data.ThemeMode
 import io.github.alarmanac.app.data.TimeFormat
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -44,6 +47,11 @@ class OptionsViewModel(
     private val _calendars = MutableStateFlow<CalendarsState>(CalendarsState.Loading)
     val calendars: StateFlow<CalendarsState> = _calendars.asStateFlow()
 
+    // A one-off event, not state: the screen shows a message once when the user
+    // unticks the last calendar, and not again when it is reopened.
+    private val _allCalendarsOff = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+    val allCalendarsOff: SharedFlow<Unit> = _allCalendarsOff.asSharedFlow()
+
     fun setTimeFormat(format: TimeFormat) {
         viewModelScope.launch { repository.setTimeFormat(format) }
     }
@@ -69,9 +77,9 @@ class OptionsViewModel(
         val listed = (_calendars.value as? CalendarsState.Loaded)?.calendars ?: return
         viewModelScope.launch {
             val current = repository.settings.first().excludedCalendarIds
-            repository.setExcludedCalendars(
-                updatedExclusions(current, listed.mapTo(mutableSetOf()) { it.id }, calendarId, read),
-            )
+            val updated = updatedExclusions(current, listed.mapTo(mutableSetOf()) { it.id }, calendarId, read)
+            repository.setExcludedCalendars(updated)
+            if (!read && allCalendarsOff(listed, updated)) _allCalendarsOff.tryEmit(Unit)
         }
     }
 

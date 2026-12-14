@@ -20,7 +20,7 @@ project uses [Semantic Versioning](https://semver.org/).
   volume is not changed.
 - If no sound of the device can be played, the alarm rings with short beeps bundled
   with the app (before, it only vibrated).
-- "Calendars to read" in the options: untick the calendars whose events should not
+- "Select calendars" in the options: untick the calendars whose events should not
   be read aloud (for example work or birthdays). New calendars are read until you
   untick them.
 

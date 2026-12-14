@@ -2,6 +2,7 @@ package io.github.alarmanac.app.ui.options
 
 import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -23,6 +24,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
@@ -34,7 +36,7 @@ import io.github.alarmanac.app.data.ThemeMode
 import io.github.alarmanac.app.data.TimeFormat
 import io.github.alarmanac.app.ui.theme.AlarmanacTheme
 
-/** Options: time format and theme (single choices) and the calendars to read. Stateless. */
+/** Options: time format and theme (single choices) and the entry to the calendars to read. Stateless. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun OptionsScreen(
@@ -42,8 +44,7 @@ fun OptionsScreen(
     onTimeFormatChange: (TimeFormat) -> Unit,
     onThemeModeChange: (ThemeMode) -> Unit,
     calendars: CalendarsState,
-    onCalendarReadChange: (calendarId: Long, read: Boolean) -> Unit,
-    onRequestCalendarAccess: () -> Unit,
+    onOpenCalendars: () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -84,12 +85,8 @@ fun OptionsScreen(
                 selected = settings.themeMode,
                 onSelect = onThemeModeChange,
             )
-            CalendarsSection(
-                state = calendars,
-                excluded = settings.excludedCalendarIds,
-                onCalendarReadChange = onCalendarReadChange,
-                onRequestCalendarAccess = onRequestCalendarAccess,
-            )
+            SectionTitle(R.string.options_briefing)
+            CalendarsEntry(calendars, settings.excludedCalendarIds, onClick = onOpenCalendars)
         }
     }
 }
@@ -105,6 +102,16 @@ fun BackButton(onBack: () -> Unit) {
     }
 }
 
+@Composable
+private fun SectionTitle(@StringRes title: Int) {
+    Text(
+        text = stringResource(title),
+        style = MaterialTheme.typography.titleSmall,
+        color = MaterialTheme.colorScheme.primary,
+        modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 4.dp),
+    )
+}
+
 /**
  * A titled list of radio buttons. `<T>` makes it generic: the same composable works
  * for [TimeFormat] and [ThemeMode].
@@ -116,12 +123,7 @@ private fun <T> ChoiceGroup(
     selected: T,
     onSelect: (T) -> Unit,
 ) {
-    Text(
-        text = stringResource(title),
-        style = MaterialTheme.typography.titleSmall,
-        color = MaterialTheme.colorScheme.primary,
-        modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 4.dp),
-    )
+    SectionTitle(title)
     // selectableGroup + selectable: screen readers announce "1 of 3, selected".
     Column(modifier = Modifier.selectableGroup()) {
         choices.forEach { (value, label) ->
@@ -147,6 +149,43 @@ private fun <T> ChoiceGroup(
     }
 }
 
+/**
+ * "Select calendars" row; its second line says how many calendars are read, or that
+ * calendar access is missing.
+ */
+@Composable
+private fun CalendarsEntry(calendars: CalendarsState, excluded: Set<Long>, onClick: () -> Unit) {
+    val summary = when (calendars) {
+        CalendarsState.Loading -> null
+        CalendarsState.NoAccess -> stringResource(R.string.options_calendars_no_access_short)
+        is CalendarsState.Loaded -> {
+            val total = calendars.calendars.size
+            val read = calendars.calendars.count { it.id !in excluded }
+            when {
+                total == 0 -> stringResource(R.string.options_calendars_none)
+                read == total -> stringResource(R.string.options_calendars_all)
+                read == 0 -> stringResource(R.string.options_calendars_none_ticked)
+                else -> pluralStringResource(R.plurals.options_calendars_read, total, read, total)
+            }
+        }
+    }
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+    ) {
+        Text(stringResource(R.string.options_select_calendars), style = MaterialTheme.typography.bodyLarge)
+        if (summary != null) {
+            Text(
+                text = summary,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
 @Preview(showBackground = true)
 @Composable
 private fun OptionsScreenPreview() {
@@ -158,8 +197,7 @@ private fun OptionsScreenPreview() {
             calendars = CalendarsState.Loaded(
                 listOf(DeviceCalendar(id = 1, name = "Personal", account = "me@example.com", color = 0xFF3F51B5.toInt())),
             ),
-            onCalendarReadChange = { _, _ -> },
-            onRequestCalendarAccess = {},
+            onOpenCalendars = {},
             onBack = {},
         )
     }
