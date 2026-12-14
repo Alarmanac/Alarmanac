@@ -22,8 +22,9 @@ review is all the payment I need. 🙂
 
 *Alarmanac is an independent project and is not affiliated with or endorsed by Google.*
 
-> **Status:** version 0.1.0, the first version (MVP), built step by step following
-> [docs/MVP_PLAN.md](docs/MVP_PLAN.md). Not yet published on a store.
+> **Status:** version 0.2.0. The first version (0.1.0, MVP) was built step by step
+> following [docs/MVP_PLAN.md](docs/MVP_PLAN.md); what comes next is in
+> [docs/ROADMAP.md](docs/ROADMAP.md). Not yet published on a store.
 
 ## Features
 
@@ -33,22 +34,28 @@ Working now:
 - One-time and repeating alarms (pick the days of the week), optional label.
 - Exact alarms with `AlarmManager.setAlarmClock`, correct across daylight-saving
   changes.
-- Ringing: the default alarm sound on the alarm volume, vibration, a full-screen ring
-  screen over the lock screen, Dismiss and Snooze (10 minutes). An unanswered alarm
-  stops after 10 minutes.
+- Ringing: the chosen sound (or the default alarm sound) on the alarm volume,
+  vibration, a full-screen ring screen over the lock screen, Dismiss and Snooze
+  (10 minutes). An unanswered alarm stops after 10 minutes. If no sound of the
+  device can be played, short beeps bundled with the app are used.
+- Advanced options per alarm: ringtone choice and gradually increasing volume
+  (30 seconds, 1 or 2 minutes).
 - Alarms are scheduled again after a reboot, a clock or time-zone change and an
   app update.
 - Banners on the alarm list when a setting stops alarms from working properly
   (notifications, full-screen alarms, exact alarms), with a button to the right
   settings page.
 - Per alarm, a spoken briefing of today's calendar events after Dismiss, in the app
-  language (text-to-speech on the alarm volume).
-- Options: 12/24-hour format and light/dark theme, each "Same as system" by default.
+  language (text-to-speech on the alarm volume). The ring screen stays open while it
+  is read, with a Stop button, and the volume keys change the voice volume. A
+  megaphone icon in the list marks the alarms with the briefing.
+- Options: 12/24-hour format and light/dark theme, each "Same as system" by default,
+  and "Select calendars" to choose which calendars the briefing reads.
 - Info screen with version, changelog and source code link; "Report a bug" opens the
   GitHub issue form in the browser.
 - English and Italian.
 
-## Known limitations (0.1.0)
+## Known limitations (0.2.0)
 
 - If Alarmanac's notifications are blocked, the alarm still sounds but the ring
   screen cannot open by itself: open the app to reach Dismiss and Snooze.
@@ -58,6 +65,8 @@ Working now:
   used and a notification explains how to add one (not yet tested on a device).
 - Android 17 logs a warning that it "would ignore" the app's audio focus request
   while ringing. Today the request is granted; this is re-checked after Android updates.
+- On some phones (for example Samsung) the system sound picker cannot add your own
+  sounds, so only the phone's sounds can be chosen.
 - Tested on one Android 17 phone only; Android 12 (API 31-32) has not been tested on
   a device.
 
