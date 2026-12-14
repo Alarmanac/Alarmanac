@@ -62,6 +62,16 @@ class SettingsTest {
     }
 
     @Test
+    fun repository_upcomingNotice_defaultStoredAndUnknown() = runBlocking {
+        val repository = DataStoreSettingsRepository(dataStore)
+        assertEquals(60, repository.settings.first().upcomingNoticeMinutes)
+        repository.setUpcomingNoticeMinutes(0)
+        assertEquals(0, repository.settings.first().upcomingNoticeMinutes)
+        repository.setUpcomingNoticeMinutes(45) // not a choice: the default is used
+        assertEquals(60, repository.settings.first().upcomingNoticeMinutes)
+    }
+
+    @Test
     fun repository_unknownStoredValueMeansSystem() = runBlocking {
         dataStore.edit { it[stringPreferencesKey("time_format")] = "H36" }
         val repository = DataStoreSettingsRepository(dataStore)

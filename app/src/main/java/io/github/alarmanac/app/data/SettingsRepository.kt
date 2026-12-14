@@ -3,8 +3,11 @@ package io.github.alarmanac.app.data
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
+import io.github.alarmanac.app.alarm.DEFAULT_UPCOMING_NOTICE_MINUTES
+import io.github.alarmanac.app.alarm.UPCOMING_NOTICE_CHOICES
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
@@ -16,6 +19,7 @@ interface SettingsRepository {
 
     /** Replaces the set of calendars the briefing does not read. */
     suspend fun setExcludedCalendars(ids: Set<Long>)
+    suspend fun setUpcomingNoticeMinutes(minutes: Int)
 }
 
 /** [SettingsRepository] stored with Preferences DataStore (a small key-value file). */
@@ -35,6 +39,10 @@ class DataStoreSettingsRepository(private val dataStore: DataStore<Preferences>)
         dataStore.edit { it[EXCLUDED_CALENDARS] = ids.mapTo(mutableSetOf()) { id -> id.toString() } }
     }
 
+    override suspend fun setUpcomingNoticeMinutes(minutes: Int) {
+        dataStore.edit { it[UPCOMING_NOTICE] = minutes }
+    }
+
     companion object {
         /** Name of the DataStore file. */
         const val FILE_NAME = "settings"
@@ -46,10 +54,15 @@ class DataStoreSettingsRepository(private val dataStore: DataStore<Preferences>)
         // A set of strings, because Preferences DataStore has no set-of-numbers type.
         private val EXCLUDED_CALENDARS = stringSetPreferencesKey("excluded_calendars")
 
+        // Minutes; a value that is not one of the choices (none today) means the default.
+        private val UPCOMING_NOTICE = intPreferencesKey("upcoming_notice_minutes")
+
         fun Preferences.toAppSettings() = AppSettings(
             timeFormat = enumOrDefault(this[TIME_FORMAT], TimeFormat.SYSTEM),
             themeMode = enumOrDefault(this[THEME_MODE], ThemeMode.SYSTEM),
             excludedCalendarIds = this[EXCLUDED_CALENDARS].orEmpty().mapNotNullTo(mutableSetOf()) { it.toLongOrNull() },
+            upcomingNoticeMinutes = this[UPCOMING_NOTICE]
+                ?.takeIf { it in UPCOMING_NOTICE_CHOICES } ?: DEFAULT_UPCOMING_NOTICE_MINUTES,
         )
 
         private inline fun <reified T : Enum<T>> enumOrDefault(name: String?, default: T): T =

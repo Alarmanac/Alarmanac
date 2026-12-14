@@ -7,6 +7,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import io.github.alarmanac.app.AlarmanacApplication
+import io.github.alarmanac.app.alarm.rescheduleAll
 import io.github.alarmanac.app.calendar.CalendarReader
 import io.github.alarmanac.app.calendar.DeviceCalendar
 import io.github.alarmanac.app.data.AppSettings
@@ -38,6 +39,8 @@ sealed interface CalendarsState {
 class OptionsViewModel(
     private val repository: SettingsRepository,
     private val calendarReader: CalendarReader,
+    /** Plans the upcoming-alarm notifications again after their lead time changes. */
+    private val rescheduleAlarms: suspend () -> Unit = {},
 ) : ViewModel() {
 
     /** The current options, or null while they load. */
@@ -58,6 +61,13 @@ class OptionsViewModel(
 
     fun setThemeMode(mode: ThemeMode) {
         viewModelScope.launch { repository.setThemeMode(mode) }
+    }
+
+    fun setUpcomingNoticeMinutes(minutes: Int) {
+        viewModelScope.launch {
+            repository.setUpcomingNoticeMinutes(minutes)
+            rescheduleAlarms()
+        }
     }
 
     /**
@@ -87,7 +97,9 @@ class OptionsViewModel(
         val Factory: ViewModelProvider.Factory = viewModelFactory {
             initializer {
                 val app = this[APPLICATION_KEY] as AlarmanacApplication
-                OptionsViewModel(app.settingsRepository, app.calendarReader)
+                OptionsViewModel(app.settingsRepository, app.calendarReader) {
+                    rescheduleAll(app.alarmRepository, app.alarmScheduler)
+                }
             }
         }
     }

@@ -43,6 +43,7 @@ fun OptionsScreen(
     settings: AppSettings?,
     onTimeFormatChange: (TimeFormat) -> Unit,
     onThemeModeChange: (ThemeMode) -> Unit,
+    onUpcomingNoticeChange: (Int) -> Unit,
     calendars: CalendarsState,
     onOpenCalendars: () -> Unit,
     onBack: () -> Unit,
@@ -84,6 +85,17 @@ fun OptionsScreen(
                 ),
                 selected = settings.themeMode,
                 onSelect = onThemeModeChange,
+            )
+            ChoiceGroup(
+                title = R.string.options_upcoming,
+                choices = listOf(
+                    0 to R.string.options_upcoming_off,
+                    30 to R.string.options_upcoming_30,
+                    60 to R.string.options_upcoming_60,
+                    120 to R.string.options_upcoming_120,
+                ),
+                selected = settings.upcomingNoticeMinutes,
+                onSelect = onUpcomingNoticeChange,
             )
             SectionTitle(R.string.options_briefing)
             CalendarsEntry(calendars, settings.excludedCalendarIds, onClick = onOpenCalendars)
@@ -194,6 +206,7 @@ private fun OptionsScreenPreview() {
             settings = AppSettings(timeFormat = TimeFormat.H24),
             onTimeFormatChange = {},
             onThemeModeChange = {},
+            onUpcomingNoticeChange = {},
             calendars = CalendarsState.Loaded(
                 listOf(DeviceCalendar(id = 1, name = "Personal", account = "me@example.com", color = 0xFF3F51B5.toInt())),
             ),

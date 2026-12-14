@@ -12,11 +12,14 @@ enum class ThemeMode { SYSTEM, LIGHT, DARK }
  * @property excludedCalendarIds calendars ([android.provider.CalendarContract.Calendars]
  *   `_ID`) that the briefing does not read. Excluded rather than included ones are
  *   stored, so that a calendar added later is read until the user turns it off.
+ * @property upcomingNoticeMinutes minutes before a ring at which the upcoming-alarm
+ *   notification (with "Skip") is shown; 0 = off. One of [io.github.alarmanac.app.alarm.UPCOMING_NOTICE_CHOICES].
  */
 data class AppSettings(
     val timeFormat: TimeFormat = TimeFormat.SYSTEM,
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val excludedCalendarIds: Set<Long> = emptySet(),
+    val upcomingNoticeMinutes: Int = io.github.alarmanac.app.alarm.DEFAULT_UPCOMING_NOTICE_MINUTES,
 )
 
 /** Whether times use the 24-hour clock, given the phone's own 12/24-hour setting. */

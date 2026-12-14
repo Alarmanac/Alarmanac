@@ -104,6 +104,7 @@ fun AlarmanacApp() {
                 settings = settings,
                 onTimeFormatChange = optionsViewModel::setTimeFormat,
                 onThemeModeChange = optionsViewModel::setThemeMode,
+                onUpcomingNoticeChange = optionsViewModel::setUpcomingNoticeMinutes,
                 calendars = calendars,
                 onOpenCalendars = { page = Page.CALENDARS },
                 onBack = { page = Page.LIST },

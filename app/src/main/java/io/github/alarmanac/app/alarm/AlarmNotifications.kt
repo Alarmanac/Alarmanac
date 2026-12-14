@@ -5,10 +5,18 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
+import android.content.Intent
+import android.text.format.DateFormat
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
+import io.github.alarmanac.app.MainActivity
 import io.github.alarmanac.app.R
+import io.github.alarmanac.app.data.Alarm
+import io.github.alarmanac.app.data.TimeFormat
+import io.github.alarmanac.app.data.use24Hour
 import io.github.alarmanac.app.ui.ring.RingActivity
+import java.time.ZonedDateTime
+import java.time.format.DateTimeFormatter
 
 /** Notification channel and the notification of a ringing alarm. */
 object AlarmNotifications {
@@ -16,6 +24,10 @@ object AlarmNotifications {
     private const val CHANNEL_RINGING = "ringing"
     private const val CHANNEL_HINTS = "hints"
     private const val HINT_NOTIFICATION_ID = 2
+    private const val CHANNEL_UPCOMING = "upcoming"
+
+    /** Tag of the upcoming-alarm notifications; their id is the alarm id. */
+    const val UPCOMING_TAG = "upcoming"
 
     /** Channel of MVP step 4 (a plain notification with sound); replaced by [CHANNEL_RINGING]. */
     private const val OBSOLETE_CHANNEL_ALARMS = "alarms"
@@ -41,6 +53,14 @@ object AlarmNotifications {
                 NotificationManager.IMPORTANCE_DEFAULT,
             ),
         )
+        manager.createNotificationChannel(
+            // Low importance: shown in the list and the status bar, without sound or pop-up.
+            NotificationChannel(
+                CHANNEL_UPCOMING,
+                context.getString(R.string.notification_channel_upcoming),
+                NotificationManager.IMPORTANCE_LOW,
+            ),
+        )
     }
 
     /** Ongoing notification while the briefing is spoken, with a Stop action. */
@@ -58,6 +78,46 @@ object AlarmNotifications {
                 AlarmService.actionIntent(context, AlarmService.ACTION_STOP_BRIEFING),
             )
             .build()
+
+    /**
+     * Shows "Alarm at 7:00" with a Skip button, [ring] being the ring it announces. It
+     * disappears by itself at the ring time. Silently skipped if notifications are off.
+     */
+    fun showUpcoming(context: Context, alarm: Alarm, ring: ZonedDateTime, timeFormat: TimeFormat) {
+        val ringMillis = ring.toInstant().toEpochMilli()
+        val use24 = timeFormat.use24Hour(DateFormat.is24HourFormat(context))
+        val locale = context.resources.configuration.locales[0]
+        val pattern = DateFormat.getBestDateTimePattern(locale, if (use24) "Hm" else "hma")
+        val time = ring.toLocalTime().format(DateTimeFormatter.ofPattern(pattern, locale))
+        val openApp = PendingIntent.getActivity(
+            context,
+            0,
+            Intent(context, MainActivity::class.java),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+        val skip = PendingIntent.getBroadcast(
+            context,
+            alarm.id.toInt(),
+            UpcomingNoticeReceiver.skipIntent(context, alarm.id, ringMillis),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+        val notification = NotificationCompat.Builder(context, CHANNEL_UPCOMING)
+            .setSmallIcon(R.drawable.ic_alarm)
+            .setContentTitle(context.getString(R.string.notification_upcoming_title, time))
+            .setContentText(alarm.label.ifBlank { null })
+            .setCategory(NotificationCompat.CATEGORY_REMINDER)
+            .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+            .setShowWhen(false)
+            .setSilent(true)
+            .setContentIntent(openApp)
+            .setTimeoutAfter((ringMillis - System.currentTimeMillis()).coerceAtLeast(1))
+            .addAction(0, context.getString(R.string.notification_upcoming_skip), skip)
+            .build()
+        if (NotificationManagerCompat.from(context).areNotificationsEnabled()) {
+            context.getSystemService(NotificationManager::class.java)
+                .notify(UPCOMING_TAG, alarm.id.toInt(), notification)
+        }
+    }
 
     /** Tells the user that the app language has no text-to-speech voice installed. */
     fun showVoiceDataHint(context: Context) {

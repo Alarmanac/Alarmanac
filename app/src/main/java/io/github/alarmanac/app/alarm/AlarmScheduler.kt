@@ -16,6 +16,27 @@ interface ExactAlarmClock {
 }
 
 /**
+ * Plans and removes the upcoming-alarm notification of each alarm; a wrapper so that
+ * [AlarmScheduler] can be unit-tested. The Android implementation is [SystemUpcomingNotices].
+ */
+interface UpcomingNotices {
+    /**
+     * Shows the notification for [alarmId] at [showAtMillis] (at once if that is not in the
+     * future). Removes the one already shown for this alarm, which may be out of date.
+     */
+    fun set(alarmId: Long, showAtMillis: Long)
+
+    /** Cancels the planned notification and removes the shown one, if any. */
+    fun cancel(alarmId: Long)
+
+    /** For tests and for code that has no notifications. */
+    object None : UpcomingNotices {
+        override fun set(alarmId: Long, showAtMillis: Long) = Unit
+        override fun cancel(alarmId: Long) = Unit
+    }
+}
+
+/**
  * Keeps the system alarm for one [Alarm] in sync with its settings.
  *
  * Only the next occurrence is registered with the system. When the alarm is dismissed,
@@ -27,17 +48,33 @@ interface ExactAlarmClock {
  */
 class AlarmScheduler(
     private val clock: ExactAlarmClock,
+    private val notices: UpcomingNotices = UpcomingNotices.None,
+    /** Lead time of the upcoming-alarm notification, read from the options when needed. */
+    private val noticeMinutes: suspend () -> Int = { 0 },
     private val now: () -> ZonedDateTime = { ZonedDateTime.now() },
 ) {
-    /** Schedules the next occurrence of [alarm], or cancels it if the alarm is disabled. */
-    fun schedule(alarm: Alarm) {
-        val next = nextTrigger(alarm, now())
+    /**
+     * Schedules the next occurrence of [alarm], or cancels it if the alarm is disabled,
+     * and plans (or cancels) its upcoming-alarm notification.
+     */
+    suspend fun schedule(alarm: Alarm) {
+        val time = now()
+        val next = nextTrigger(alarm, time)
         if (next == null) {
             clock.cancel(alarm.id)
         } else {
             clock.set(alarm.id, next.toInstant().toEpochMilli())
         }
+        val notice = upcomingNotice(alarm, time, noticeMinutes())
+        if (notice == null) {
+            notices.cancel(alarm.id)
+        } else {
+            notices.set(alarm.id, notice.showAt.toInstant().toEpochMilli())
+        }
     }
 
-    fun cancel(alarmId: Long) = clock.cancel(alarmId)
+    fun cancel(alarmId: Long) {
+        clock.cancel(alarmId)
+        notices.cancel(alarmId)
+    }
 }

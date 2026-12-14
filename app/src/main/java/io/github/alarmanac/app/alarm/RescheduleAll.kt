@@ -11,5 +11,5 @@ import kotlinx.coroutines.flow.first
  * zone moves the local time an alarm should ring at.
  */
 suspend fun rescheduleAll(repository: AlarmRepository, scheduler: AlarmScheduler) {
-    repository.alarms.first().forEach(scheduler::schedule)
+    repository.alarms.first().forEach { scheduler.schedule(it) }
 }

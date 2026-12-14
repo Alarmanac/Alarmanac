@@ -31,6 +31,7 @@ class OptionsViewModelTest {
         override suspend fun setTimeFormat(format: TimeFormat) = state.update { it.copy(timeFormat = format) }
         override suspend fun setThemeMode(mode: ThemeMode) = state.update { it.copy(themeMode = mode) }
         override suspend fun setExcludedCalendars(ids: Set<Long>) = state.update { it.copy(excludedCalendarIds = ids) }
+        override suspend fun setUpcomingNoticeMinutes(minutes: Int) = state.update { it.copy(upcomingNoticeMinutes = minutes) }
     }
 
     private class FakeReader(private val calendars: List<DeviceCalendar>?) : CalendarReader {
@@ -53,6 +54,18 @@ class OptionsViewModelTest {
         val viewModel = OptionsViewModel(FakeSettings(), FakeReader(listOf(work, home)))
         viewModel.refreshCalendars()
         assertEquals(CalendarsState.Loaded(listOf(work, home)), viewModel.calendars.value)
+    }
+
+    @Test
+    fun upcomingNoticeChange_isStoredThenAlarmsAreRescheduled() {
+        val settings = FakeSettings()
+        var seenWhenRescheduling: Int? = null
+        val viewModel = OptionsViewModel(settings, FakeReader(null)) {
+            seenWhenRescheduling = settings.state.value.upcomingNoticeMinutes
+        }
+        viewModel.setUpcomingNoticeMinutes(120)
+        assertEquals(120, settings.state.value.upcomingNoticeMinutes)
+        assertEquals(120, seenWhenRescheduling)
     }
 
     @Test

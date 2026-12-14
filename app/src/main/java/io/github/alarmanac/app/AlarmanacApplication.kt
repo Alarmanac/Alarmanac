@@ -6,6 +6,7 @@ import androidx.datastore.preferences.preferencesDataStoreFile
 import io.github.alarmanac.app.alarm.AlarmNotifications
 import io.github.alarmanac.app.alarm.AlarmScheduler
 import io.github.alarmanac.app.alarm.SystemExactAlarmClock
+import io.github.alarmanac.app.alarm.SystemUpcomingNotices
 import io.github.alarmanac.app.calendar.BriefingSource
 import io.github.alarmanac.app.calendar.CalendarBriefingSource
 import io.github.alarmanac.app.calendar.CalendarReader
@@ -25,7 +26,13 @@ import kotlinx.coroutines.flow.first
  */
 class AlarmanacApplication : Application() {
 
-    val alarmScheduler: AlarmScheduler by lazy { AlarmScheduler(SystemExactAlarmClock(this)) }
+    val alarmScheduler: AlarmScheduler by lazy {
+        AlarmScheduler(
+            clock = SystemExactAlarmClock(this),
+            notices = SystemUpcomingNotices(this),
+            noticeMinutes = { settingsRepository.settings.first().upcomingNoticeMinutes },
+        )
+    }
 
     val calendarReader: CalendarReader by lazy { ContentResolverCalendarReader(this) }
 

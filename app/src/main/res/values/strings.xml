@@ -48,6 +48,10 @@
     <string name="notification_channel_ringing">Ringing alarms</string>
     <string name="notification_alarm_title">Alarm</string>
     <string name="notification_channel_hints">Tips</string>
+    <string name="notification_channel_upcoming">Upcoming alarms</string>
+    <!-- %1$s: time of the alarm, e.g. 7:00 -->
+    <string name="notification_upcoming_title">Next alarm: %1$s</string>
+    <string name="notification_upcoming_skip">Skip</string>
     <string name="notification_briefing_title">Reading today\'s events</string>
     <string name="notification_briefing_stop">Stop</string>
     <string name="notification_voice_data_title">Voice not installed</string>
@@ -114,6 +118,11 @@
     <string name="options_theme">Theme</string>
     <string name="options_theme_light">Light</string>
     <string name="options_theme_dark">Dark</string>
+    <string name="options_upcoming">Notification before the alarm</string>
+    <string name="options_upcoming_off">Off</string>
+    <string name="options_upcoming_30">30 minutes before</string>
+    <string name="options_upcoming_60">1 hour before</string>
+    <string name="options_upcoming_120">2 hours before</string>
     <string name="options_calendars">Calendars to read</string>
     <string name="options_calendars_summary">Today\'s events are read only from the ticked calendars.</string>
     <string name="options_calendars_no_access">Allow calendar access to choose which calendars are read.</string>
