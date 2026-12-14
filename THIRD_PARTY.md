@@ -49,5 +49,5 @@ license entries in the libraries' Maven POM files.
 | Gradle and the Gradle wrapper | Apache-2.0 |
 | Android Gradle Plugin, KSP, Room compiler | Apache-2.0 |
 | JUnit 4 | EPL-1.0 |
-| AndroidX Test (JUnit ext, Espresso), Compose UI Test, Room Testing (`androidx.room:room-testing`, checked 2026-12-14 in its Maven POM) | Apache-2.0 |
+| AndroidX Test (JUnit ext, Espresso), Compose UI Test | Apache-2.0 |
 | kotlinx-coroutines-test | Apache-2.0 |
