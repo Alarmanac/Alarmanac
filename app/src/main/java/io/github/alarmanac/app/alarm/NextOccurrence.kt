@@ -15,6 +15,8 @@ import java.time.ZonedDateTime
  * - One-shot alarm: today at hour:minute if strictly after [now], otherwise tomorrow.
  * - Repeating alarm: the earliest day, today included, whose day of week is in
  *   [Alarm.repeatDays] and whose time is strictly after [now].
+ * - A skipped ring ([Alarm.skippedUntil]) still in the future: the search starts
+ *   from that ring instead of [now], so the ring itself is left out.
  *
  * Daylight saving time:
  * - Gap (spring forward): a local time that does not exist is shifted forward by the
@@ -30,12 +32,16 @@ fun nextTrigger(alarm: Alarm, now: ZonedDateTime): ZonedDateTime? {
         if (snooze.isAfter(now)) return snooze
     }
 
+    // "after" is the instant the next ring must come after: now, or the skipped ring.
+    val skipped = alarm.skippedUntil?.let { Instant.ofEpochMilli(it).atZone(now.zone) }
+    val after = if (skipped != null && skipped.isAfter(now)) skipped else now
+
     val time = LocalTime.of(alarm.hour, alarm.minute)
-    val today = now.toLocalDate()
+    val today = after.toLocalDate()
 
     if (!alarm.isRepeating) {
         val candidate = atLocal(today, time, now)
-        return if (candidate.isAfter(now)) candidate else atLocal(today.plusDays(1), time, now)
+        return if (candidate.isAfter(after)) candidate else atLocal(today.plusDays(1), time, now)
     }
 
     // 0..7: if today is the only repeat day and its time has passed, the answer is in 7 days.
@@ -43,7 +49,7 @@ fun nextTrigger(alarm: Alarm, now: ZonedDateTime): ZonedDateTime? {
         val date = today.plusDays(offset)
         if (date.dayOfWeek !in alarm.repeatDays) continue
         val candidate = atLocal(date, time, now)
-        if (candidate.isAfter(now)) return candidate
+        if (candidate.isAfter(after)) return candidate
     }
     return null // Unreachable: a non-empty repeat set always matches within 8 days.
 }

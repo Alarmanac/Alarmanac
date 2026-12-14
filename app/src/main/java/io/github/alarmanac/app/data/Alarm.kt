@@ -13,6 +13,9 @@ import java.time.DayOfWeek
  * @property ringtoneUri sound chosen in the ringtone picker, or null for the device's
  *   default alarm sound. It may stop being playable (for example, a deleted file).
  * @property volumeRampSeconds seconds over which the sound grows to full volume; 0 = off.
+ * @property skippedUntil epoch millis of a ring the user chose to skip ("Skip" in the
+ *   upcoming-alarm notification), or null. Only that ring is skipped: [nextTrigger] looks
+ *   for the first ring after it.
  */
 data class Alarm(
     val id: Long,
@@ -25,6 +28,7 @@ data class Alarm(
     val snoozedUntil: Long? = null,
     val ringtoneUri: String? = null,
     val volumeRampSeconds: Int = 0,
+    val skippedUntil: Long? = null,
 ) {
     init {
         require(hour in 0..23) { "hour must be in 0..23, was $hour" }

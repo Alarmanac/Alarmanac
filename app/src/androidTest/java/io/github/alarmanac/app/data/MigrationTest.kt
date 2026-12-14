@@ -33,7 +33,7 @@ class MigrationTest {
     }
 
     @Test
-    fun migrate1To2_keepsAlarmsAndFillsDefaults() = runBlocking {
+    fun migrate1ToLatest_keepsAlarmsAndFillsDefaults() = runBlocking {
         SQLiteDatabase.openOrCreateDatabase(context.getDatabasePath(DB_NAME), null).use { db ->
             // From app/schemas/.../1.json.
             db.execSQL(
@@ -66,10 +66,52 @@ class MigrationTest {
                     snoozedUntil = 1_700_000_000_000,
                     ringtoneUri = null,
                     volumeRampSeconds = 0,
+                    skippedUntil = null,
                 ),
                 migrated,
             )
-            assertEquals(2, database.openHelper.readableDatabase.version)
+            assertEquals(3, database.openHelper.readableDatabase.version)
+        } finally {
+            database.close()
+        }
+    }
+
+    @Test
+    fun migrate2To3_keepsAlarmsAndAddsNoSkip() = runBlocking {
+        SQLiteDatabase.openOrCreateDatabase(context.getDatabasePath(DB_NAME), null).use { db ->
+            // From app/schemas/.../2.json.
+            db.execSQL(
+                "CREATE TABLE IF NOT EXISTS `alarms` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                    "`hour` INTEGER NOT NULL, `minute` INTEGER NOT NULL, `repeatDays` INTEGER NOT NULL, " +
+                    "`enabled` INTEGER NOT NULL, `label` TEXT NOT NULL, `readBriefing` INTEGER NOT NULL, " +
+                    "`snoozedUntil` INTEGER, `ringtoneUri` TEXT, `volumeRampSeconds` INTEGER NOT NULL DEFAULT 0)",
+            )
+            db.execSQL("CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)")
+            db.execSQL("INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '$V2_IDENTITY_HASH')")
+            db.execSQL(
+                "INSERT INTO alarms (id, hour, minute, repeatDays, enabled, label, readBriefing, snoozedUntil, " +
+                    "ringtoneUri, volumeRampSeconds) VALUES (3, 7, 15, 96, 0, '', 0, NULL, 'content://x', 60)",
+            )
+            db.version = 2
+        }
+
+        val database = Room.databaseBuilder(context, AppDatabase::class.java, DB_NAME).build()
+        try {
+            val migrated = database.alarmDao().getById(3)?.toAlarm()
+            assertEquals(
+                Alarm(
+                    id = 3,
+                    hour = 7,
+                    minute = 15,
+                    repeatDays = 96.toDaySet(),
+                    enabled = false,
+                    ringtoneUri = "content://x",
+                    volumeRampSeconds = 60,
+                    skippedUntil = null,
+                ),
+                migrated,
+            )
+            assertEquals(3, database.openHelper.readableDatabase.version)
         } finally {
             database.close()
         }
@@ -80,5 +122,8 @@ class MigrationTest {
 
         /** identityHash in app/schemas/.../1.json. */
         const val V1_IDENTITY_HASH = "d21b24e8242cd343ea071dca8f21e1a9"
+
+        /** identityHash in app/schemas/.../2.json. */
+        const val V2_IDENTITY_HASH = "8833cbc0b431a8a3662117f2ea32d671"
     }
 }

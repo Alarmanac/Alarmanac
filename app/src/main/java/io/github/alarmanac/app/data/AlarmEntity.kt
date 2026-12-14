@@ -23,6 +23,8 @@ data class AlarmEntity(
     // Added in database version 2; the default fills existing rows during the migration.
     val ringtoneUri: String? = null,
     @ColumnInfo(defaultValue = "0") val volumeRampSeconds: Int = 0,
+    // Added in database version 3.
+    val skippedUntil: Long? = null,
 )
 
 fun AlarmEntity.toAlarm(): Alarm = Alarm(
@@ -37,6 +39,7 @@ fun AlarmEntity.toAlarm(): Alarm = Alarm(
     ringtoneUri = ringtoneUri,
     // Never negative in practice; coerced so that a bad row cannot crash the app.
     volumeRampSeconds = volumeRampSeconds.coerceAtLeast(0),
+    skippedUntil = skippedUntil,
 )
 
 fun Alarm.toEntity(): AlarmEntity = AlarmEntity(
@@ -50,6 +53,7 @@ fun Alarm.toEntity(): AlarmEntity = AlarmEntity(
     snoozedUntil = snoozedUntil,
     ringtoneUri = ringtoneUri,
     volumeRampSeconds = volumeRampSeconds,
+    skippedUntil = skippedUntil,
 )
 
 /** Encodes days as a bitmask; [DayOfWeek.getValue] is 1 (Monday) to 7 (Sunday). */
