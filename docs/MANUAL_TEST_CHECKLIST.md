@@ -80,3 +80,13 @@ Legend: ✅ passed (date) · ⏳ to do · ➖ not possible on this device
 | Chosen sound deleted: "Ringtone not available" shown, the default alarm sound rings. Not possible here: system sounds cannot be deleted and the Samsung picker cannot add sounds; covered by `AlarmSoundsTest` and `AlarmEditViewModelTest` | ➖ 2026-12-14 |
 | User-added sound: the Samsung picker on this phone offers no way to add one | ➖ 2026-12-14 |
 | Bundled fallback beeps (needs every system sound to fail; covered by `AlarmSoundsTest`) | ➖ 2026-12-14 |
+
+### Calendar selection
+
+| Check | Result |
+|---|---|
+| Options: "Select calendars" row with the right summary (all, some, none) | ✅ 2026-12-14 |
+| The row opens the list of calendars grouped by account, with their colors; back returns to Options and the summary is updated | ✅ 2026-12-14 |
+| An unticked calendar's events are left out of the briefing preview; ticked again, they come back | ✅ 2026-12-14 |
+| Unticking the last calendar shows the bottom message once; the preview says there are no events | ✅ 2026-12-14 |
+| Calendar access revoked: explanation and "Allow access" button | ⏳ |
