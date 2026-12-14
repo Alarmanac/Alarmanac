@@ -8,11 +8,19 @@ import android.provider.CalendarContract
 import android.util.Log
 import java.time.Instant
 import java.time.LocalDate
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /** Reads calendar events from the device. An interface so that tests can use a fake. */
 interface CalendarReader {
     /** Returns the instances around [date], or null if calendar access is not allowed. */
     suspend fun instancesAround(date: LocalDate): List<CalendarInstance>?
+
+    /**
+     * The calendars shown in the calendar app (only those have events to read), by account
+     * then name, or null if calendar access is not allowed.
+     */
+    suspend fun calendars(): List<DeviceCalendar>?
 }
 
 /**
@@ -53,6 +61,7 @@ class ContentResolverCalendarReader(context: Context) : CalendarReader {
                                 allDay = cursor.getInt(3) == 1,
                                 skipped = cursor.getInt(4) == CalendarContract.Events.STATUS_CANCELED ||
                                     cursor.getInt(5) == CalendarContract.Attendees.ATTENDEE_STATUS_DECLINED,
+                                calendarId = cursor.getLong(6),
                             ),
                         )
                     }
@@ -65,8 +74,47 @@ class ContentResolverCalendarReader(context: Context) : CalendarReader {
         }
     }
 
+    override suspend fun calendars(): List<DeviceCalendar>? = withContext(Dispatchers.IO) {
+        if (context.checkSelfPermission(Manifest.permission.READ_CALENDAR) != PackageManager.PERMISSION_GRANTED) {
+            return@withContext null
+        }
+        try {
+            context.contentResolver.query(
+                CalendarContract.Calendars.CONTENT_URI,
+                CALENDAR_PROJECTION,
+                // Hidden calendars produce no instances, so the briefing never reads them anyway.
+                "${CalendarContract.Calendars.VISIBLE} = 1",
+                null,
+                "${CalendarContract.Calendars.ACCOUNT_NAME} ASC, ${CalendarContract.Calendars.CALENDAR_DISPLAY_NAME} ASC",
+            )?.use { cursor ->
+                buildList {
+                    while (cursor.moveToNext()) {
+                        add(
+                            DeviceCalendar(
+                                id = cursor.getLong(0),
+                                name = cursor.getString(1).orEmpty(),
+                                account = cursor.getString(2).orEmpty(),
+                                color = cursor.getInt(3),
+                            ),
+                        )
+                    }
+                }
+            } ?: emptyList()
+        } catch (e: SecurityException) {
+            Log.w(TAG, "Calendar access denied", e)
+            null
+        }
+    }
+
     private companion object {
         const val TAG = "CalendarReader"
+
+        val CALENDAR_PROJECTION = arrayOf(
+            CalendarContract.Calendars._ID,
+            CalendarContract.Calendars.CALENDAR_DISPLAY_NAME,
+            CalendarContract.Calendars.ACCOUNT_NAME,
+            CalendarContract.Calendars.CALENDAR_COLOR,
+        )
 
         /** Julian day number of 1970-01-01. */
         const val JULIAN_DAY_OF_EPOCH = 2_440_588L
@@ -78,6 +126,7 @@ class ContentResolverCalendarReader(context: Context) : CalendarReader {
             CalendarContract.Instances.ALL_DAY,
             CalendarContract.Instances.STATUS,
             CalendarContract.Instances.SELF_ATTENDEE_STATUS,
+            CalendarContract.Instances.CALENDAR_ID,
         )
     }
 }

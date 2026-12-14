@@ -23,6 +23,8 @@ class CalendarBriefingSource(
     private val reader: CalendarReader,
     /** The time format chosen in the app options. */
     private val timeFormat: suspend () -> TimeFormat = { TimeFormat.SYSTEM },
+    /** Calendars turned off in the app options. */
+    private val excludedCalendars: suspend () -> Set<Long> = { emptySet() },
     private val now: () -> ZonedDateTime = { ZonedDateTime.now() },
 ) : BriefingSource {
 
@@ -32,7 +34,7 @@ class CalendarBriefingSource(
         val now = now()
         val instances = reader.instancesAround(now.toLocalDate()) ?: return@withContext null
         composeBriefing(
-            events = eventsOn(instances, now.toLocalDate(), now.zone),
+            events = eventsOn(instances.fromCalendarsToRead(excludedCalendars()), now.toLocalDate(), now.zone),
             now = now.toLocalTime(),
             strings = ResourceBriefingStrings(context),
             formatTime = timeFormatter(context, timeFormat()),

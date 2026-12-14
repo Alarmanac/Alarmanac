@@ -8,6 +8,7 @@ import io.github.alarmanac.app.alarm.AlarmScheduler
 import io.github.alarmanac.app.alarm.SystemExactAlarmClock
 import io.github.alarmanac.app.calendar.BriefingSource
 import io.github.alarmanac.app.calendar.CalendarBriefingSource
+import io.github.alarmanac.app.calendar.CalendarReader
 import io.github.alarmanac.app.calendar.ContentResolverCalendarReader
 import io.github.alarmanac.app.data.AlarmRepository
 import io.github.alarmanac.app.data.AppDatabase
@@ -26,11 +27,14 @@ class AlarmanacApplication : Application() {
 
     val alarmScheduler: AlarmScheduler by lazy { AlarmScheduler(SystemExactAlarmClock(this)) }
 
+    val calendarReader: CalendarReader by lazy { ContentResolverCalendarReader(this) }
+
     val briefingSource: BriefingSource by lazy {
         CalendarBriefingSource(
             context = this,
-            reader = ContentResolverCalendarReader(this),
+            reader = calendarReader,
             timeFormat = { settingsRepository.settings.first().timeFormat },
+            excludedCalendars = { settingsRepository.settings.first().excludedCalendarIds },
         )
     }
 

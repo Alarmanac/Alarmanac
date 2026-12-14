@@ -17,6 +17,8 @@ data class CalendarInstance(
     val allDay: Boolean,
     /** Cancelled event, or one the user declined: not read out. */
     val skipped: Boolean = false,
+    /** The calendar it belongs to ([android.provider.CalendarContract.Calendars] `_ID`). */
+    val calendarId: Long = 0,
 )
 
 /**
@@ -66,3 +68,22 @@ fun eventsOn(instances: List<CalendarInstance>, date: LocalDate, zone: ZoneId): 
         }
         .sortedWith(compareBy<DayEvent> { !it.allDay }.thenBy { it.start ?: LocalTime.MIN })
 }
+
+/**
+ * A calendar on the device, as listed on the Options screen.
+ *
+ * @property color ARGB color the calendar app uses for it.
+ */
+data class DeviceCalendar(
+    val id: Long,
+    val name: String,
+    val account: String,
+    val color: Int,
+)
+
+/**
+ * Leaves out the events of the calendars the user turned off. Ids of calendars that no
+ * longer exist (for example after an account was removed) simply match nothing.
+ */
+fun List<CalendarInstance>.fromCalendarsToRead(excludedCalendarIds: Set<Long>): List<CalendarInstance> =
+    if (excludedCalendarIds.isEmpty()) this else filterNot { it.calendarId in excludedCalendarIds }

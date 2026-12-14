@@ -6,10 +6,17 @@ enum class TimeFormat { SYSTEM, H12, H24 }
 /** App theme: like the phone, or always light or dark. */
 enum class ThemeMode { SYSTEM, LIGHT, DARK }
 
-/** The app options chosen on the Options screen. */
+/**
+ * The app options chosen on the Options screen.
+ *
+ * @property excludedCalendarIds calendars ([android.provider.CalendarContract.Calendars]
+ *   `_ID`) that the briefing does not read. Excluded rather than included ones are
+ *   stored, so that a calendar added later is read until the user turns it off.
+ */
 data class AppSettings(
     val timeFormat: TimeFormat = TimeFormat.SYSTEM,
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
+    val excludedCalendarIds: Set<Long> = emptySet(),
 )
 
 /** Whether times use the 24-hour clock, given the phone's own 12/24-hour setting. */

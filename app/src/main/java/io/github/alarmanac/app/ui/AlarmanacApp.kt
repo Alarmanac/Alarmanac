@@ -91,10 +91,22 @@ fun AlarmanacApp() {
     if (id == null && page == Page.OPTIONS) {
         val optionsViewModel: OptionsViewModel = viewModel(factory = OptionsViewModel.Factory)
         val settings by optionsViewModel.settings.collectAsStateWithLifecycle()
+        val calendars by optionsViewModel.calendars.collectAsStateWithLifecycle()
+        // Also after returning from the system settings, where access may have changed.
+        LifecycleResumeEffect(optionsViewModel) {
+            optionsViewModel.refreshCalendars()
+            onPauseOrDispose {}
+        }
         OptionsScreen(
             settings = settings,
             onTimeFormatChange = optionsViewModel::setTimeFormat,
             onThemeModeChange = optionsViewModel::setThemeMode,
+            calendars = calendars,
+            onCalendarReadChange = optionsViewModel::setCalendarRead,
+            onRequestCalendarAccess = {
+                onCalendarResult = { granted -> if (granted) optionsViewModel.refreshCalendars() }
+                requestCalendarPermission()
+            },
             onBack = { page = Page.LIST },
         )
     } else if (id == null && page == Page.INFO) {

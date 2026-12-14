@@ -114,6 +114,12 @@
     <string name="options_theme">Tema</string>
     <string name="options_theme_light">Chiaro</string>
     <string name="options_theme_dark">Scuro</string>
+    <string name="options_calendars">Calendari letti</string>
+    <string name="options_calendars_summary">Gli impegni di oggi vengono letti solo dai calendari spuntati.</string>
+    <string name="options_calendars_no_access">Consenti l\'accesso al calendario per scegliere quali calendari leggere.</string>
+    <string name="options_calendars_allow">Consenti accesso</string>
+    <string name="options_calendars_none">Nessun calendario su questo telefono.</string>
+    <string name="options_calendars_all_off">Nessun calendario spuntato: la lettura dirà che non hai impegni.</string>
 
     <!-- Segnala un bug -->
     <string name="bug_report_title">Segnala un bug</string>

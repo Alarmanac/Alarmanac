@@ -28,18 +28,22 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import io.github.alarmanac.app.R
+import io.github.alarmanac.app.calendar.DeviceCalendar
 import io.github.alarmanac.app.data.AppSettings
 import io.github.alarmanac.app.data.ThemeMode
 import io.github.alarmanac.app.data.TimeFormat
 import io.github.alarmanac.app.ui.theme.AlarmanacTheme
 
-/** Options: time format and theme, each a single choice. Stateless. */
+/** Options: time format and theme (single choices) and the calendars to read. Stateless. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun OptionsScreen(
     settings: AppSettings?,
     onTimeFormatChange: (TimeFormat) -> Unit,
     onThemeModeChange: (ThemeMode) -> Unit,
+    calendars: CalendarsState,
+    onCalendarReadChange: (calendarId: Long, read: Boolean) -> Unit,
+    onRequestCalendarAccess: () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -79,6 +83,12 @@ fun OptionsScreen(
                 ),
                 selected = settings.themeMode,
                 onSelect = onThemeModeChange,
+            )
+            CalendarsSection(
+                state = calendars,
+                excluded = settings.excludedCalendarIds,
+                onCalendarReadChange = onCalendarReadChange,
+                onRequestCalendarAccess = onRequestCalendarAccess,
             )
         }
     }
@@ -145,6 +155,11 @@ private fun OptionsScreenPreview() {
             settings = AppSettings(timeFormat = TimeFormat.H24),
             onTimeFormatChange = {},
             onThemeModeChange = {},
+            calendars = CalendarsState.Loaded(
+                listOf(DeviceCalendar(id = 1, name = "Personal", account = "me@example.com", color = 0xFF3F51B5.toInt())),
+            ),
+            onCalendarReadChange = { _, _ -> },
+            onRequestCalendarAccess = {},
             onBack = {},
         )
     }

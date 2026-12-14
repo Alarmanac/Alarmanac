@@ -3,6 +3,7 @@ package io.github.alarmanac.app.data
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -65,5 +66,24 @@ class SettingsTest {
         dataStore.edit { it[stringPreferencesKey("time_format")] = "H36" }
         val repository = DataStoreSettingsRepository(dataStore)
         assertEquals(TimeFormat.SYSTEM, repository.settings.first().timeFormat)
+    }
+
+    @Test
+    fun repository_storesExcludedCalendars() = runBlocking {
+        val repository = DataStoreSettingsRepository(dataStore)
+        assertEquals(emptySet<Long>(), repository.settings.first().excludedCalendarIds)
+
+        repository.setExcludedCalendars(setOf(3, 12))
+        assertEquals(setOf(3L, 12L), repository.settings.first().excludedCalendarIds)
+
+        repository.setExcludedCalendars(emptySet())
+        assertEquals(emptySet<Long>(), repository.settings.first().excludedCalendarIds)
+    }
+
+    @Test
+    fun repository_ignoresMalformedCalendarIds() = runBlocking {
+        dataStore.edit { it[stringSetPreferencesKey("excluded_calendars")] = setOf("5", "x") }
+        val repository = DataStoreSettingsRepository(dataStore)
+        assertEquals(setOf(5L), repository.settings.first().excludedCalendarIds)
     }
 }

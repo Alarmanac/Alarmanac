@@ -4,6 +4,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
@@ -12,6 +13,9 @@ interface SettingsRepository {
     val settings: Flow<AppSettings>
     suspend fun setTimeFormat(format: TimeFormat)
     suspend fun setThemeMode(mode: ThemeMode)
+
+    /** Replaces the set of calendars the briefing does not read. */
+    suspend fun setExcludedCalendars(ids: Set<Long>)
 }
 
 /** [SettingsRepository] stored with Preferences DataStore (a small key-value file). */
@@ -27,6 +31,10 @@ class DataStoreSettingsRepository(private val dataStore: DataStore<Preferences>)
         dataStore.edit { it[THEME_MODE] = mode.name }
     }
 
+    override suspend fun setExcludedCalendars(ids: Set<Long>) {
+        dataStore.edit { it[EXCLUDED_CALENDARS] = ids.mapTo(mutableSetOf()) { id -> id.toString() } }
+    }
+
     companion object {
         /** Name of the DataStore file. */
         const val FILE_NAME = "settings"
@@ -35,9 +43,13 @@ class DataStoreSettingsRepository(private val dataStore: DataStore<Preferences>)
         private val TIME_FORMAT = stringPreferencesKey("time_format")
         private val THEME_MODE = stringPreferencesKey("theme_mode")
 
+        // A set of strings, because Preferences DataStore has no set-of-numbers type.
+        private val EXCLUDED_CALENDARS = stringSetPreferencesKey("excluded_calendars")
+
         fun Preferences.toAppSettings() = AppSettings(
             timeFormat = enumOrDefault(this[TIME_FORMAT], TimeFormat.SYSTEM),
             themeMode = enumOrDefault(this[THEME_MODE], ThemeMode.SYSTEM),
+            excludedCalendarIds = this[EXCLUDED_CALENDARS].orEmpty().mapNotNullTo(mutableSetOf()) { it.toLongOrNull() },
         )
 
         private inline fun <reified T : Enum<T>> enumOrDefault(name: String?, default: T): T =
