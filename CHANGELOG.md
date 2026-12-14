@@ -6,6 +6,8 @@ project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-14
+
 ### Added
 
 - The ring screen stays open while the briefing is read, with a Stop button.
@@ -26,7 +28,7 @@ project uses [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
-- New app icon.
+- New app icon, also as a themed (single-color) icon where the launcher supports it.
 
 ## [0.1.0] - 2026-12-13
 

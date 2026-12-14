@@ -11,6 +11,9 @@ release (see `docs/MANUAL_TEST_CHECKLIST.md`).
 
 ## 0.2.0 — Everyday improvements
 
+Released 2026-12-14: all items done except the Google Play closed test, which is
+in progress.
+
 - Briefing volume follows the volume keys while the briefing is spoken.
 - Megaphone icon on alarms that have the briefing turned on.
 - Advanced options at the bottom of the alarm detail:
@@ -20,8 +23,8 @@ release (see `docs/MANUAL_TEST_CHECKLIST.md`).
 - Choose which calendars the briefing reads (for example, skip work or
   birthdays).
 - Small polish of the "What's new" screen.
-- Start the Google Play closed test (at least 12 testers for 14 consecutive
-  days are required for new personal developer accounts before production).
+- In progress: start the Google Play closed test (at least 12 testers for
+  14 consecutive days are required for new personal developer accounts before production).
 
 ## 0.3.0 — Look and feel
 
