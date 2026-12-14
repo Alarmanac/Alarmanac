@@ -77,6 +77,6 @@ Legend: ✅ passed (date) · ⏳ to do · ➖ not possible on this device
 | Ringtone "Default": the default alarm sound rings | ✅ 2026-12-14 |
 | Gradual volume 30 s on a locked phone: starts quietly, reaches full volume; Android 17 log shows only the known "would be ignored/muted" warnings, focus granted | ✅ 2026-12-14 |
 | Snooze: the alarm rings again after 10 minutes with its own sound, the ramp starts again, then the briefing is read | ✅ 2026-12-14 |
-| Chosen sound deleted: "Ringtone not available" shown, the default alarm sound rings | ⏳ |
-| User-added sound (from the picker's "add" option) | ⏳ |
+| Chosen sound deleted: "Ringtone not available" shown, the default alarm sound rings. Not possible here: system sounds cannot be deleted and the Samsung picker cannot add sounds; covered by `AlarmSoundsTest` and `AlarmEditViewModelTest` | ➖ 2026-12-14 |
+| User-added sound: the Samsung picker on this phone offers no way to add one | ➖ 2026-12-14 |
 | Bundled fallback beeps (needs every system sound to fail; covered by `AlarmSoundsTest`) | ➖ 2026-12-14 |
