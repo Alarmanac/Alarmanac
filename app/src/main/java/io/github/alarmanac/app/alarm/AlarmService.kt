@@ -210,7 +210,8 @@ class AlarmService : Service() {
 
     /**
      * Tries the alarm's own sound ([chosen], for example a file that was deleted since),
-     * then the default alarm sound, the ringtone and the notification sound.
+     * then the default alarm sound, the ringtone, the notification sound and last the
+     * beeps bundled with the app (res/raw/fallback_alarm.wav, see tools/MakeFallbackAlarm.java).
      */
     private fun createPlayer(chosen: Uri?, initialVolume: Float): MediaPlayer? {
         val candidates = soundCandidates(
@@ -220,6 +221,7 @@ class AlarmService : Service() {
                 RingtoneManager.getActualDefaultRingtoneUri(this, RingtoneManager.TYPE_RINGTONE),
                 RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION),
             ),
+            bundled = "android.resource://$packageName/${R.raw.fallback_alarm}".toUri(),
         )
         for (uri in candidates) {
             val mediaPlayer = MediaPlayer()

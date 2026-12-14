@@ -18,6 +18,8 @@ project uses [Semantic Versioning](https://semver.org/).
 - "Gradually increase volume" in the advanced options: the alarm starts quietly and
   reaches its normal volume after 30 seconds, 1 minute or 2 minutes. The system alarm
   volume is not changed.
+- If no sound of the device can be played, the alarm rings with short beeps bundled
+  with the app (before, it only vibrated).
 
 ### Changed
 
