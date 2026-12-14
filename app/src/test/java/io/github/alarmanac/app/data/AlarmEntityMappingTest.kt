@@ -45,6 +45,8 @@ class AlarmEntityMappingTest {
             label = "Gym",
             readBriefing = true,
             snoozedUntil = 1_700_000_000_000,
+            ringtoneUri = "content://media/internal/audio/media/9",
+            volumeRampSeconds = 120,
         )
         assertEquals(alarm, alarm.toEntity().toAlarm())
         assertEquals(0b0010001, alarm.toEntity().repeatDays)

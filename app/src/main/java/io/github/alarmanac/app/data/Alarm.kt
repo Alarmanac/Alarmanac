@@ -10,6 +10,9 @@ import java.time.DayOfWeek
  * @property repeatDays days on which the alarm repeats; empty means a one-shot alarm.
  * @property readBriefing whether today's calendar events are read aloud after dismissal.
  * @property snoozedUntil epoch millis of a pending snooze, or null if not snoozed.
+ * @property ringtoneUri sound chosen in the ringtone picker, or null for the device's
+ *   default alarm sound. It may stop being playable (for example, a deleted file).
+ * @property volumeRampSeconds seconds over which the sound grows to full volume; 0 = off.
  */
 data class Alarm(
     val id: Long,
@@ -20,10 +23,13 @@ data class Alarm(
     val label: String = "",
     val readBriefing: Boolean = false,
     val snoozedUntil: Long? = null,
+    val ringtoneUri: String? = null,
+    val volumeRampSeconds: Int = 0,
 ) {
     init {
         require(hour in 0..23) { "hour must be in 0..23, was $hour" }
         require(minute in 0..59) { "minute must be in 0..59, was $minute" }
+        require(volumeRampSeconds >= 0) { "volumeRampSeconds must be >= 0, was $volumeRampSeconds" }
     }
 
     val isRepeating: Boolean

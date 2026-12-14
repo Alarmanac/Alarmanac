@@ -12,6 +12,9 @@ project uses [Semantic Versioning](https://semver.org/).
   The volume keys change the volume of the alarm and of the spoken briefing; when
   the briefing ends, the alarm volume goes back to its previous value.
 - A megaphone icon in the alarm list marks the alarms that read today's events.
+- "Advanced options" at the bottom of the alarm detail, with a ringtone choice per
+  alarm. If the chosen sound is no longer available, the alarm rings with the
+  default alarm sound.
 
 ### Changed
 

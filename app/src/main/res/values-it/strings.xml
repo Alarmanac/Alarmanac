@@ -20,6 +20,13 @@
     <string name="alarm_label">Etichetta</string>
     <string name="alarm_read_briefing">Leggi gli impegni di oggi</string>
     <string name="alarm_read_briefing_summary">Dopo aver spento la sveglia</string>
+    <string name="advanced_options">Opzioni avanzate</string>
+    <string name="state_expanded">Espanso</string>
+    <string name="state_collapsed">Compresso</string>
+    <string name="alarm_ringtone">Suoneria</string>
+    <string name="ringtone_default">Predefinita</string>
+    <string name="ringtone_unavailable">Suoneria non disponibile</string>
+    <string name="ringtone_picker_missing">Nessun selettore di suonerie su questo dispositivo</string>
     <string name="action_back">Indietro</string>
     <string name="action_save">Salva</string>
     <string name="action_delete">Elimina</string>

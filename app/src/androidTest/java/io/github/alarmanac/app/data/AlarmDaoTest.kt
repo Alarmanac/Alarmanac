@@ -62,6 +62,18 @@ class AlarmDaoTest {
     }
 
     @Test
+    fun save_keepsRingtoneAndVolumeRamp() = runBlocking {
+        val sound = "content://media/internal/audio/media/42"
+        val id = repository.save(Alarm(id = NEW_ALARM_ID, hour = 7, minute = 0, ringtoneUri = sound, volumeRampSeconds = 60))
+
+        assertEquals(sound, repository.get(id)?.ringtoneUri)
+        assertEquals(60, repository.get(id)?.volumeRampSeconds)
+
+        repository.setEnabled(id, false)
+        assertEquals(sound, repository.get(id)?.ringtoneUri)
+    }
+
+    @Test
     fun alarms_areOrderedByTimeOfDay() = runBlocking {
         repository.save(Alarm(id = NEW_ALARM_ID, hour = 9, minute = 0))
         repository.save(Alarm(id = NEW_ALARM_ID, hour = 6, minute = 15))

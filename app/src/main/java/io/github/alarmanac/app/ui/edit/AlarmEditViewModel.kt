@@ -7,6 +7,8 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import io.github.alarmanac.app.AlarmanacApplication
+import io.github.alarmanac.app.alarm.RingtoneTitles
+import io.github.alarmanac.app.alarm.SystemRingtoneTitles
 import io.github.alarmanac.app.calendar.BriefingSource
 import io.github.alarmanac.app.data.Alarm
 import io.github.alarmanac.app.data.AlarmRepository
@@ -30,6 +32,14 @@ data class AlarmEditUiState(
     val repeatDays: Set<DayOfWeek> = emptySet(),
     val label: String = "",
     val readBriefing: Boolean = false,
+    /** The alarm's sound, or null for the default alarm sound. */
+    val ringtoneUri: String? = null,
+    /** Name of [ringtoneUri]; null if the sound is no longer available (or not yet checked). */
+    val ringtoneTitle: String? = null,
+    /** False while [ringtoneTitle] is being read. */
+    val ringtoneChecked: Boolean = true,
+    /** Not editable yet; kept so that saving does not lose it. */
+    val volumeRampSeconds: Int = 0,
     /** Debug-only briefing preview: shown or not, and its text (null without calendar access). */
     val showBriefingPreview: Boolean = false,
     val briefingPreview: String? = null,
@@ -47,6 +57,8 @@ class AlarmEditViewModel(
     private val repository: AlarmRepository,
     private val alarmId: Long,
     private val speaker: BriefingSpeaker = BriefingSpeaker { SpeechResult.FAILED },
+    private val ringtoneTitles: RingtoneTitles = RingtoneTitles { null },
+    // Last, so that tests can pass it as a trailing lambda.
     private val briefingSource: BriefingSource = BriefingSource { null },
 ) : ViewModel() {
 
@@ -54,6 +66,7 @@ class AlarmEditViewModel(
     val uiState: StateFlow<AlarmEditUiState> = _uiState.asStateFlow()
 
     private var previewJob: Job? = null
+    private var titleJob: Job? = null
 
     init {
         if (alarmId == NEW_ALARM_ID) {
@@ -62,6 +75,7 @@ class AlarmEditViewModel(
             viewModelScope.launch {
                 val alarm = repository.get(alarmId)
                 _uiState.value = alarm?.toUiState() ?: AlarmEditUiState(isLoading = false, isFinished = true)
+                alarm?.ringtoneUri?.let(::loadRingtoneTitle)
             }
         }
     }
@@ -75,6 +89,21 @@ class AlarmEditViewModel(
     fun setLabel(label: String) = _uiState.update { it.copy(label = label) }
 
     fun setReadBriefing(enabled: Boolean) = _uiState.update { it.copy(readBriefing = enabled) }
+
+    /** Sets the alarm's sound; null means the device's default alarm sound. */
+    fun setRingtone(uri: String?) {
+        titleJob?.cancel()
+        _uiState.update { it.copy(ringtoneUri = uri, ringtoneTitle = null, ringtoneChecked = uri == null) }
+        if (uri != null) loadRingtoneTitle(uri)
+    }
+
+    private fun loadRingtoneTitle(uri: String) {
+        titleJob?.cancel()
+        titleJob = viewModelScope.launch {
+            val title = ringtoneTitles.title(uri)
+            _uiState.update { if (it.ringtoneUri == uri) it.copy(ringtoneTitle = title, ringtoneChecked = true) else it }
+        }
+    }
 
     /** Builds today's briefing, shows it and reads it aloud (debug builds only). */
     fun previewBriefing() {
@@ -108,6 +137,8 @@ class AlarmEditViewModel(
                     label = state.label.trim(),
                     readBriefing = state.readBriefing,
                     snoozedUntil = null,
+                    ringtoneUri = state.ringtoneUri,
+                    volumeRampSeconds = state.volumeRampSeconds,
                 ),
             )
             _uiState.update { it.copy(isFinished = true) }
@@ -130,13 +161,22 @@ class AlarmEditViewModel(
         repeatDays = repeatDays,
         label = label,
         readBriefing = readBriefing,
+        ringtoneUri = ringtoneUri,
+        ringtoneChecked = ringtoneUri == null,
+        volumeRampSeconds = volumeRampSeconds,
     )
 
     companion object {
         fun factory(alarmId: Long): ViewModelProvider.Factory = viewModelFactory {
             initializer {
                 val app = this[APPLICATION_KEY] as AlarmanacApplication
-                AlarmEditViewModel(app.alarmRepository, alarmId, TtsBriefingSpeaker(app), app.briefingSource)
+                AlarmEditViewModel(
+                    app.alarmRepository,
+                    alarmId,
+                    speaker = TtsBriefingSpeaker(app),
+                    ringtoneTitles = SystemRingtoneTitles(app),
+                    briefingSource = app.briefingSource,
+                )
             }
         }
     }

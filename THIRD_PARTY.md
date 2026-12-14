@@ -10,13 +10,15 @@ Everything listed here is used under a license compatible with GPL-3.0.
 | `app/src/main/res/drawable/ic_alarm.xml` | "alarm" icon, Material Icons by Google | Apache-2.0 |
 | `app/src/main/res/drawable/ic_arrow_back.xml` | "arrow_back" icon, Material Icons by Google | Apache-2.0 |
 | `app/src/main/res/drawable/ic_more_vert.xml` | "more_vert" icon, Material Icons by Google | Apache-2.0 |
+| `app/src/main/res/drawable/ic_expand_more.xml` | "expand_more" icon, Material Icons by Google | Apache-2.0 |
 | `app/src/main/res/drawable/ic_campaign.xml` | "campaign" icon, [Material Symbols](https://github.com/google/material-design-icons) (outlined) by Google | Apache-2.0 |
 | `app/src/main/res/mipmap-*/ic_launcher*`, `values/ic_launcher_background.xml`, `docs/art/icon-source.jpg` | App icon: original artwork by the project author (Alberto) | GPL-3.0, same as the project |
 
 ## Sounds
 
-None bundled. The alarm plays the device's own default alarm sound (with the default
-ringtone or notification sound as fallbacks), chosen by the user in the system settings.
+None bundled. The alarm plays a sound from the device: the one chosen for it in the
+system sound picker, or the default alarm sound set in the system settings (with the
+default ringtone or notification sound as fallbacks).
 
 ## Libraries shipped in the app
 
@@ -42,5 +44,5 @@ license entries in the libraries' Maven POM files.
 | Gradle and the Gradle wrapper | Apache-2.0 |
 | Android Gradle Plugin, KSP, Room compiler | Apache-2.0 |
 | JUnit 4 | EPL-1.0 |
-| AndroidX Test (JUnit ext, Espresso), Compose UI Test | Apache-2.0 |
+| AndroidX Test (JUnit ext, Espresso), Compose UI Test, Room Testing (`androidx.room:room-testing`, checked 2026-12-14 in its Maven POM) | Apache-2.0 |
 | kotlinx-coroutines-test | Apache-2.0 |

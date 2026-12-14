@@ -1,11 +1,22 @@
 package io.github.alarmanac.app.data
 
 import android.content.Context
+import androidx.room.AutoMigration
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 
-@Database(entities = [AlarmEntity::class], version = 1, exportSchema = true)
+/**
+ * Version history (schemas in `app/schemas`, migrations tested in `MigrationTest`):
+ * 1. First release (0.1.0).
+ * 2. `alarms.ringtoneUri` and `alarms.volumeRampSeconds`.
+ */
+@Database(
+    entities = [AlarmEntity::class],
+    version = 2,
+    exportSchema = true,
+    autoMigrations = [AutoMigration(from = 1, to = 2)],
+)
 abstract class AppDatabase : RoomDatabase() {
 
     abstract fun alarmDao(): AlarmDao

@@ -1,5 +1,6 @@
 package io.github.alarmanac.app.ui.edit
 
+import io.github.alarmanac.app.alarm.RingtoneTitles
 import io.github.alarmanac.app.data.Alarm
 import io.github.alarmanac.app.data.FakeAlarmRepository
 import io.github.alarmanac.app.data.NEW_ALARM_ID
@@ -97,6 +98,55 @@ class AlarmEditViewModelTest {
     }
 
     @Test
+    fun existingAlarm_withRingtone_loadsItsTitle() {
+        val alarm = existing.copy(ringtoneUri = SOUND)
+        val viewModel = AlarmEditViewModel(FakeAlarmRepository(listOf(alarm)), alarm.id, ringtoneTitles = titles)
+
+        val state = viewModel.uiState.value
+        assertEquals(SOUND, state.ringtoneUri)
+        assertEquals("Bells", state.ringtoneTitle)
+        assertTrue(state.ringtoneChecked)
+    }
+
+    @Test
+    fun setRingtone_unavailableSound_hasNoTitleOnceChecked() {
+        val viewModel = AlarmEditViewModel(FakeAlarmRepository(), NEW_ALARM_ID, ringtoneTitles = titles)
+
+        viewModel.setRingtone(GONE)
+
+        val state = viewModel.uiState.value
+        assertEquals(GONE, state.ringtoneUri)
+        assertNull(state.ringtoneTitle)
+        assertTrue(state.ringtoneChecked)
+    }
+
+    @Test
+    fun setRingtone_backToDefault_clearsIt() {
+        val viewModel = AlarmEditViewModel(FakeAlarmRepository(), NEW_ALARM_ID, ringtoneTitles = titles)
+        viewModel.setRingtone(SOUND)
+
+        viewModel.setRingtone(null)
+
+        val state = viewModel.uiState.value
+        assertNull(state.ringtoneUri)
+        assertNull(state.ringtoneTitle)
+    }
+
+    @Test
+    fun save_storesRingtoneAndKeepsVolumeRamp() = runTest {
+        val alarm = existing.copy(volumeRampSeconds = 60)
+        val repository = FakeAlarmRepository(listOf(alarm))
+        val viewModel = AlarmEditViewModel(repository, alarm.id, ringtoneTitles = titles)
+        viewModel.setRingtone(SOUND)
+
+        viewModel.save()
+
+        val saved = repository.get(alarm.id)!!
+        assertEquals(SOUND, saved.ringtoneUri)
+        assertEquals(60, saved.volumeRampSeconds)
+    }
+
+    @Test
     fun delete_removesAlarmAndFinishes() = runTest {
         val repository = FakeAlarmRepository(listOf(existing))
         val viewModel = AlarmEditViewModel(repository, existing.id)
@@ -161,5 +211,11 @@ class AlarmEditViewModelTest {
 
         viewModel.previewBriefing()
         assertTrue(spoken.isEmpty())
+    }
+
+    private companion object {
+        const val SOUND = "content://media/internal/audio/media/1"
+        const val GONE = "content://media/external/audio/media/2"
+        val titles = RingtoneTitles { uri -> if (uri == SOUND) "Bells" else null }
     }
 }

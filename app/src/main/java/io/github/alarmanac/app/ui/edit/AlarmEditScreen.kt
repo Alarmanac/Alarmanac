@@ -68,6 +68,7 @@ fun AlarmEditScreen(
     modifier: Modifier = Modifier,
     onPreviewBriefing: () -> Unit = {},
     onClosePreview: () -> Unit = {},
+    onRingtoneChange: (String?) -> Unit = {},
 ) {
     BackHandler(onBack = onBack)
 
@@ -114,6 +115,7 @@ fun AlarmEditScreen(
             onLabelChange = onLabelChange,
             onReadBriefingChange = onReadBriefingChange,
             onPreviewBriefing = onPreviewBriefing,
+            onRingtoneChange = onRingtoneChange,
             onSave = onSave,
             onDelete = onDelete,
             modifier = Modifier
@@ -132,6 +134,7 @@ private fun AlarmEditForm(
     onLabelChange: (String) -> Unit,
     onReadBriefingChange: (Boolean) -> Unit,
     onPreviewBriefing: () -> Unit,
+    onRingtoneChange: (String?) -> Unit,
     onSave: () -> Unit,
     onDelete: () -> Unit,
     modifier: Modifier = Modifier,
@@ -194,6 +197,8 @@ private fun AlarmEditForm(
         if (BuildConfig.DEBUG && uiState.readBriefing) {
             OutlinedButton(onClick = onPreviewBriefing) { Text(stringResource(R.string.briefing_preview)) }
         }
+
+        AdvancedOptions(uiState = uiState, onRingtoneChange = onRingtoneChange)
 
         Row(
             modifier = Modifier.fillMaxWidth(),

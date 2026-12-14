@@ -1,5 +1,6 @@
 package io.github.alarmanac.app.data
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 import java.time.DayOfWeek
@@ -19,6 +20,9 @@ data class AlarmEntity(
     val label: String,
     val readBriefing: Boolean,
     val snoozedUntil: Long?,
+    // Added in database version 2; the default fills existing rows during the migration.
+    val ringtoneUri: String? = null,
+    @ColumnInfo(defaultValue = "0") val volumeRampSeconds: Int = 0,
 )
 
 fun AlarmEntity.toAlarm(): Alarm = Alarm(
@@ -30,6 +34,9 @@ fun AlarmEntity.toAlarm(): Alarm = Alarm(
     label = label,
     readBriefing = readBriefing,
     snoozedUntil = snoozedUntil,
+    ringtoneUri = ringtoneUri,
+    // Never negative in practice; coerced so that a bad row cannot crash the app.
+    volumeRampSeconds = volumeRampSeconds.coerceAtLeast(0),
 )
 
 fun Alarm.toEntity(): AlarmEntity = AlarmEntity(
@@ -41,6 +48,8 @@ fun Alarm.toEntity(): AlarmEntity = AlarmEntity(
     label = label,
     readBriefing = readBriefing,
     snoozedUntil = snoozedUntil,
+    ringtoneUri = ringtoneUri,
+    volumeRampSeconds = volumeRampSeconds,
 )
 
 /** Encodes days as a bitmask; [DayOfWeek.getValue] is 1 (Monday) to 7 (Sunday). */

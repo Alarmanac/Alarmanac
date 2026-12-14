@@ -19,6 +19,7 @@ import android.os.VibratorManager
 import android.text.format.DateFormat
 import android.util.Log
 import androidx.core.app.ServiceCompat
+import androidx.core.net.toUri
 import io.github.alarmanac.app.AlarmanacApplication
 import io.github.alarmanac.app.R
 import io.github.alarmanac.app.data.Alarm
@@ -103,7 +104,7 @@ class AlarmService : Service() {
             ringing = alarm
             RingingAlarm.set(alarm)
             goForeground(AlarmNotifications.ringing(this@AlarmService, timeText(alarm), alarm.label))
-            startOutput()
+            startOutput(alarm)
             timeoutJob?.cancel()
             timeoutJob = launch {
                 delay(RING_TIMEOUT_MINUTES * 60_000)
@@ -189,9 +190,9 @@ class AlarmService : Service() {
         )
     }
 
-    private fun startOutput() {
+    private fun startOutput(alarm: Alarm) {
         audioFocus.acquire()
-        player = createPlayer()
+        player = createPlayer(alarm.ringtoneUri?.toUri())
         if (player == null) Log.w(TAG, "No alarm sound available; vibrating only")
         val vibrator = getSystemService(VibratorManager::class.java).defaultVibrator
         val effect = VibrationEffect.createWaveform(VIBRATION_PATTERN, 0)
@@ -203,14 +204,20 @@ class AlarmService : Service() {
         }
     }
 
-    /** Tries the default alarm sound, then the ringtone, then the notification sound. */
-    private fun createPlayer(): MediaPlayer? {
-        val candidates: List<Uri?> = listOf(
-            RingtoneManager.getActualDefaultRingtoneUri(this, RingtoneManager.TYPE_ALARM),
-            RingtoneManager.getActualDefaultRingtoneUri(this, RingtoneManager.TYPE_RINGTONE),
-            RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION),
+    /**
+     * Tries the alarm's own sound ([chosen], for example a file that was deleted since),
+     * then the default alarm sound, the ringtone and the notification sound.
+     */
+    private fun createPlayer(chosen: Uri?): MediaPlayer? {
+        val candidates = soundCandidates(
+            chosen,
+            listOf(
+                RingtoneManager.getActualDefaultRingtoneUri(this, RingtoneManager.TYPE_ALARM),
+                RingtoneManager.getActualDefaultRingtoneUri(this, RingtoneManager.TYPE_RINGTONE),
+                RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION),
+            ),
         )
-        for (uri in candidates.filterNotNull()) {
+        for (uri in candidates) {
             val mediaPlayer = MediaPlayer()
             try {
                 mediaPlayer.setAudioAttributes(alarmAudioAttributes())
