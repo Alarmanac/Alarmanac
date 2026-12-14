@@ -6,6 +6,8 @@
     <string name="action_add_alarm">Aggiungi sveglia</string>
     <string name="alarm_enabled_switch">Sveglia delle %1$s</string>
     <string name="alarm_reads_briefing">Legge gli impegni di oggi</string>
+    <string name="alarm_skipped_next">Saltata · prossima: %1$s %2$s</string>
+    <string name="alarm_skip_undo">Annulla</string>
 
     <!-- Repeat summary shown under the alarm time -->
     <string name="repeat_once">Una volta</string>

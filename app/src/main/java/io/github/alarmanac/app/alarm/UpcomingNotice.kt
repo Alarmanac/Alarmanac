@@ -31,3 +31,13 @@ fun upcomingNotice(alarm: Alarm, now: ZonedDateTime, leadMinutes: Int): Upcoming
     val showAt = ring.minus(Duration.ofMinutes(leadMinutes.toLong()))
     return UpcomingNotice(showAt = if (showAt.isAfter(now)) showAt else now, ring = ring)
 }
+
+/**
+ * If the user skipped the next ring of [alarm] and that ring is still ahead, the ring
+ * that comes after it (shown in the alarm list with "Undo"); otherwise null.
+ */
+fun nextRingAfterSkip(alarm: Alarm, now: ZonedDateTime): ZonedDateTime? {
+    val skipped = alarm.skippedUntil ?: return null
+    if (!alarm.enabled || skipped <= now.toInstant().toEpochMilli()) return null
+    return nextTrigger(alarm, now)
+}

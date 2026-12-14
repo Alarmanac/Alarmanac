@@ -49,11 +49,14 @@ import androidx.compose.ui.unit.dp
 import io.github.alarmanac.app.R
 import io.github.alarmanac.app.alarm.ReliabilityIssue
 import io.github.alarmanac.app.data.Alarm
+import io.github.alarmanac.app.ui.dayName
 import io.github.alarmanac.app.ui.firstDayOfWeek
 import io.github.alarmanac.app.ui.formatTime
 import io.github.alarmanac.app.ui.repeatSummaryText
 import io.github.alarmanac.app.ui.theme.AlarmanacTheme
 import java.time.DayOfWeek
+import java.time.ZonedDateTime
+import java.time.format.TextStyle
 
 /**
  * Main screen: the list of alarms. Stateless: data comes from [uiState],
@@ -67,6 +70,7 @@ fun AlarmListScreen(
     onAlarmClick: (id: Long) -> Unit,
     onEnabledChange: (id: Long, enabled: Boolean) -> Unit,
     modifier: Modifier = Modifier,
+    onUndoSkip: (id: Long) -> Unit = {},
     issues: List<ReliabilityIssue> = emptyList(),
     onFixIssue: (ReliabilityIssue) -> Unit = {},
     onOpenOptions: () -> Unit = {},
@@ -98,7 +102,7 @@ fun AlarmListScreen(
                     modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp),
                 )
             }
-            AlarmListContent(uiState, innerPadding, onAlarmClick, onEnabledChange)
+            AlarmListContent(uiState, innerPadding, onAlarmClick, onEnabledChange, onUndoSkip)
         }
     }
 }
@@ -140,6 +144,7 @@ private fun ColumnScope.AlarmListContent(
     innerPadding: PaddingValues,
     onAlarmClick: (id: Long) -> Unit,
     onEnabledChange: (id: Long, enabled: Boolean) -> Unit,
+    onUndoSkip: (id: Long) -> Unit,
 ) {
     when {
         uiState.isLoading -> Unit // Loading is near-instant; avoid flashing the empty state.
@@ -162,8 +167,10 @@ private fun ColumnScope.AlarmListContent(
             items(uiState.alarms, key = { it.id }) { alarm ->
                 AlarmRow(
                     alarm = alarm,
+                    skippedNext = uiState.skipped[alarm.id],
                     onClick = { onAlarmClick(alarm.id) },
                     onEnabledChange = { onEnabledChange(alarm.id, it) },
+                    onUndoSkip = { onUndoSkip(alarm.id) },
                 )
             }
         }
@@ -173,8 +180,10 @@ private fun ColumnScope.AlarmListContent(
 @Composable
 private fun AlarmRow(
     alarm: Alarm,
+    skippedNext: ZonedDateTime?,
     onClick: () -> Unit,
     onEnabledChange: (Boolean) -> Unit,
+    onUndoSkip: () -> Unit,
 ) {
     val time = formatTime(alarm.hour, alarm.minute)
     val contentColor = if (alarm.enabled) {
@@ -218,6 +227,7 @@ private fun AlarmRow(
                         )
                     }
                 }
+                if (skippedNext != null) SkippedLine(skippedNext, onUndoSkip)
             }
             Switch(
                 checked = alarm.enabled,
@@ -225,6 +235,27 @@ private fun AlarmRow(
                 modifier = Modifier.semantics { contentDescription = switchDescription },
             )
         }
+    }
+}
+
+/**
+ * "Skipped · next: Mon 7:00" with an Undo button, for an alarm whose next ring the user
+ * skipped from the upcoming-alarm notification.
+ */
+@Composable
+private fun SkippedLine(next: ZonedDateTime, onUndo: () -> Unit) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Text(
+            text = stringResource(
+                R.string.alarm_skipped_next,
+                dayName(next.dayOfWeek, TextStyle.SHORT),
+                formatTime(next.hour, next.minute),
+            ),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.weight(1f, fill = false),
+        )
+        TextButton(onClick = onUndo) { Text(stringResource(R.string.alarm_skip_undo)) }
     }
 }
 

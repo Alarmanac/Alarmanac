@@ -4,10 +4,18 @@ import io.github.alarmanac.app.alarm.ReliabilityIssue
 import io.github.alarmanac.app.data.Alarm
 import io.github.alarmanac.app.data.FakeAlarmRepository
 import io.github.alarmanac.app.ui.MainDispatcherRule
+import java.time.DayOfWeek.FRIDAY
+import java.time.DayOfWeek.MONDAY
+import java.time.DayOfWeek.THURSDAY
+import java.time.DayOfWeek.TUESDAY
+import java.time.DayOfWeek.WEDNESDAY
+import java.time.ZoneId
+import java.time.ZonedDateTime
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -40,6 +48,27 @@ class AlarmListViewModelTest {
         viewModel.setEnabled(1, false)
 
         assertFalse(repository.get(1)!!.enabled)
+    }
+
+    @Test
+    fun skippedRing_isListedWithTheFollowingRing_andUndoClearsIt() = runTest {
+        val rome = ZoneId.of("Europe/Rome")
+        // Thursday 2026-12-10, 22:00; Friday 7:00 skipped, so the next ring is Monday.
+        val now = ZonedDateTime.of(2026, 12, 10, 22, 0, 0, 0, rome)
+        val friday = ZonedDateTime.of(2026, 12, 11, 7, 0, 0, 0, rome)
+        val alarm = Alarm(
+            id = 1, hour = 7, minute = 0,
+            repeatDays = setOf(MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY),
+            skippedUntil = friday.toInstant().toEpochMilli(),
+        )
+        val repository = FakeAlarmRepository(listOf(alarm, Alarm(id = 2, hour = 8, minute = 0)))
+        val viewModel = AlarmListViewModel(repository, now = { now })
+
+        val state = viewModel.uiState.first { !it.isLoading }
+        assertEquals(mapOf(1L to ZonedDateTime.of(2026, 12, 14, 7, 0, 0, 0, rome)), state.skipped)
+
+        viewModel.undoSkip(1)
+        assertNull(repository.get(1)!!.skippedUntil)
     }
 
     @Test

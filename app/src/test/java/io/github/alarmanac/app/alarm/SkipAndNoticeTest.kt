@@ -61,6 +61,15 @@ class SkipAndNoticeTest {
         assertEquals(rome(12, 11, 7, 10), nextTrigger(alarm, rome(12, 11, 7, 1)))
     }
 
+    @Test
+    fun nextRingAfterSkip_onlyWhileTheSkippedRingIsAhead() {
+        val skipped = weekdayAlarm.copy(skippedUntil = millis(rome(12, 11, 7, 0)))
+        assertEquals(rome(12, 14, 7, 0), nextRingAfterSkip(skipped, rome(12, 10, 22, 0)))
+        assertNull(nextRingAfterSkip(skipped, rome(12, 11, 7, 0))) // the skipped ring is now
+        assertNull(nextRingAfterSkip(skipped.copy(enabled = false), rome(12, 10, 22, 0)))
+        assertNull(nextRingAfterSkip(weekdayAlarm, rome(12, 10, 22, 0)))
+    }
+
     // Upcoming notice
 
     @Test

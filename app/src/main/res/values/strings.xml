@@ -9,6 +9,9 @@
     <!-- Accessibility label of the on/off switch of one alarm. %1$s: the alarm time, e.g. 7:30. -->
     <string name="alarm_enabled_switch">Alarm at %1$s</string>
     <string name="alarm_reads_briefing">Reads today\'s events</string>
+    <!-- %1$s: short day name, %2$s: time, e.g. "Mon", "7:00" -->
+    <string name="alarm_skipped_next">Skipped · next: %1$s %2$s</string>
+    <string name="alarm_skip_undo">Undo</string>
 
     <!-- Repeat summary shown under the alarm time -->
     <string name="repeat_once">Once</string>

@@ -148,6 +148,7 @@ fun AlarmanacApp() {
                 if (enabled) requestNotificationPermission()
                 listViewModel.setEnabled(alarmId, enabled)
             },
+            onUndoSkip = listViewModel::undoSkip,
             issues = issues,
             onFixIssue = { openSettingsFor(context, it) },
             onOpenOptions = { page = Page.OPTIONS },
