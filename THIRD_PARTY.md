@@ -13,7 +13,7 @@ Everything listed here is used under a license compatible with GPL-3.0.
 | `app/src/main/res/drawable/ic_expand_more.xml` | "expand_more" icon, Material Icons by Google | Apache-2.0 |
 | `app/src/main/res/drawable/ic_campaign.xml` | "campaign" icon, [Material Symbols](https://github.com/google/material-design-icons) (outlined) by Google | Apache-2.0 |
 | `app/src/main/assets/changelog.bin` | Data for the "What's new" screen, made with `tools/PackData.java`; its images were generated with Google Gemini from prompts by the project author (Alberto) and scaled with `tools/ResizeImage.java` | AI-generated images may not be eligible for copyright protection; no third-party copyright is claimed |
-| `app/src/main/res/mipmap-*/ic_launcher*`, `values/ic_launcher_background.xml`, `docs/art/icon-source.jpg` | App icon: original artwork by the project author (Alberto) | GPL-3.0, same as the project |
+| `app/src/main/res/mipmap-*/ic_launcher*` (including the monochrome layer), `values/ic_launcher_background.xml`, `docs/art/icon-source.jpg` | App icon artwork: generated with Google Gemini from prompts by the project author (Alberto); Google does not claim ownership of generated content (Google Terms of Service) | AI-generated images may not be eligible for copyright protection; no third-party copyright is claimed |
 
 ## Sounds
 
