@@ -129,7 +129,7 @@ fun AlarmanacApp() {
             onBack = { page = Page.LIST },
         )
     } else if (id == null && page == Page.CHANGELOG) {
-        ChangelogScreen(onBack = { page = Page.INFO })
+        ChangelogScreen(onBack = { page = Page.INFO }, onHome = { page = Page.LIST })
     } else if (id == null) {
         val listViewModel: AlarmListViewModel = viewModel(factory = AlarmListViewModel.Factory)
         val uiState by listViewModel.uiState.collectAsStateWithLifecycle()
