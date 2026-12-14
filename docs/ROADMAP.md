@@ -41,3 +41,5 @@ release (see `docs/MANUAL_TEST_CHECKLIST.md`).
 
 - Optional "first event tomorrow" at the end of the briefing.
 - Configurable snooze length and "skip next" for repeating alarms.
+- Pick any audio file as the alarm sound (system file picker + persistable URI
+  permission); the Samsung ringtone picker cannot add custom sounds.
