@@ -13,6 +13,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.IBinder
 import android.os.PowerManager
+import android.os.SystemClock
 import android.os.VibrationAttributes
 import android.os.VibrationEffect
 import android.os.VibratorManager
@@ -61,6 +62,7 @@ class AlarmService : Service() {
     private var player: MediaPlayer? = null
     private var wakeLock: PowerManager.WakeLock? = null
     private var timeoutJob: Job? = null
+    private var rampJob: Job? = null
     private var briefingJob: Job? = null
     private val audioFocus by lazy { AlarmAudioFocus(this) }
     private val briefingVolume by lazy { BriefingVolume(AlarmVolumeStream(this)) }
@@ -192,8 +194,10 @@ class AlarmService : Service() {
 
     private fun startOutput(alarm: Alarm) {
         audioFocus.acquire()
-        player = createPlayer(alarm.ringtoneUri?.toUri())
+        val rampMs = alarm.volumeRampSeconds * 1_000L
+        player = createPlayer(alarm.ringtoneUri?.toUri(), initialVolume = rampVolume(0, rampMs))
         if (player == null) Log.w(TAG, "No alarm sound available; vibrating only")
+        if (player != null && rampMs > 0) startVolumeRamp(rampMs)
         val vibrator = getSystemService(VibratorManager::class.java).defaultVibrator
         val effect = VibrationEffect.createWaveform(VIBRATION_PATTERN, 0)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -208,7 +212,7 @@ class AlarmService : Service() {
      * Tries the alarm's own sound ([chosen], for example a file that was deleted since),
      * then the default alarm sound, the ringtone and the notification sound.
      */
-    private fun createPlayer(chosen: Uri?): MediaPlayer? {
+    private fun createPlayer(chosen: Uri?, initialVolume: Float): MediaPlayer? {
         val candidates = soundCandidates(
             chosen,
             listOf(
@@ -224,6 +228,8 @@ class AlarmService : Service() {
                 mediaPlayer.setDataSource(this, uri)
                 mediaPlayer.isLooping = true
                 mediaPlayer.prepare()
+                // Before start(), so that a ramp does not begin with a burst at full volume.
+                mediaPlayer.setVolume(initialVolume, initialVolume)
                 mediaPlayer.start()
                 return mediaPlayer
             } catch (e: Exception) {
@@ -234,7 +240,26 @@ class AlarmService : Service() {
         return null
     }
 
+    /**
+     * Raises the player's own volume (not the system alarm volume, which the user set and
+     * which Android 17 may not let a background app change) along [rampVolume].
+     */
+    private fun startVolumeRamp(rampMs: Long) {
+        rampJob?.cancel()
+        rampJob = scope.launch {
+            val start = SystemClock.elapsedRealtime()
+            while (true) {
+                val volume = rampVolume(SystemClock.elapsedRealtime() - start, rampMs)
+                player?.setVolume(volume, volume)
+                if (volume >= 1f) break
+                delay(RAMP_STEP_MS)
+            }
+        }
+    }
+
     private fun stopOutput() {
+        rampJob?.cancel()
+        rampJob = null
         player?.run {
             stop()
             release()
@@ -293,6 +318,9 @@ class AlarmService : Service() {
 
         /** Off/on durations in milliseconds, repeated. */
         private val VIBRATION_PATTERN = longArrayOf(0, 800, 600)
+
+        /** How often the volume ramp raises the volume; small steps are not heard. */
+        private const val RAMP_STEP_MS = 250L
 
         fun ringIntent(context: Context, alarmId: Long): Intent =
             Intent(context, AlarmService::class.java)

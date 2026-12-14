@@ -38,7 +38,7 @@ data class AlarmEditUiState(
     val ringtoneTitle: String? = null,
     /** False while [ringtoneTitle] is being read. */
     val ringtoneChecked: Boolean = true,
-    /** Not editable yet; kept so that saving does not lose it. */
+    /** Seconds over which the alarm sound grows to full volume; 0 = off. */
     val volumeRampSeconds: Int = 0,
     /** Debug-only briefing preview: shown or not, and its text (null without calendar access). */
     val showBriefingPreview: Boolean = false,
@@ -89,6 +89,8 @@ class AlarmEditViewModel(
     fun setLabel(label: String) = _uiState.update { it.copy(label = label) }
 
     fun setReadBriefing(enabled: Boolean) = _uiState.update { it.copy(readBriefing = enabled) }
+
+    fun setVolumeRamp(seconds: Int) = _uiState.update { it.copy(volumeRampSeconds = seconds.coerceAtLeast(0)) }
 
     /** Sets the alarm's sound; null means the device's default alarm sound. */
     fun setRingtone(uri: String?) {

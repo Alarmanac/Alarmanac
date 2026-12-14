@@ -147,6 +147,25 @@ class AlarmEditViewModelTest {
     }
 
     @Test
+    fun setVolumeRamp_isSaved() = runTest {
+        val repository = FakeAlarmRepository(listOf(existing))
+        val viewModel = AlarmEditViewModel(repository, existing.id)
+
+        viewModel.setVolumeRamp(120)
+        assertEquals(120, viewModel.uiState.value.volumeRampSeconds)
+        viewModel.save()
+
+        assertEquals(120, repository.get(existing.id)!!.volumeRampSeconds)
+    }
+
+    @Test
+    fun setVolumeRamp_negative_isOff() {
+        val viewModel = AlarmEditViewModel(FakeAlarmRepository(), NEW_ALARM_ID)
+        viewModel.setVolumeRamp(-5)
+        assertEquals(0, viewModel.uiState.value.volumeRampSeconds)
+    }
+
+    @Test
     fun delete_removesAlarmAndFinishes() = runTest {
         val repository = FakeAlarmRepository(listOf(existing))
         val viewModel = AlarmEditViewModel(repository, existing.id)

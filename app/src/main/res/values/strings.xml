@@ -30,6 +30,16 @@
     <string name="ringtone_default">Default</string>
     <string name="ringtone_unavailable">Ringtone not available</string>
     <string name="ringtone_picker_missing">No ringtone picker on this device</string>
+    <string name="volume_ramp">Gradually increase volume</string>
+    <string name="volume_ramp_off">Off</string>
+    <plurals name="duration_seconds">
+        <item quantity="one">%d second</item>
+        <item quantity="other">%d seconds</item>
+    </plurals>
+    <plurals name="duration_minutes">
+        <item quantity="one">%d minute</item>
+        <item quantity="other">%d minutes</item>
+    </plurals>
     <string name="action_back">Back</string>
     <string name="action_save">Save</string>
     <string name="action_delete">Delete</string>

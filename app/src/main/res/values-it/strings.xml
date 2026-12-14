@@ -27,6 +27,18 @@
     <string name="ringtone_default">Predefinita</string>
     <string name="ringtone_unavailable">Suoneria non disponibile</string>
     <string name="ringtone_picker_missing">Nessun selettore di suonerie su questo dispositivo</string>
+    <string name="volume_ramp">Volume crescente</string>
+    <string name="volume_ramp_off">Disattivato</string>
+    <plurals name="duration_seconds">
+        <item quantity="one">%d secondo</item>
+        <item quantity="many">%d secondi</item>
+        <item quantity="other">%d secondi</item>
+    </plurals>
+    <plurals name="duration_minutes">
+        <item quantity="one">%d minuto</item>
+        <item quantity="many">%d minuti</item>
+        <item quantity="other">%d minuti</item>
+    </plurals>
     <string name="action_back">Indietro</string>
     <string name="action_save">Salva</string>
     <string name="action_delete">Elimina</string>

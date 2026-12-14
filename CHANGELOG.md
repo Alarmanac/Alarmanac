@@ -15,6 +15,9 @@ project uses [Semantic Versioning](https://semver.org/).
 - "Advanced options" at the bottom of the alarm detail, with a ringtone choice per
   alarm. If the chosen sound is no longer available, the alarm rings with the
   default alarm sound.
+- "Gradually increase volume" in the advanced options: the alarm starts quietly and
+  reaches its normal volume after 30 seconds, 1 minute or 2 minutes. The system alarm
+  volume is not changed.
 
 ### Changed
 
