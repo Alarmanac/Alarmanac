@@ -32,3 +32,6 @@ CLAUDE.md
 
 # Personal notes for the Google Play release (not part of the project)
 docs/play/
+
+# Local Claude Code MCP servers (Maestro)
+.mcp.json
