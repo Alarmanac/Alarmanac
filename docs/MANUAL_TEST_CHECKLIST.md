@@ -100,11 +100,20 @@ Legend: ✅ passed (date) · ⏳ to do · ➖ not possible on this device
 | Options: "Notification before the alarm" with Off, 30 minutes, 1 hour (selected by default), 2 hours | ⏳ |
 | An alarm set less than the chosen time ahead: the notification appears at once, silent, with the time, the label and Skip | ✅ 2026-12-15 (Maestro) |
 | An alarm further ahead: the notification appears at the chosen time before it (also with the screen off) | ⏳ |
-| Tapping the notification opens the app; it disappears by itself when the alarm rings | ⏳ |
-| Skip on a repeating alarm: the notification goes, the alarm does not ring that time, the list shows "Skipped · next: …" with Undo | ⏳ notification and list ✅ 2026-12-15 (Maestro); not ringing still to check |
-| Undo: the skipped ring sounds again, and the notification comes back | ⏳ notification ✅ 2026-12-15 (Maestro); ringing still to check |
+| Tapping the notification opens the app; it disappears by itself when the alarm rings | ⏳ disappears when ringing ✅ 2026-12-15; tap still to check |
+| Skip on a repeating alarm: the notification goes, the alarm does not ring that time, the list shows "Skipped · next: …" with Undo | ✅ 2026-12-15 (notification and list with Maestro; did not ring, checked by hand) |
+| Undo: the skipped ring sounds again, and the notification comes back | ✅ 2026-12-15 (notification with Maestro; rang on time, checked by hand) |
 | Skip on a one-time alarm: the alarm is turned off | ✅ 2026-12-15 (Maestro) |
 | Editing, turning off or deleting the alarm removes its notification | ⏳ |
 | Choosing "Off" in Options removes the notifications already shown | ✅ 2026-12-15 (Maestro) |
 | After a reboot, the notification is planned again | ⏳ |
 | Existing alarms are kept after updating from 0.2.0 (database 2 → 3) | ✅ 2026-12-15 |
+
+### Look and feel
+
+| Check | Result |
+|---|---|
+| Alarm screen: the seven repeat days fit on one centred row, as letters in circles (Italian L M M G V S D) | ⏳ |
+| Same with the largest font size and display size | ⏳ |
+| TalkBack reads the full day name and whether it is selected | ⏳ |
+| Briefing preview: header line, then one event per line; the voice reads the same as before | ⏳ |

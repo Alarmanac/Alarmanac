@@ -31,6 +31,12 @@ in progress.
 - Redesigned alarm detail screen (design to be discussed first).
 - Custom color per alarm, decided inside the new design.
 - "Alarm in 1 hour" notification with a button to skip that ring.
+- Repeat days as one row of round toggles; briefing preview with one event per line.
+- "Rings in X h Y min" message after saving or turning on an alarm.
+- Next alarm with a countdown at the top of the list.
+- One-time alarms show their day (today, tomorrow or the date).
+- Vibration on or off per alarm, in the advanced options.
+- Friendlier empty list: app artwork and an invitation to create the first alarm.
 - Home screen widgets (screenshots of the desired widgets needed first).
 
 ## 0.4.0 — More natural voices
