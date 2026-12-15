@@ -159,4 +159,39 @@ class BriefingComposerTest {
         val text = composeBriefing(events, morning, EnglishStrings, h24)
         assertEquals(false, text.contains("more"))
     }
+
+    @Test
+    fun display_putsEachEventOnItsOwnLine() {
+        val events = listOf(DayEvent("Trip", allDay = true), timed("Dentist", 9, 10))
+        assertEquals(
+            "Good morning. Today you have 2 events.\n\nAll day: Trip.\nAt 9:00, Dentist.",
+            briefingFor(events, morning, EnglishStrings, h24).display,
+        )
+    }
+
+    @Test
+    fun display_withMoreThanTheCap_endsWithTheCount() {
+        val events = (8..19).map { timed("E$it", it, it + 1) }
+        val lines = briefingFor(events, morning, EnglishStrings, h24).display.lines()
+        assertEquals("Good morning. Today you have 12 events.", lines.first())
+        assertEquals(listOf("", "And 2 more events."), lines.takeLast(2))
+        assertEquals(10, lines.count { it.startsWith("At ") })
+    }
+
+    @Test
+    fun display_withoutEvents_isOneLine() {
+        assertEquals(
+            "Good morning. You have no events today.",
+            briefingFor(emptyList(), morning, EnglishStrings, h24).display,
+        )
+    }
+
+    @Test
+    fun spoken_isTheSameAsComposeBriefing() {
+        val events = listOf(DayEvent("Trip", allDay = true)) + (8..19).map { timed("E$it", it, it + 1) }
+        assertEquals(
+            composeBriefing(events, morning, EnglishStrings, h24),
+            briefingFor(events, morning, EnglishStrings, h24).spoken,
+        )
+    }
 }

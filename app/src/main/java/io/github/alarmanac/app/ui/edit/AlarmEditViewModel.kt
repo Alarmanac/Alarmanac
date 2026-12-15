@@ -111,9 +111,10 @@ class AlarmEditViewModel(
     fun previewBriefing() {
         previewJob?.cancel()
         previewJob = viewModelScope.launch {
-            val text = briefingSource.todaysBriefing()
-            _uiState.update { it.copy(showBriefingPreview = true, briefingPreview = text) }
-            if (text != null) speaker.speak(text)
+            val briefing = briefingSource.todaysBriefing()
+            // The dialog shows one event per line; the voice reads the same sentences as at an alarm.
+            _uiState.update { it.copy(showBriefingPreview = true, briefingPreview = briefing?.display) }
+            if (briefing != null) speaker.speak(briefing.spoken)
         }
     }
 

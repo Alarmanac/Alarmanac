@@ -1,6 +1,7 @@
 package io.github.alarmanac.app.ui.edit
 
 import io.github.alarmanac.app.alarm.RingtoneTitles
+import io.github.alarmanac.app.calendar.Briefing
 import io.github.alarmanac.app.data.Alarm
 import io.github.alarmanac.app.data.FakeAlarmRepository
 import io.github.alarmanac.app.data.NEW_ALARM_ID
@@ -178,7 +179,7 @@ class AlarmEditViewModelTest {
 
     @Test
     fun previewBriefing_showsTextThenCloses() = runTest {
-        val viewModel = AlarmEditViewModel(FakeAlarmRepository(), NEW_ALARM_ID) { "Good morning." }
+        val viewModel = AlarmEditViewModel(FakeAlarmRepository(), NEW_ALARM_ID) { Briefing(listOf("Good morning.")) }
 
         viewModel.previewBriefing()
         assertTrue(viewModel.uiState.value.showBriefingPreview)
@@ -186,6 +187,21 @@ class AlarmEditViewModelTest {
 
         viewModel.closeBriefingPreview()
         assertFalse(viewModel.uiState.value.showBriefingPreview)
+    }
+
+    @Test
+    fun previewBriefing_showsOneEventPerLine_butSpeaksSentences() = runTest {
+        val briefing = Briefing(header = listOf("Hi.", "2 events."), events = listOf("At 9, A.", "At 10, B."))
+        val spoken = mutableListOf<String>()
+        val speaker = BriefingSpeaker { text ->
+            spoken += text
+            SpeechResult.SPOKEN
+        }
+        val viewModel = AlarmEditViewModel(FakeAlarmRepository(), NEW_ALARM_ID, speaker) { briefing }
+
+        viewModel.previewBriefing()
+        assertEquals("Hi. 2 events.\n\nAt 9, A.\nAt 10, B.", viewModel.uiState.value.briefingPreview)
+        assertEquals(listOf("Hi. 2 events. At 9, A. At 10, B."), spoken)
     }
 
     @Test
@@ -209,7 +225,9 @@ class AlarmEditViewModelTest {
                 stopped = true
             }
         }
-        val viewModel = AlarmEditViewModel(FakeAlarmRepository(), NEW_ALARM_ID, speaker) { "Good morning." }
+        val viewModel = AlarmEditViewModel(FakeAlarmRepository(), NEW_ALARM_ID, speaker) {
+            Briefing(listOf("Good morning."))
+        }
 
         viewModel.previewBriefing()
         assertEquals(listOf("Good morning."), spoken)

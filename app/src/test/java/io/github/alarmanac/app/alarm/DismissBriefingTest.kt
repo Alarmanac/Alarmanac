@@ -1,5 +1,6 @@
 package io.github.alarmanac.app.alarm
 
+import io.github.alarmanac.app.calendar.Briefing
 import io.github.alarmanac.app.calendar.BriefingSource
 import io.github.alarmanac.app.data.Alarm
 import io.github.alarmanac.app.speech.BriefingSpeaker
@@ -32,7 +33,7 @@ class DismissBriefingTest {
     private var sourceCalls = 0
     private fun source(text: String?) = BriefingSource {
         sourceCalls++
-        text
+        text?.let { Briefing(listOf(it)) }
     }
 
     private var hints = 0

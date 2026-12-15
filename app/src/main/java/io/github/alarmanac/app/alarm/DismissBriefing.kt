@@ -21,7 +21,7 @@ class DismissBriefing(
     /** Returns how speaking ended, or null if nothing was to be spoken. */
     suspend fun run(alarm: Alarm): SpeechResult? {
         if (!alarm.readBriefing) return null
-        val text = source.todaysBriefing() ?: return null
+        val text = source.todaysBriefing()?.spoken ?: return null
         val result = speaker.speak(text)
         if (result == SpeechResult.SPOKEN_WITH_DEFAULT_LANGUAGE) showVoiceDataHint()
         return result

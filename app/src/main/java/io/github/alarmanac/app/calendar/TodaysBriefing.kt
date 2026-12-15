@@ -11,10 +11,10 @@ import java.time.format.DateTimeFormatter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-/** Produces today's briefing text. An interface so that tests can use a fake. */
+/** Produces today's briefing. An interface so that tests can use a fake. */
 fun interface BriefingSource {
     /** The briefing for now, or null if calendar access is not allowed. */
-    suspend fun todaysBriefing(): String?
+    suspend fun todaysBriefing(): Briefing?
 }
 
 /** [BriefingSource] that reads the device calendar and uses the app's string resources. */
@@ -30,10 +30,10 @@ class CalendarBriefingSource(
 
     private val context = context.applicationContext
 
-    override suspend fun todaysBriefing(): String? = withContext(Dispatchers.IO) {
+    override suspend fun todaysBriefing(): Briefing? = withContext(Dispatchers.IO) {
         val now = now()
         val instances = reader.instancesAround(now.toLocalDate()) ?: return@withContext null
-        composeBriefing(
+        briefingFor(
             events = eventsOn(instances.fromCalendarsToRead(excludedCalendars()), now.toLocalDate(), now.zone),
             now = now.toLocalTime(),
             strings = ResourceBriefingStrings(context),

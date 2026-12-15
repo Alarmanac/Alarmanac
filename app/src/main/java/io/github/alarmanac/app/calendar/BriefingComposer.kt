@@ -18,6 +18,28 @@ interface BriefingStrings {
 const val MAX_BRIEFING_EVENTS = 10
 
 /**
+ * Today's briefing as sentences, grouped so it can be both spoken and shown.
+ *
+ * @property header greeting and event count (or "no events").
+ * @property events one sentence per event.
+ * @property footer "and N more", if some events were not listed.
+ */
+data class Briefing(
+    val header: List<String>,
+    val events: List<String> = emptyList(),
+    val footer: List<String> = emptyList(),
+) {
+    /** The text read aloud: every sentence in order, separated by spaces. */
+    val spoken: String get() = (header + events + footer).joinToString(" ")
+
+    /** The text shown on screen: the header line, then one line per event, sections apart. */
+    val display: String
+        get() = listOf(header.joinToString(" "), events.joinToString("\n"), footer.joinToString(" "))
+            .filter { it.isNotEmpty() }
+            .joinToString("\n\n")
+}
+
+/**
  * Builds the spoken briefing for today.
  *
  * Rules: events that have already ended at [now] are left out; an event in progress is
@@ -31,23 +53,33 @@ fun composeBriefing(
     now: LocalTime,
     strings: BriefingStrings,
     formatTime: (LocalTime) -> String,
-): String {
+): String = briefingFor(events, now, strings, formatTime).spoken
+
+/** Same rules as [composeBriefing], keeping the sentences grouped in a [Briefing]. */
+fun briefingFor(
+    events: List<DayEvent>,
+    now: LocalTime,
+    strings: BriefingStrings,
+    formatTime: (LocalTime) -> String,
+): Briefing {
     val remaining = events.filter { it.allDay || it.end == null || it.end > now }
-    val sentences = mutableListOf(strings.greeting(now))
-    if (remaining.isEmpty()) {
-        sentences += strings.noEvents()
-    } else {
-        sentences += strings.eventCount(remaining.size)
-        remaining.take(MAX_BRIEFING_EVENTS).forEach { event ->
-            val title = event.title.ifBlank { strings.untitled() }
-            sentences += when {
-                event.allDay -> strings.allDay(title)
-                event.start != null && event.start > now -> strings.at(formatTime(event.start), title)
-                event.end != null -> strings.until(formatTime(event.end), title)
-                else -> strings.allDay(title) // Started earlier and lasts all day.
-            }
+    if (remaining.isEmpty()) return Briefing(header = listOf(strings.greeting(now), strings.noEvents()))
+    val lines = remaining.take(MAX_BRIEFING_EVENTS).map { event ->
+        val title = event.title.ifBlank { strings.untitled() }
+        when {
+            event.allDay -> strings.allDay(title)
+            event.start != null && event.start > now -> strings.at(formatTime(event.start), title)
+            event.end != null -> strings.until(formatTime(event.end), title)
+            else -> strings.allDay(title) // Started earlier and lasts all day.
         }
-        if (remaining.size > MAX_BRIEFING_EVENTS) sentences += strings.more(remaining.size - MAX_BRIEFING_EVENTS)
     }
-    return sentences.joinToString(" ")
+    return Briefing(
+        header = listOf(strings.greeting(now), strings.eventCount(remaining.size)),
+        events = lines,
+        footer = if (remaining.size > MAX_BRIEFING_EVENTS) {
+            listOf(strings.more(remaining.size - MAX_BRIEFING_EVENTS))
+        } else {
+            emptyList()
+        },
+    )
 }
