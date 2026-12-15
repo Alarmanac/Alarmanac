@@ -1,0 +1,35 @@
+# Creates a test alarm at output.time with the label in ${LABEL}.
+# REPEAT=true ticks every day; anything else leaves it a one-time alarm.
+appId: io.github.alarmanac.app
+---
+- runScript: ../scripts/target_time.js
+- tapOn: "Aggiungi sveglia"
+- assertVisible: "Nuova sveglia"
+- tapOn:
+    text: "${output.hour} ore"
+    below: "Seleziona l'ora"
+- tapOn:
+    text: "${output.minute} minuti"
+    below: "Seleziona i minuti"
+- runFlow:
+    when:
+      true: ${REPEAT == 'true'}
+    commands:
+      # Full day names are the chips' content descriptions. "." stands for the accented
+      # letter, so the file does not depend on how the shell encodes it.
+      - tapOn: "luned."
+      - tapOn: "marted."
+      - tapOn: "mercoled."
+      - tapOn: "gioved."
+      - tapOn: "venerd."
+      - tapOn: "sabato"
+      - tapOn: "domenica"
+- tapOn: "Etichetta"
+- inputText: ${LABEL}
+- hideKeyboard
+- runFlow:
+    file: scroll_to.yaml
+    env:
+      TARGET: "Salva"
+- tapOn: "Salva"
+- assertVisible: ${LABEL}

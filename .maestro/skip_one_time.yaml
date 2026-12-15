@@ -1,0 +1,35 @@
+# Skip on a one-time alarm turns the alarm off.
+appId: io.github.alarmanac.app
+name: Skip a one-time alarm from the notification
+onFlowStart:
+  - runFlow: common/delete_test_alarms.yaml
+onFlowComplete:
+  - pressKey: Back
+  - runFlow: common/delete_test_alarms.yaml
+---
+- launchApp:
+    stopApp: false
+- runFlow:
+    file: common/create_alarm.yaml
+    env:
+      REPEAT: "false"
+      LABEL: "Maestro test once"
+- extendedWaitUntil:
+    # The on/off switch: its description is a child of the element that holds the state.
+    visible:
+      containsChild: "Sveglia delle ${output.time}"
+      checked: true
+    timeout: 5000
+- runFlow: common/open_upcoming_notification.yaml
+- tapOn: "Salta"
+- extendedWaitUntil:
+    notVisible: "Prossima sveglia: ${output.time}"
+    timeout: 5000
+- pressKey: Back
+# The alarm is still in the list, with its switch off. (checked: false does not match
+# in Maestro 2.14.0 here, so the flow asserts that no switched-on one is left.)
+- assertVisible: "Sveglia delle ${output.time}"
+- assertNotVisible:
+    containsChild: "Sveglia delle ${output.time}"
+    checked: true
+- assertNotVisible: "Saltata . prossima: .*"

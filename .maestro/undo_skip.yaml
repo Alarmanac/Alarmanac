@@ -1,0 +1,25 @@
+# Undo after a skip: the "Saltata" line goes away and the upcoming notification comes back.
+appId: io.github.alarmanac.app
+name: Undo a skipped ring
+onFlowStart:
+  - runFlow: common/delete_test_alarms.yaml
+onFlowComplete:
+  - pressKey: Back
+  - runFlow: common/delete_test_alarms.yaml
+---
+- launchApp:
+    stopApp: false
+- runFlow:
+    file: common/create_alarm.yaml
+    env:
+      REPEAT: "true"
+      LABEL: "Maestro test undo"
+- runFlow: common/open_upcoming_notification.yaml
+- tapOn: "Salta"
+- extendedWaitUntil:
+    notVisible: "Prossima sveglia: ${output.time}"
+    timeout: 5000
+- pressKey: Back
+- tapOn: "Annulla"
+- assertNotVisible: "Saltata . prossima: .*"
+- runFlow: common/open_upcoming_notification.yaml

@@ -1,0 +1,37 @@
+# Choosing "Off" for the notification before the alarm removes the notifications
+# already shown. Afterwards the option goes back to "1 hour", the default.
+# If you use another lead time on your phone, change the last step of onFlowComplete.
+appId: io.github.alarmanac.app
+name: Lead time Off removes the upcoming notifications
+onFlowStart:
+  - runFlow: common/delete_test_alarms.yaml
+onFlowComplete:
+  - pressKey: Back
+  - launchApp:
+      stopApp: false
+  - runFlow:
+      when:
+        notVisible: "Avviso prima della sveglia"
+      file: common/open_options.yaml
+  - tapOn: "1 ora prima"
+  - pressKey: Back
+  - runFlow: common/delete_test_alarms.yaml
+---
+- launchApp:
+    stopApp: false
+- runFlow:
+    file: common/create_alarm.yaml
+    env:
+      REPEAT: "true"
+      LABEL: "Maestro test lead"
+- runFlow: common/open_upcoming_notification.yaml
+- pressKey: Back
+- runFlow: common/open_options.yaml
+- tapOn: "Disattivato"
+- pressKey: Back
+- swipe:
+    start: 50%, 0%
+    end: 50%, 70%
+- extendedWaitUntil:
+    notVisible: "Prossima sveglia: ${output.time}"
+    timeout: 5000

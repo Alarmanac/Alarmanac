@@ -1,0 +1,14 @@
+# Opens the notification shade and expands the upcoming-alarm notification for output.time,
+# so that its Skip action is visible.
+appId: io.github.alarmanac.app
+---
+- swipe:
+    start: 50%, 0%
+    end: 50%, 70%
+- extendedWaitUntil:
+    visible: "Prossima sveglia: ${output.time}"
+    timeout: 10000
+- tapOn:
+    id: "android:id/expand_button"
+    rightOf: "Prossima sveglia: ${output.time}"
+- assertVisible: "Salta"

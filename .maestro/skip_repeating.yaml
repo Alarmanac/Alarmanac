@@ -1,0 +1,25 @@
+# Skip on a repeating alarm: the notification goes away and the list shows
+# "Saltata · prossima: …" with Undo.
+appId: io.github.alarmanac.app
+name: Skip a repeating alarm from the notification
+onFlowStart:
+  - runFlow: common/delete_test_alarms.yaml
+onFlowComplete:
+  - pressKey: Back
+  - runFlow: common/delete_test_alarms.yaml
+---
+- launchApp:
+    stopApp: false
+- runFlow:
+    file: common/create_alarm.yaml
+    env:
+      REPEAT: "true"
+      LABEL: "Maestro test skip"
+- runFlow: common/open_upcoming_notification.yaml
+- tapOn: "Salta"
+- extendedWaitUntil:
+    notVisible: "Prossima sveglia: ${output.time}"
+    timeout: 5000
+- pressKey: Back
+- assertVisible: "Saltata . prossima: .* ${output.time}"
+- assertVisible: "Annulla"

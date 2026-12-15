@@ -1,0 +1,6 @@
+# Opens Options from the alarm list.
+appId: io.github.alarmanac.app
+---
+- tapOn: "Altre opzioni"
+- tapOn: "Opzioni"
+- assertVisible: "Avviso prima della sveglia"

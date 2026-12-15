@@ -1,0 +1,17 @@
+# Deletes every alarm whose label starts with "Maestro test". Other alarms are not touched.
+appId: io.github.alarmanac.app
+---
+- launchApp:
+    stopApp: false
+- repeat:
+    while:
+      visible: "Maestro test.*"
+    commands:
+      - tapOn: "Maestro test.*"
+      - assertVisible: "Modifica sveglia"
+      - runFlow:
+          file: scroll_to.yaml
+          env:
+            TARGET: "Elimina"
+      - tapOn: "Elimina"
+      - assertVisible: "Sveglie"
