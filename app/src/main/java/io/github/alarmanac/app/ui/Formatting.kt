@@ -12,6 +12,7 @@ import io.github.alarmanac.app.R
 import io.github.alarmanac.app.data.TimeFormat
 import io.github.alarmanac.app.data.use24Hour
 import io.github.alarmanac.app.ui.list.RepeatSummary
+import io.github.alarmanac.app.ui.list.RingDay
 import java.time.DayOfWeek
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
@@ -46,6 +47,18 @@ fun formatTime(hour: Int, minute: Int): String {
 
 @Composable
 fun dayName(day: DayOfWeek, style: TextStyle): String = day.getDisplayName(style, currentLocale())
+
+/** "Today", "Tomorrow" or a short date such as "Wed, Dec 17" (locale dependent). */
+@Composable
+fun ringDayText(day: RingDay): String = when (day) {
+    RingDay.Today -> stringResource(R.string.day_today)
+    RingDay.Tomorrow -> stringResource(R.string.day_tomorrow)
+    is RingDay.Date -> {
+        val locale = currentLocale()
+        val pattern = DateFormat.getBestDateTimePattern(locale, "EEEdMMM")
+        day.date.format(DateTimeFormatter.ofPattern(pattern, locale))
+    }
+}
 
 @Composable
 fun repeatSummaryText(summary: RepeatSummary): String = when (summary) {

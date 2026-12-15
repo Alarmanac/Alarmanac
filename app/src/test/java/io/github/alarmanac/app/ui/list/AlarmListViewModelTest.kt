@@ -12,6 +12,7 @@ import java.time.DayOfWeek.WEDNESDAY
 import java.time.ZoneId
 import java.time.ZonedDateTime
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -48,6 +49,37 @@ class AlarmListViewModelTest {
         viewModel.setEnabled(1, false)
 
         assertFalse(repository.get(1)!!.enabled)
+    }
+
+    @Test
+    fun nextRing_isTheEarliestEnabledAlarm_andOneTimeAlarmsGetTheirDay() = runTest {
+        val rome = ZoneId.of("Europe/Rome")
+        // Tuesday 2026-12-15, 22:00.
+        val now = ZonedDateTime.of(2026, 12, 15, 22, 0, 0, 0, rome)
+        val alarms = listOf(
+            Alarm(id = 1, hour = 23, minute = 0), // today
+            Alarm(id = 2, hour = 7, minute = 0), // tomorrow
+            Alarm(id = 3, hour = 6, minute = 0, enabled = false),
+            Alarm(id = 4, hour = 8, minute = 0, repeatDays = setOf(FRIDAY)),
+            Alarm(id = 5, hour = 23, minute = 30, snoozedUntil = null, skippedUntil = null),
+        )
+        val viewModel = AlarmListViewModel(FakeAlarmRepository(alarms), now = { now }, ticks = flowOf(Unit))
+
+        val state = viewModel.uiState.first { !it.isLoading }
+        assertEquals(ZonedDateTime.of(2026, 12, 15, 23, 0, 0, 0, rome), state.nextRing)
+        assertEquals(RingDay.Today, state.nextRingDay)
+        assertEquals(mapOf(1L to RingDay.Today, 2L to RingDay.Tomorrow, 5L to RingDay.Today), state.oneTimeDays)
+    }
+
+    @Test
+    fun noEnabledAlarm_hasNoNextRing() = runTest {
+        val viewModel = AlarmListViewModel(
+            FakeAlarmRepository(listOf(Alarm(id = 1, hour = 7, minute = 0, enabled = false))),
+            ticks = flowOf(Unit),
+        )
+        val state = viewModel.uiState.first { !it.isLoading }
+        assertNull(state.nextRing)
+        assertNull(state.nextRingDay)
     }
 
     @Test

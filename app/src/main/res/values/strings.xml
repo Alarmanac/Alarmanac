@@ -12,6 +12,14 @@
     <!-- %1$s: short day name, %2$s: time, e.g. "Mon", "7:00" -->
     <string name="alarm_skipped_next">Skipped · next: %1$s %2$s</string>
     <string name="alarm_skip_undo">Undo</string>
+    <string name="day_today">Today</string>
+    <string name="day_tomorrow">Tomorrow</string>
+    <!-- Card at the top of the list -->
+    <string name="next_alarm_title">Next alarm</string>
+    <!-- %1$s: day (Today, Tomorrow or a date), %2$s: time -->
+    <string name="next_alarm_when">%1$s · %2$s</string>
+    <!-- %1$s: e.g. "7 hours and 30 minutes" -->
+    <string name="next_alarm_in">In %1$s</string>
 
     <!-- Repeat summary shown under the alarm time -->
     <string name="repeat_once">Once</string>

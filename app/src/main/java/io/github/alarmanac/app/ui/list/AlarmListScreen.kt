@@ -56,6 +56,7 @@ import io.github.alarmanac.app.ui.dayName
 import io.github.alarmanac.app.ui.firstDayOfWeek
 import io.github.alarmanac.app.ui.formatTime
 import io.github.alarmanac.app.ui.repeatSummaryText
+import io.github.alarmanac.app.ui.ringDayText
 import io.github.alarmanac.app.ui.timeUntil
 import io.github.alarmanac.app.ui.timeUntilText
 import io.github.alarmanac.app.ui.theme.AlarmanacTheme
@@ -185,9 +186,16 @@ private fun ColumnScope.AlarmListContent(
             ),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
+            val nextRing = uiState.nextRing
+            val nextRingDay = uiState.nextRingDay
+            val now = uiState.now
+            if (nextRing != null && nextRingDay != null && now != null) {
+                item(key = "next") { NextAlarmCard(nextRing, nextRingDay, now) }
+            }
             items(uiState.alarms, key = { it.id }) { alarm ->
                 AlarmRow(
                     alarm = alarm,
+                    oneTimeDay = uiState.oneTimeDays[alarm.id],
                     skippedNext = uiState.skipped[alarm.id],
                     onClick = { onAlarmClick(alarm.id) },
                     onEnabledChange = { onEnabledChange(alarm.id, it) },
@@ -198,9 +206,34 @@ private fun ColumnScope.AlarmListContent(
     }
 }
 
+/** "Next alarm · Tomorrow · 7:00 · In 8 hours and 10 minutes", above the alarms. */
+@Composable
+private fun NextAlarmCard(ring: ZonedDateTime, day: RingDay, now: ZonedDateTime) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.primaryContainer,
+            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+        ),
+    ) {
+        Column(modifier = Modifier.padding(horizontal = 20.dp, vertical = 16.dp)) {
+            Text(text = stringResource(R.string.next_alarm_title), style = MaterialTheme.typography.labelLarge)
+            Text(
+                text = stringResource(R.string.next_alarm_when, ringDayText(day), formatTime(ring.hour, ring.minute)),
+                style = MaterialTheme.typography.headlineSmall,
+            )
+            Text(
+                text = stringResource(R.string.next_alarm_in, timeUntilText(timeUntil(now, ring))),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+        }
+    }
+}
+
 @Composable
 private fun AlarmRow(
     alarm: Alarm,
+    oneTimeDay: RingDay?,
     skippedNext: ZonedDateTime?,
     onClick: () -> Unit,
     onEnabledChange: (Boolean) -> Unit,
@@ -232,7 +265,9 @@ private fun AlarmRow(
                             Text(text = alarm.label, style = MaterialTheme.typography.bodyLarge, color = contentColor)
                         }
                         Text(
-                            text = repeatSummaryText(repeatSummary(alarm.repeatDays, firstDayOfWeek())),
+                            // A one-time alarm that is on shows its day; otherwise the repeat days.
+                            text = oneTimeDay?.let { ringDayText(it) }
+                                ?: repeatSummaryText(repeatSummary(alarm.repeatDays, firstDayOfWeek())),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )

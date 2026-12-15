@@ -8,6 +8,11 @@
     <string name="alarm_reads_briefing">Legge gli impegni di oggi</string>
     <string name="alarm_skipped_next">Saltata · prossima: %1$s %2$s</string>
     <string name="alarm_skip_undo">Annulla</string>
+    <string name="day_today">Oggi</string>
+    <string name="day_tomorrow">Domani</string>
+    <string name="next_alarm_title">Prossima sveglia</string>
+    <string name="next_alarm_when">%1$s · %2$s</string>
+    <string name="next_alarm_in">Tra %1$s</string>
 
     <!-- Repeat summary shown under the alarm time -->
     <string name="repeat_once">Una volta</string>
