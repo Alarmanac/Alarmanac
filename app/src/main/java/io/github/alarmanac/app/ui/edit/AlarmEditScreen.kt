@@ -78,6 +78,7 @@ fun AlarmEditScreen(
     onClosePreview: () -> Unit = {},
     onRingtoneChange: (String?) -> Unit = {},
     onVolumeRampChange: (Int) -> Unit = {},
+    onVibrateChange: (Boolean) -> Unit = {},
 ) {
     BackHandler(onBack = onBack)
 
@@ -130,6 +131,7 @@ fun AlarmEditScreen(
             onPreviewBriefing = onPreviewBriefing,
             onRingtoneChange = onRingtoneChange,
             onVolumeRampChange = onVolumeRampChange,
+            onVibrateChange = onVibrateChange,
             onSave = onSave,
             onDelete = onDelete,
             modifier = Modifier
@@ -150,6 +152,7 @@ private fun AlarmEditForm(
     onPreviewBriefing: () -> Unit,
     onRingtoneChange: (String?) -> Unit,
     onVolumeRampChange: (Int) -> Unit,
+    onVibrateChange: (Boolean) -> Unit,
     onSave: () -> Unit,
     onDelete: () -> Unit,
     modifier: Modifier = Modifier,
@@ -211,6 +214,7 @@ private fun AlarmEditForm(
             uiState = uiState,
             onRingtoneChange = onRingtoneChange,
             onVolumeRampChange = onVolumeRampChange,
+            onVibrateChange = onVibrateChange,
         )
 
         Row(

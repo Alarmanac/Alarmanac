@@ -42,6 +42,8 @@ data class AlarmEditUiState(
     val ringtoneChecked: Boolean = true,
     /** Seconds over which the alarm sound grows to full volume; 0 = off. */
     val volumeRampSeconds: Int = 0,
+    /** Whether the phone vibrates while the alarm rings. */
+    val vibrate: Boolean = true,
     /** Debug-only briefing preview: shown or not, and its text (null without calendar access). */
     val showBriefingPreview: Boolean = false,
     val briefingPreview: String? = null,
@@ -97,6 +99,8 @@ class AlarmEditViewModel(
 
     fun setVolumeRamp(seconds: Int) = _uiState.update { it.copy(volumeRampSeconds = seconds.coerceAtLeast(0)) }
 
+    fun setVibrate(enabled: Boolean) = _uiState.update { it.copy(vibrate = enabled) }
+
     /** Sets the alarm's sound; null means the device's default alarm sound. */
     fun setRingtone(uri: String?) {
         titleJob?.cancel()
@@ -146,6 +150,7 @@ class AlarmEditViewModel(
                 snoozedUntil = null,
                 ringtoneUri = state.ringtoneUri,
                 volumeRampSeconds = state.volumeRampSeconds,
+                vibrate = state.vibrate,
             )
             repository.save(alarm)
             _uiState.update { it.copy(isFinished = true, savedNextRing = nextTrigger(alarm, now())) }
@@ -171,6 +176,7 @@ class AlarmEditViewModel(
         ringtoneUri = ringtoneUri,
         ringtoneChecked = ringtoneUri == null,
         volumeRampSeconds = volumeRampSeconds,
+        vibrate = vibrate,
     )
 
     companion object {

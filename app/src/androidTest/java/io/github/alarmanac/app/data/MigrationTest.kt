@@ -70,7 +70,7 @@ class MigrationTest {
                 ),
                 migrated,
             )
-            assertEquals(3, database.openHelper.readableDatabase.version)
+            assertEquals(4, database.openHelper.readableDatabase.version)
         } finally {
             database.close()
         }
@@ -111,7 +111,52 @@ class MigrationTest {
                 ),
                 migrated,
             )
-            assertEquals(3, database.openHelper.readableDatabase.version)
+            assertEquals(4, database.openHelper.readableDatabase.version)
+        } finally {
+            database.close()
+        }
+    }
+
+    @Test
+    fun migrate3To4_keepsAlarmsAndKeepsVibrationOn() = runBlocking {
+        SQLiteDatabase.openOrCreateDatabase(context.getDatabasePath(DB_NAME), null).use { db ->
+            // From app/schemas/.../3.json.
+            db.execSQL(
+                "CREATE TABLE IF NOT EXISTS `alarms` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                    "`hour` INTEGER NOT NULL, `minute` INTEGER NOT NULL, `repeatDays` INTEGER NOT NULL, " +
+                    "`enabled` INTEGER NOT NULL, `label` TEXT NOT NULL, `readBriefing` INTEGER NOT NULL, " +
+                    "`snoozedUntil` INTEGER, `ringtoneUri` TEXT, `volumeRampSeconds` INTEGER NOT NULL DEFAULT 0, " +
+                    "`skippedUntil` INTEGER)",
+            )
+            db.execSQL("CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)")
+            db.execSQL("INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '$V3_IDENTITY_HASH')")
+            db.execSQL(
+                "INSERT INTO alarms (id, hour, minute, repeatDays, enabled, label, readBriefing, snoozedUntil, " +
+                    "ringtoneUri, volumeRampSeconds, skippedUntil) " +
+                    "VALUES (4, 6, 45, 31, 1, 'Work', 1, NULL, NULL, 30, 1765000000000)",
+            )
+            db.version = 3
+        }
+
+        val database = Room.databaseBuilder(context, AppDatabase::class.java, DB_NAME).build()
+        try {
+            val migrated = database.alarmDao().getById(4)?.toAlarm()
+            assertEquals(
+                Alarm(
+                    id = 4,
+                    hour = 6,
+                    minute = 45,
+                    repeatDays = 31.toDaySet(),
+                    enabled = true,
+                    label = "Work",
+                    readBriefing = true,
+                    volumeRampSeconds = 30,
+                    skippedUntil = 1765000000000,
+                    vibrate = true,
+                ),
+                migrated,
+            )
+            assertEquals(4, database.openHelper.readableDatabase.version)
         } finally {
             database.close()
         }
@@ -119,6 +164,9 @@ class MigrationTest {
 
     private companion object {
         const val DB_NAME = "migration-test.db"
+
+        /** identityHash in app/schemas/.../3.json. */
+        const val V3_IDENTITY_HASH = "fd514babf136c3276ab54d273559215c"
 
         /** identityHash in app/schemas/.../1.json. */
         const val V1_IDENTITY_HASH = "d21b24e8242cd343ea071dca8f21e1a9"

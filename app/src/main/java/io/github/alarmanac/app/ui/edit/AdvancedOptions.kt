@@ -11,11 +11,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -46,10 +48,11 @@ fun AdvancedOptions(
     uiState: AlarmEditUiState,
     onRingtoneChange: (String?) -> Unit,
     onVolumeRampChange: (Int) -> Unit,
+    onVibrateChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var expanded by rememberSaveable {
-        mutableStateOf(uiState.ringtoneUri != null || uiState.volumeRampSeconds != 0)
+        mutableStateOf(uiState.ringtoneUri != null || uiState.volumeRampSeconds != 0 || !uiState.vibrate)
     }
     val stateText = stringResource(if (expanded) R.string.state_expanded else R.string.state_collapsed)
 
@@ -78,6 +81,7 @@ fun AdvancedOptions(
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 RingtoneRow(uiState = uiState, onRingtoneChange = onRingtoneChange)
                 VolumeRampRow(seconds = uiState.volumeRampSeconds, onChange = onVolumeRampChange)
+                VibrateRow(checked = uiState.vibrate, onChange = onVibrateChange)
             }
         }
     }
@@ -170,4 +174,24 @@ private fun volumeRampText(seconds: Int): String = when {
     seconds <= 0 -> stringResource(R.string.volume_ramp_off)
     seconds % 60 == 0 -> pluralStringResource(R.plurals.duration_minutes, seconds / 60, seconds / 60)
     else -> pluralStringResource(R.plurals.duration_seconds, seconds, seconds)
+}
+
+/** "Vibrate" with a switch; the whole row toggles it. */
+@Composable
+private fun VibrateRow(checked: Boolean, onChange: (Boolean) -> Unit) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
+            .toggleable(value = checked, role = Role.Switch, onValueChange = onChange)
+            .padding(vertical = 8.dp),
+    ) {
+        Text(
+            text = stringResource(R.string.alarm_vibrate),
+            style = MaterialTheme.typography.bodyLarge,
+            modifier = Modifier.weight(1f),
+        )
+        // onCheckedChange = null: the row above handles the click, so TalkBack sees one control.
+        Switch(checked = checked, onCheckedChange = null)
+    }
 }

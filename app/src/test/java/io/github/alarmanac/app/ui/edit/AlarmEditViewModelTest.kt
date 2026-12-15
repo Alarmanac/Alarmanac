@@ -162,6 +162,19 @@ class AlarmEditViewModelTest {
     }
 
     @Test
+    fun vibrate_isOnByDefault_loadedAndSaved() = runTest {
+        assertTrue(AlarmEditViewModel(FakeAlarmRepository(), NEW_ALARM_ID).uiState.value.vibrate)
+
+        val repository = FakeAlarmRepository(listOf(existing.copy(vibrate = false)))
+        val viewModel = AlarmEditViewModel(repository, existing.id)
+        assertFalse(viewModel.uiState.value.vibrate)
+
+        viewModel.setVibrate(true)
+        viewModel.save()
+        assertTrue(repository.get(existing.id)!!.vibrate)
+    }
+
+    @Test
     fun setVolumeRamp_isSaved() = runTest {
         val repository = FakeAlarmRepository(listOf(existing))
         val viewModel = AlarmEditViewModel(repository, existing.id)

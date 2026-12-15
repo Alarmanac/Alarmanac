@@ -199,6 +199,8 @@ class AlarmService : Service() {
         player = createPlayer(alarm.ringtoneUri?.toUri(), initialVolume = rampVolume(0, rampMs))
         if (player == null) Log.w(TAG, "No alarm sound available; vibrating only")
         if (player != null && rampMs > 0) startVolumeRamp(rampMs)
+        // Vibration off is honoured only while a sound plays: an alarm must never be silent.
+        if (!alarm.vibrate && player != null) return
         val vibrator = getSystemService(VibratorManager::class.java).defaultVibrator
         val effect = VibrationEffect.createWaveform(VIBRATION_PATTERN, 0)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {

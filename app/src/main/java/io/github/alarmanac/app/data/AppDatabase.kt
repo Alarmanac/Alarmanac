@@ -10,12 +10,18 @@ import androidx.room.RoomDatabase
  * Version history (schemas in `app/schemas`, migrations tested in `MigrationTest`):
  * 1. First release (0.1.0).
  * 2. `alarms.ringtoneUri` and `alarms.volumeRampSeconds`.
+ * 3. `alarms.skippedUntil`.
+ * 4. `alarms.vibrate` (default on).
  */
 @Database(
     entities = [AlarmEntity::class],
-    version = 3,
+    version = 4,
     exportSchema = true,
-    autoMigrations = [AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3)],
+    autoMigrations = [
+        AutoMigration(from = 1, to = 2),
+        AutoMigration(from = 2, to = 3),
+        AutoMigration(from = 3, to = 4),
+    ],
 )
 abstract class AppDatabase : RoomDatabase() {
 

@@ -25,6 +25,8 @@ data class AlarmEntity(
     @ColumnInfo(defaultValue = "0") val volumeRampSeconds: Int = 0,
     // Added in database version 3.
     val skippedUntil: Long? = null,
+    // Added in database version 4; existing alarms keep vibrating.
+    @ColumnInfo(defaultValue = "1") val vibrate: Boolean = true,
 )
 
 fun AlarmEntity.toAlarm(): Alarm = Alarm(
@@ -40,6 +42,7 @@ fun AlarmEntity.toAlarm(): Alarm = Alarm(
     // Never negative in practice; coerced so that a bad row cannot crash the app.
     volumeRampSeconds = volumeRampSeconds.coerceAtLeast(0),
     skippedUntil = skippedUntil,
+    vibrate = vibrate,
 )
 
 fun Alarm.toEntity(): AlarmEntity = AlarmEntity(
@@ -54,6 +57,7 @@ fun Alarm.toEntity(): AlarmEntity = AlarmEntity(
     ringtoneUri = ringtoneUri,
     volumeRampSeconds = volumeRampSeconds,
     skippedUntil = skippedUntil,
+    vibrate = vibrate,
 )
 
 /** Encodes days as a bitmask; [DayOfWeek.getValue] is 1 (Monday) to 7 (Sunday). */

@@ -43,6 +43,7 @@
     <string name="ringtone_picker_missing">No ringtone picker on this device</string>
     <string name="volume_ramp">Gradually increase volume</string>
     <string name="volume_ramp_off">Off</string>
+    <string name="alarm_vibrate">Vibrate</string>
     <plurals name="duration_seconds">
         <item quantity="one">%d second</item>
         <item quantity="other">%d seconds</item>

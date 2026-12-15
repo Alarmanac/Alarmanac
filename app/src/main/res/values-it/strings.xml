@@ -36,6 +36,7 @@
     <string name="ringtone_picker_missing">Nessun selettore di suonerie su questo dispositivo</string>
     <string name="volume_ramp">Volume crescente</string>
     <string name="volume_ramp_off">Disattivato</string>
+    <string name="alarm_vibrate">Vibrazione</string>
     <plurals name="duration_seconds">
         <item quantity="one">%d secondo</item>
         <item quantity="many">%d secondi</item>

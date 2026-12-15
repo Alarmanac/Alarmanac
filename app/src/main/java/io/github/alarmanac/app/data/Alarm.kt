@@ -16,6 +16,8 @@ import java.time.DayOfWeek
  * @property skippedUntil epoch millis of a ring the user chose to skip ("Skip" in the
  *   upcoming-alarm notification), or null. Only that ring is skipped: [nextTrigger] looks
  *   for the first ring after it.
+ * @property vibrate whether the phone vibrates while the alarm rings. Without any
+ *   playable sound it vibrates anyway, so that the alarm is never silent.
  */
 data class Alarm(
     val id: Long,
@@ -29,6 +31,7 @@ data class Alarm(
     val ringtoneUri: String? = null,
     val volumeRampSeconds: Int = 0,
     val skippedUntil: Long? = null,
+    val vibrate: Boolean = true,
 ) {
     init {
         require(hour in 0..23) { "hour must be in 0..23, was $hour" }
