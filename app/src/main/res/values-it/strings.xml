@@ -2,7 +2,8 @@
     <!-- Alarm list screen -->
     <string name="alarm_list_title">Sveglie</string>
     <string name="alarm_list_empty">Nessuna sveglia</string>
-    <string name="alarm_list_empty_hint">Tocca il pulsante + per aggiungere una sveglia.</string>
+    <string name="alarm_list_empty_hint">Impostane una e, se vuoi, Alarmanac ti leggerà gli impegni del giorno al risveglio.</string>
+    <string name="alarm_list_empty_action">Crea la prima sveglia</string>
     <string name="action_add_alarm">Aggiungi sveglia</string>
     <string name="alarm_enabled_switch">Sveglia delle %1$s</string>
     <string name="alarm_reads_briefing">Legge gli impegni di oggi</string>

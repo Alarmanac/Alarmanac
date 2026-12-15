@@ -47,6 +47,9 @@ class AlarmListScreenTest {
             .performClick()
 
         assertEquals(1, addClicks)
+
+        composeRule.onNodeWithText(context.getString(R.string.alarm_list_empty_action)).performClick()
+        assertEquals(2, addClicks)
     }
 
     @Test

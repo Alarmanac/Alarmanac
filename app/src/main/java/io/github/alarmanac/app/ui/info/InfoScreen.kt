@@ -55,6 +55,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import io.github.alarmanac.app.R
 import io.github.alarmanac.app.ui.options.BackButton
@@ -118,10 +119,10 @@ fun InfoScreen(
  * foreground bitmap (Compose cannot draw an adaptive icon directly).
  */
 @Composable
-private fun AppLogo() {
+internal fun AppLogo(modifier: Modifier = Modifier, size: Dp = 144.dp) {
     Box(
-        modifier = Modifier
-            .size(144.dp)
+        modifier = modifier
+            .size(size)
             .clip(CircleShape)
             .background(colorResource(R.color.ic_launcher_background)),
     ) {

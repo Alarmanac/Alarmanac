@@ -23,6 +23,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -55,6 +56,7 @@ import io.github.alarmanac.app.data.Alarm
 import io.github.alarmanac.app.ui.dayName
 import io.github.alarmanac.app.ui.firstDayOfWeek
 import io.github.alarmanac.app.ui.formatTime
+import io.github.alarmanac.app.ui.info.AppLogo
 import io.github.alarmanac.app.ui.repeatSummaryText
 import io.github.alarmanac.app.ui.ringDayText
 import io.github.alarmanac.app.ui.timeUntil
@@ -124,7 +126,7 @@ fun AlarmListScreen(
                     modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp),
                 )
             }
-            AlarmListContent(uiState, innerPadding, onAlarmClick, onEnabledChange, onUndoSkip)
+            AlarmListContent(uiState, innerPadding, onAddAlarm, onAlarmClick, onEnabledChange, onUndoSkip)
         }
     }
 }
@@ -164,6 +166,7 @@ private fun OverflowMenu(onOpenOptions: () -> Unit, onReportBug: () -> Unit, onO
 private fun ColumnScope.AlarmListContent(
     uiState: AlarmListUiState,
     innerPadding: PaddingValues,
+    onAddAlarm: () -> Unit,
     onAlarmClick: (id: Long) -> Unit,
     onEnabledChange: (id: Long, enabled: Boolean) -> Unit,
     onUndoSkip: (id: Long) -> Unit,
@@ -171,6 +174,7 @@ private fun ColumnScope.AlarmListContent(
     when {
         uiState.isLoading -> Unit // Loading is near-instant; avoid flashing the empty state.
         uiState.alarms.isEmpty() -> EmptyAlarmList(
+            onAddAlarm = onAddAlarm,
             modifier = Modifier
                 .weight(1f)
                 .padding(bottom = innerPadding.calculateBottomPadding()),
@@ -344,8 +348,9 @@ private fun IssueBanner(issue: ReliabilityIssue, onFix: () -> Unit, modifier: Mo
     }
 }
 
+/** No alarms yet: the app's artwork, a short invitation and a button to create one. */
 @Composable
-private fun EmptyAlarmList(modifier: Modifier = Modifier) {
+private fun EmptyAlarmList(onAddAlarm: () -> Unit, modifier: Modifier = Modifier) {
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -353,6 +358,8 @@ private fun EmptyAlarmList(modifier: Modifier = Modifier) {
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
+        AppLogo(size = 120.dp)
+        Spacer(modifier = Modifier.height(24.dp))
         Text(
             text = stringResource(R.string.alarm_list_empty),
             style = MaterialTheme.typography.titleLarge,
@@ -365,6 +372,8 @@ private fun EmptyAlarmList(modifier: Modifier = Modifier) {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
         )
+        Spacer(modifier = Modifier.height(24.dp))
+        FilledTonalButton(onClick = onAddAlarm) { Text(stringResource(R.string.alarm_list_empty_action)) }
     }
 }
 
