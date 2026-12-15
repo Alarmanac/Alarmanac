@@ -1,22 +1,27 @@
 package io.github.alarmanac.app.ui.edit
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -34,8 +39,11 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -78,7 +86,11 @@ fun AlarmEditScreen(
             onDismissRequest = onClosePreview,
             title = { Text(stringResource(R.string.briefing_preview)) },
             text = {
-                Text(uiState.briefingPreview ?: stringResource(R.string.briefing_preview_no_access))
+                // One event per line: up to ten events can be taller than a small screen.
+                Text(
+                    text = uiState.briefingPreview ?: stringResource(R.string.briefing_preview_no_access),
+                    modifier = Modifier.verticalScroll(rememberScrollState()),
+                )
             },
             confirmButton = {
                 TextButton(onClick = onClosePreview) { Text(stringResource(R.string.action_ok)) }
@@ -127,7 +139,7 @@ fun AlarmEditScreen(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun AlarmEditForm(
     uiState: AlarmEditUiState,
@@ -163,17 +175,11 @@ private fun AlarmEditForm(
         TimePicker(state = timeState, modifier = Modifier.align(Alignment.CenterHorizontally))
 
         Text(text = stringResource(R.string.alarm_repeat), style = MaterialTheme.typography.titleSmall)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            for (day in weekStartingOn(firstDayOfWeek())) {
-                val fullName = dayName(day, TextStyle.FULL_STANDALONE)
-                FilterChip(
-                    selected = day in uiState.repeatDays,
-                    onClick = { onToggleDay(day) },
-                    label = { Text(dayName(day, TextStyle.SHORT_STANDALONE)) },
-                    modifier = Modifier.semantics { contentDescription = fullName },
-                )
-            }
-        }
+        RepeatDaysRow(
+            selectedDays = uiState.repeatDays,
+            onToggleDay = onToggleDay,
+            modifier = Modifier.align(Alignment.CenterHorizontally),
+        )
 
         OutlinedTextField(
             value = uiState.label,
@@ -216,6 +222,91 @@ private fun AlarmEditForm(
             }
             Button(onClick = onSave) { Text(stringResource(R.string.action_save)) }
         }
+    }
+}
+
+/**
+ * The seven days as round toggles on one row, starting on the locale's first day of the
+ * week. Each shows the day's narrow name (one letter); the full name is read by TalkBack.
+ * Every day gets an equal share of the width (at most [DAY_CELL_MAX]), so the row never
+ * wraps; the circle shrinks below [DAY_CIRCLE_SIZE] only on very narrow screens.
+ */
+@Composable
+private fun RepeatDaysRow(
+    selectedDays: Set<DayOfWeek>,
+    onToggleDay: (DayOfWeek) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        modifier = modifier
+            .widthIn(max = DAY_CELL_MAX * 7)
+            .fillMaxWidth(),
+    ) {
+        for (day in weekStartingOn(firstDayOfWeek())) {
+            DayToggle(
+                letter = dayName(day, TextStyle.NARROW_STANDALONE),
+                fullName = dayName(day, TextStyle.FULL_STANDALONE),
+                selected = day in selectedDays,
+                onToggle = { onToggleDay(day) },
+                // weight(1f): each of the seven cells takes the same share of the row.
+                modifier = Modifier.weight(1f),
+            )
+        }
+    }
+}
+
+@Composable
+private fun DayToggle(
+    letter: String,
+    fullName: String,
+    selected: Boolean,
+    onToggle: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val colors = MaterialTheme.colorScheme
+    // The whole cell is the touch target (at least 48dp tall); the circle is drawn inside it.
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = modifier
+            .heightIn(min = 48.dp)
+            .toggleable(value = selected, role = Role.Checkbox, onValueChange = { onToggle() })
+            .semantics { contentDescription = fullName },
+    ) {
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier
+                .widthIn(max = DAY_CIRCLE_SIZE)
+                .fillMaxWidth()
+                .aspectRatio(1f)
+                .clip(CircleShape)
+                .then(
+                    if (selected) {
+                        Modifier.background(colors.primary)
+                    } else {
+                        Modifier.border(1.dp, colors.outline, CircleShape)
+                    },
+                ),
+        ) {
+            Text(
+                text = letter,
+                style = MaterialTheme.typography.titleSmall,
+                color = if (selected) colors.onPrimary else colors.onSurface,
+                maxLines = 1,
+                // The letter alone is ambiguous (two "M"s); TalkBack reads the full name instead.
+                modifier = Modifier.clearAndSetSemantics {},
+            )
+        }
+    }
+}
+
+private val DAY_CIRCLE_SIZE = 40.dp
+private val DAY_CELL_MAX = 56.dp
+
+@Preview(showBackground = true, widthDp = 360, fontScale = 2f)
+@Composable
+private fun RepeatDaysRowPreview() {
+    AlarmanacTheme {
+        RepeatDaysRow(selectedDays = setOf(DayOfWeek.MONDAY, DayOfWeek.FRIDAY), onToggleDay = {})
     }
 }
 

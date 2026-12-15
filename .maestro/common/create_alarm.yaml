@@ -15,7 +15,7 @@ appId: io.github.alarmanac.app
     when:
       true: ${REPEAT == 'true'}
     commands:
-      # Full day names are the chips' content descriptions. "." stands for the accented
+      # Full day names are the day toggles' content descriptions. "." stands for the accented
       # letter, so the file does not depend on how the shell encodes it.
       - tapOn: "luned."
       - tapOn: "marted."
