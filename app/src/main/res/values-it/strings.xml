@@ -41,6 +41,19 @@
         <item quantity="many">%d minuti</item>
         <item quantity="other">%d minuti</item>
     </plurals>
+    <plurals name="duration_hours">
+        <item quantity="one">%d ora</item>
+        <item quantity="many">%d ore</item>
+        <item quantity="other">%d ore</item>
+    </plurals>
+    <plurals name="duration_days">
+        <item quantity="one">%d giorno</item>
+        <item quantity="many">%d giorni</item>
+        <item quantity="other">%d giorni</item>
+    </plurals>
+    <string name="time_until_under_minute">meno di un minuto</string>
+    <!-- Mostrato dopo aver salvato o attivato una sveglia. %1$s: es. "7 ore e 30 minuti" -->
+    <string name="alarm_rings_in">Sveglia tra %1$s</string>
     <string name="action_back">Indietro</string>
     <string name="action_save">Salva</string>
     <string name="action_delete">Elimina</string>

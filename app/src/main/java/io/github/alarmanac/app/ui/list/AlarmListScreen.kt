@@ -28,11 +28,14 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -53,6 +56,8 @@ import io.github.alarmanac.app.ui.dayName
 import io.github.alarmanac.app.ui.firstDayOfWeek
 import io.github.alarmanac.app.ui.formatTime
 import io.github.alarmanac.app.ui.repeatSummaryText
+import io.github.alarmanac.app.ui.timeUntil
+import io.github.alarmanac.app.ui.timeUntilText
 import io.github.alarmanac.app.ui.theme.AlarmanacTheme
 import java.time.DayOfWeek
 import java.time.ZonedDateTime
@@ -76,9 +81,25 @@ fun AlarmListScreen(
     onOpenOptions: () -> Unit = {},
     onReportBug: () -> Unit = {},
     onOpenInfo: () -> Unit = {},
+    ringNoticeAt: ZonedDateTime? = null,
+    onRingNoticeShown: () -> Unit = {},
 ) {
+    val snackbarHostState = remember { SnackbarHostState() }
+    val noticeText = ringNoticeAt?.let {
+        stringResource(R.string.alarm_rings_in, timeUntilText(timeUntil(ZonedDateTime.now(it.zone), it)))
+    }
+    // Runs again whenever a new notice arrives; forgetting it only after it was shown
+    // keeps it on screen (a null key would cancel the effect and hide the snackbar).
+    LaunchedEffect(ringNoticeAt) {
+        if (noticeText != null) {
+            snackbarHostState.showSnackbar(noticeText)
+            onRingNoticeShown()
+        }
+    }
+
     Scaffold(
         modifier = modifier.fillMaxSize(),
+        snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.alarm_list_title)) },

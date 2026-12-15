@@ -9,6 +9,7 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import io.github.alarmanac.app.AlarmanacApplication
 import io.github.alarmanac.app.alarm.RingtoneTitles
 import io.github.alarmanac.app.alarm.SystemRingtoneTitles
+import io.github.alarmanac.app.alarm.nextTrigger
 import io.github.alarmanac.app.calendar.BriefingSource
 import io.github.alarmanac.app.data.Alarm
 import io.github.alarmanac.app.data.AlarmRepository
@@ -17,6 +18,7 @@ import io.github.alarmanac.app.speech.BriefingSpeaker
 import io.github.alarmanac.app.speech.SpeechResult
 import io.github.alarmanac.app.speech.TtsBriefingSpeaker
 import java.time.DayOfWeek
+import java.time.ZonedDateTime
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -43,6 +45,8 @@ data class AlarmEditUiState(
     /** Debug-only briefing preview: shown or not, and its text (null without calendar access). */
     val showBriefingPreview: Boolean = false,
     val briefingPreview: String? = null,
+    /** When the alarm just saved will ring next; set together with [isFinished] after saving. */
+    val savedNextRing: ZonedDateTime? = null,
     /** True once the alarm was saved or deleted, or could not be found: the screen should close. */
     val isFinished: Boolean = false,
 )
@@ -58,6 +62,7 @@ class AlarmEditViewModel(
     private val alarmId: Long,
     private val speaker: BriefingSpeaker = BriefingSpeaker { SpeechResult.FAILED },
     private val ringtoneTitles: RingtoneTitles = RingtoneTitles { null },
+    private val now: () -> ZonedDateTime = { ZonedDateTime.now() },
     // Last, so that tests can pass it as a trailing lambda.
     private val briefingSource: BriefingSource = BriefingSource { null },
 ) : ViewModel() {
@@ -130,21 +135,20 @@ class AlarmEditViewModel(
         val state = _uiState.value
         if (state.isLoading || state.isFinished) return
         viewModelScope.launch {
-            repository.save(
-                Alarm(
-                    id = alarmId,
-                    hour = state.hour,
-                    minute = state.minute,
-                    repeatDays = state.repeatDays,
-                    enabled = true,
-                    label = state.label.trim(),
-                    readBriefing = state.readBriefing,
-                    snoozedUntil = null,
-                    ringtoneUri = state.ringtoneUri,
-                    volumeRampSeconds = state.volumeRampSeconds,
-                ),
+            val alarm = Alarm(
+                id = alarmId,
+                hour = state.hour,
+                minute = state.minute,
+                repeatDays = state.repeatDays,
+                enabled = true,
+                label = state.label.trim(),
+                readBriefing = state.readBriefing,
+                snoozedUntil = null,
+                ringtoneUri = state.ringtoneUri,
+                volumeRampSeconds = state.volumeRampSeconds,
             )
-            _uiState.update { it.copy(isFinished = true) }
+            repository.save(alarm)
+            _uiState.update { it.copy(isFinished = true, savedNextRing = nextTrigger(alarm, now())) }
         }
     }
 

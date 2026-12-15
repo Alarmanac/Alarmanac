@@ -33,6 +33,8 @@ import io.github.alarmanac.app.ui.edit.AlarmEditViewModel
 import io.github.alarmanac.app.ui.list.AlarmListScreen
 import io.github.alarmanac.app.ui.list.AlarmListViewModel
 import io.github.alarmanac.app.ui.list.openSettingsFor
+import java.time.Instant
+import java.time.ZoneId
 
 private enum class Page { LIST, OPTIONS, CALENDARS, INFO, CHANGELOG }
 
@@ -60,6 +62,9 @@ fun AlarmanacApp() {
     // ViewModel (which still survives screen rotation). Finished sessions keep a small
     // idle ViewModel until the activity is destroyed; acceptable for the MVP.
     var editSession by rememberSaveable { mutableIntStateOf(0) }
+    // Next ring of the alarm the edit screen just saved (epoch millis), handed to the list
+    // for its "Alarm in …" message. Millis, because rememberSaveable can store a Long.
+    var savedRingAt by rememberSaveable { mutableStateOf<Long?>(null) }
 
     fun openEditor(id: Long) {
         editSession++
@@ -135,6 +140,11 @@ fun AlarmanacApp() {
         val listViewModel: AlarmListViewModel = viewModel(factory = AlarmListViewModel.Factory)
         val uiState by listViewModel.uiState.collectAsStateWithLifecycle()
         val issues by listViewModel.issues.collectAsStateWithLifecycle()
+        val ringNotice by listViewModel.ringNotice.collectAsStateWithLifecycle()
+        LaunchedEffect(savedRingAt) {
+            savedRingAt?.let { listViewModel.showRingNotice(Instant.ofEpochMilli(it).atZone(ZoneId.systemDefault())) }
+            savedRingAt = null
+        }
         // Permissions can change in Settings while the app is in the background.
         LifecycleResumeEffect(listViewModel) {
             listViewModel.refreshIssues()
@@ -154,6 +164,8 @@ fun AlarmanacApp() {
             onOpenOptions = { page = Page.OPTIONS },
             onReportBug = { showBugReportDialog = true },
             onOpenInfo = { page = Page.INFO },
+            ringNoticeAt = ringNotice,
+            onRingNoticeShown = listViewModel::ringNoticeShown,
         )
     } else {
         val editViewModel: AlarmEditViewModel = viewModel(
@@ -162,7 +174,10 @@ fun AlarmanacApp() {
         )
         val uiState by editViewModel.uiState.collectAsStateWithLifecycle()
         LaunchedEffect(uiState.isFinished) {
-            if (uiState.isFinished) editingId = null
+            if (uiState.isFinished) {
+                savedRingAt = uiState.savedNextRing?.toInstant()?.toEpochMilli()
+                editingId = null
+            }
         }
         AlarmEditScreen(
             uiState = uiState,

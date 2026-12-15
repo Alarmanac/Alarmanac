@@ -10,6 +10,8 @@ import io.github.alarmanac.app.speech.SpeechResult
 import io.github.alarmanac.app.ui.MainDispatcherRule
 import java.time.DayOfWeek.MONDAY
 import java.time.DayOfWeek.TUESDAY
+import java.time.ZoneId
+import java.time.ZonedDateTime
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -83,6 +85,18 @@ class AlarmEditViewModelTest {
         val saved = repository.alarms.value.single()
         assertEquals(Alarm(id = saved.id, hour = 21, minute = 45, label = "Bed", readBriefing = true), saved)
         assertTrue(viewModel.uiState.value.isFinished)
+    }
+
+    @Test
+    fun save_reportsTheNextRing() = runTest {
+        val rome = ZoneId.of("Europe/Rome")
+        val now = ZonedDateTime.of(2026, 12, 15, 22, 0, 0, 0, rome)
+        val viewModel = AlarmEditViewModel(FakeAlarmRepository(), NEW_ALARM_ID, now = { now })
+        viewModel.setTime(7, 30)
+
+        viewModel.save()
+
+        assertEquals(ZonedDateTime.of(2026, 12, 16, 7, 30, 0, 0, rome), viewModel.uiState.value.savedNextRing)
     }
 
     @Test

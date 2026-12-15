@@ -11,6 +11,7 @@ import io.github.alarmanac.app.alarm.ReliabilityChecker
 import io.github.alarmanac.app.alarm.ReliabilityIssue
 import io.github.alarmanac.app.alarm.SystemReliabilityChecker
 import io.github.alarmanac.app.alarm.nextRingAfterSkip
+import io.github.alarmanac.app.alarm.nextTrigger
 import io.github.alarmanac.app.data.Alarm
 import io.github.alarmanac.app.data.AlarmRepository
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -58,8 +59,26 @@ class AlarmListViewModel(
         _issues.value = reliabilityChecker.currentIssues()
     }
 
+    private val _ringNotice = MutableStateFlow<ZonedDateTime?>(null)
+
+    /** When the alarm just saved or turned on will ring; shown once as "Alarm in …". */
+    val ringNotice: StateFlow<ZonedDateTime?> = _ringNotice.asStateFlow()
+
+    /** Asks for "Alarm in …" for a ring at [at] (e.g. after the edit screen saved an alarm). */
+    fun showRingNotice(at: ZonedDateTime) {
+        _ringNotice.value = at
+    }
+
+    /** The notice was shown (or replaced): forget it. */
+    fun ringNoticeShown() {
+        _ringNotice.value = null
+    }
+
     fun setEnabled(id: Long, enabled: Boolean) {
-        viewModelScope.launch { repository.setEnabled(id, enabled) }
+        viewModelScope.launch {
+            repository.setEnabled(id, enabled)
+            if (enabled) repository.get(id)?.let { nextTrigger(it, now()) }?.let(::showRingNotice)
+        }
     }
 
     /** Undoes "Skip": the skipped ring will sound again. Saving reschedules the alarm. */

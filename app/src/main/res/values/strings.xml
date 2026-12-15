@@ -43,6 +43,17 @@
         <item quantity="one">%d minute</item>
         <item quantity="other">%d minutes</item>
     </plurals>
+    <plurals name="duration_hours">
+        <item quantity="one">%d hour</item>
+        <item quantity="other">%d hours</item>
+    </plurals>
+    <plurals name="duration_days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+    <string name="time_until_under_minute">less than a minute</string>
+    <!-- Shown after saving or turning on an alarm. %1$s: e.g. "7 hours and 30 minutes" -->
+    <string name="alarm_rings_in">Alarm in %1$s</string>
     <string name="action_back">Back</string>
     <string name="action_save">Save</string>
     <string name="action_delete">Delete</string>

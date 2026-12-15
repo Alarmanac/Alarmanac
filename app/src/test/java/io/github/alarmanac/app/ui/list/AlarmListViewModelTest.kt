@@ -51,6 +51,21 @@ class AlarmListViewModelTest {
     }
 
     @Test
+    fun enabling_asksForTheRingNotice_disablingDoesNot() = runTest {
+        val rome = ZoneId.of("Europe/Rome")
+        val now = ZonedDateTime.of(2026, 12, 15, 22, 0, 0, 0, rome)
+        val repository = FakeAlarmRepository(listOf(Alarm(id = 1, hour = 7, minute = 0, enabled = false)))
+        val viewModel = AlarmListViewModel(repository, now = { now })
+
+        viewModel.setEnabled(1, true)
+        assertEquals(ZonedDateTime.of(2026, 12, 16, 7, 0, 0, 0, rome), viewModel.ringNotice.value)
+
+        viewModel.ringNoticeShown()
+        viewModel.setEnabled(1, false)
+        assertNull(viewModel.ringNotice.value)
+    }
+
+    @Test
     fun skippedRing_isListedWithTheFollowingRing_andUndoClearsIt() = runTest {
         val rome = ZoneId.of("Europe/Rome")
         // Thursday 2026-12-10, 22:00; Friday 7:00 skipped, so the next ring is Monday.
