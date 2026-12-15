@@ -117,3 +117,9 @@ Legend: ✅ passed (date) · ⏳ to do · ➖ not possible on this device
 | Same with the largest font size and display size | ⏳ |
 | TalkBack reads the full day name and whether it is selected | ⏳ |
 | Briefing preview: header line, then one event per line; the voice reads the same as before | ⏳ |
+| After Save, and after turning an alarm on in the list: "Alarm in X hours and Y minutes" at the bottom | ⏳ |
+| Top of the list: next alarm card with day, time and countdown, updated every minute | ⏳ |
+| One-time alarm that is on shows Today, Tomorrow or the date; when off, "Once" | ⏳ |
+| Advanced options: Vibrate off → the alarm rings without vibrating; on by default | ⏳ |
+| Existing alarms are kept and still vibrate after updating (database 3 → 4) | ⏳ |
+| Empty list: app artwork, invitation and "Create your first alarm" button | ⏳ |
