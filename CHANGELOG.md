@@ -20,6 +20,9 @@ project uses [Semantic Versioning](https://semver.org/).
   (on by default).
 - Long press on an alarm to select it; select more alarms (or all of them) and delete
   them at once. "Undo" brings them back for 5 seconds.
+- "Change color" in the advanced options: give an alarm one of 8 colors. Its card in
+  the list, the "Next alarm" card and the ring screen take that color, in the light
+  and dark theme.
 
 ### Changed
 

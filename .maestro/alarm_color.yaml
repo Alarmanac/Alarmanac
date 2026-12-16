@@ -1,0 +1,67 @@
+# "Cambia colore" in the advanced options: a dialog of color circles, picking one applies
+# it and closes the dialog; the alarm keeps its color when opened again. Only the alarm
+# this flow creates is changed and deleted.
+appId: io.github.alarmanac.app
+name: Give an alarm a color
+onFlowStart:
+  - runFlow: common/delete_test_alarms.yaml
+onFlowComplete:
+  - runFlow: common/delete_test_alarms.yaml
+---
+- launchApp:
+    stopApp: false
+- runFlow:
+    file: common/create_alarm.yaml
+    env:
+      REPEAT: "false"
+      LABEL: "Maestro test colore"
+- tapOn: "Maestro test colore"
+- assertVisible: "Modifica sveglia"
+# Without a color the advanced options start closed.
+- runFlow:
+    file: common/scroll_to.yaml
+    env:
+      TARGET: "Opzioni avanzate"
+- tapOn: "Opzioni avanzate"
+- runFlow:
+    file: common/scroll_to.yaml
+    env:
+      TARGET: "Cambia colore"
+- assertVisible: "Nessun colore"
+- tapOn: "Cambia colore"
+# The circles' names are their content descriptions.
+- assertVisible: "Rosso"
+- assertVisible: "Rosa"
+- takeScreenshot: alarm_color_dialog
+- tapOn: "Verde acqua"
+# Picking closes the dialog; the summary shows the new color.
+- assertNotVisible: "Rosa"
+- assertVisible: "Verde acqua"
+# Cancel leaves the color as it is.
+- tapOn: "Cambia colore"
+- tapOn: "Annulla"
+- assertVisible: "Verde acqua"
+- runFlow:
+    file: common/scroll_to.yaml
+    env:
+      TARGET: "Salva"
+- tapOn: "Salva"
+- assertVisible: "Maestro test colore"
+- takeScreenshot: alarm_color_list
+# Opened again: the advanced options are open, because a color is set.
+- tapOn: "Maestro test colore"
+- runFlow:
+    file: common/scroll_to.yaml
+    env:
+      TARGET: "Cambia colore"
+- assertVisible: "Verde acqua"
+- tapOn: "Cambia colore"
+- tapOn: "Nessun colore"
+- assertNotVisible: "Verde acqua"
+- assertVisible: "Nessun colore"
+- runFlow:
+    file: common/scroll_to.yaml
+    env:
+      TARGET: "Salva"
+- tapOn: "Salva"
+- assertVisible: "Maestro test colore"

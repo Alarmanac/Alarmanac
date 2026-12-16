@@ -209,6 +209,7 @@ fun AlarmanacApp() {
             onRingtoneChange = editViewModel::setRingtone,
             onVolumeRampChange = editViewModel::setVolumeRamp,
             onVibrateChange = editViewModel::setVibrate,
+            onColorChange = editViewModel::setColor,
             onSave = {
                 requestNotificationPermission()
                 editViewModel.save()

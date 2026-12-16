@@ -51,4 +51,13 @@ class AlarmEntityMappingTest {
         assertEquals(alarm, alarm.toEntity().toAlarm())
         assertEquals(0b0010001, alarm.toEntity().repeatDays)
     }
+
+    @Test
+    fun color_isStoredByKey_andUnknownKeysReadAsNoColor() {
+        val alarm = Alarm(id = 1, hour = 7, minute = 0, color = AlarmColor.TEAL)
+        assertEquals("teal", alarm.toEntity().color)
+        assertEquals(alarm, alarm.toEntity().toAlarm())
+        assertEquals(null, Alarm(id = 1, hour = 7, minute = 0).toEntity().color)
+        assertEquals(null, alarm.toEntity().copy(color = "magenta").toAlarm().color)
+    }
 }

@@ -38,6 +38,16 @@
     <string name="volume_ramp">Volume crescente</string>
     <string name="volume_ramp_off">Disattivato</string>
     <string name="alarm_vibrate">Vibrazione</string>
+    <string name="alarm_color">Cambia colore</string>
+    <string name="alarm_color_none">Nessun colore</string>
+    <string name="alarm_color_red">Rosso</string>
+    <string name="alarm_color_orange">Arancione</string>
+    <string name="alarm_color_yellow">Giallo</string>
+    <string name="alarm_color_green">Verde</string>
+    <string name="alarm_color_teal">Verde acqua</string>
+    <string name="alarm_color_blue">Blu</string>
+    <string name="alarm_color_purple">Viola</string>
+    <string name="alarm_color_pink">Rosa</string>
     <plurals name="duration_seconds">
         <item quantity="one">%d secondo</item>
         <item quantity="many">%d secondi</item>

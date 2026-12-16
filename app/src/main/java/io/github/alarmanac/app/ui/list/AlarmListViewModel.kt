@@ -13,6 +13,7 @@ import io.github.alarmanac.app.alarm.SystemReliabilityChecker
 import io.github.alarmanac.app.alarm.nextRingAfterSkip
 import io.github.alarmanac.app.alarm.nextTrigger
 import io.github.alarmanac.app.data.Alarm
+import io.github.alarmanac.app.data.AlarmColor
 import io.github.alarmanac.app.data.AlarmRepository
 import io.github.alarmanac.app.data.NEW_ALARM_ID
 import kotlinx.coroutines.delay
@@ -67,6 +68,13 @@ data class AlarmListUiState(
 
     /** The earliest of [nextRings]: the alarm that rings first, or null if none is on. */
     val nextRing: ZonedDateTime? get() = nextRings.values.minOrNull()
+
+    /**
+     * Color of the alarm that rings at [nextRing], for the card at the top of the list.
+     * If several alarms ring then, the first one in the list decides.
+     */
+    val nextRingColor: AlarmColor?
+        get() = nextRing?.let { ring -> alarms.firstOrNull { nextRings[it.id] == ring }?.color }
 
     /** Day of [nextRing], for the card at the top of the list. */
     val nextRingDay: RingDay?

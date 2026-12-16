@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -40,9 +41,11 @@ import io.github.alarmanac.app.R
 import io.github.alarmanac.app.alarm.AlarmService
 import io.github.alarmanac.app.alarm.RingingAlarm
 import io.github.alarmanac.app.data.Alarm
+import io.github.alarmanac.app.data.AlarmColor
 import io.github.alarmanac.app.ui.formatTime
 import io.github.alarmanac.app.ui.setAlarmanacContent
 import io.github.alarmanac.app.ui.theme.AlarmanacTheme
+import io.github.alarmanac.app.ui.theme.tint
 import kotlinx.coroutines.delay
 import java.time.LocalTime
 
@@ -110,7 +113,14 @@ class RingActivity : ComponentActivity() {
 
 @Composable
 private fun RingScreen(alarm: Alarm, onSnooze: () -> Unit, onDismiss: () -> Unit) {
-    Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
+    // An alarm with a color fills the screen with it; Dismiss takes the color's accent.
+    val tint = alarm.color?.tint()
+    val colors = MaterialTheme.colorScheme
+    Surface(
+        modifier = Modifier.fillMaxSize(),
+        color = tint?.container ?: colors.surface,
+        contentColor = tint?.onContainer ?: colors.onSurface,
+    ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -134,10 +144,29 @@ private fun RingScreen(alarm: Alarm, onSnooze: () -> Unit, onDismiss: () -> Unit
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(16.dp),
             ) {
-                FilledTonalButton(onClick = onSnooze, modifier = Modifier.weight(1f).height(64.dp)) {
+                FilledTonalButton(
+                    onClick = onSnooze,
+                    modifier = Modifier.weight(1f).height(64.dp),
+                    colors = if (tint != null) {
+                        ButtonDefaults.filledTonalButtonColors(
+                            containerColor = colors.surface,
+                            contentColor = tint.onContainer,
+                        )
+                    } else {
+                        ButtonDefaults.filledTonalButtonColors()
+                    },
+                ) {
                     Text(stringResource(R.string.ring_snooze), style = MaterialTheme.typography.titleMedium)
                 }
-                Button(onClick = onDismiss, modifier = Modifier.weight(1f).height(64.dp)) {
+                Button(
+                    onClick = onDismiss,
+                    modifier = Modifier.weight(1f).height(64.dp),
+                    colors = if (tint != null) {
+                        ButtonDefaults.buttonColors(containerColor = tint.accent, contentColor = tint.onAccent)
+                    } else {
+                        ButtonDefaults.buttonColors()
+                    },
+                ) {
                     Text(stringResource(R.string.ring_dismiss), style = MaterialTheme.typography.titleMedium)
                 }
             }
@@ -191,6 +220,10 @@ private fun rememberCurrentMinute(): LocalTime {
 @Composable
 private fun RingScreenPreview() {
     AlarmanacTheme {
-        RingScreen(alarm = Alarm(id = 1, hour = 7, minute = 30, label = "Work"), onSnooze = {}, onDismiss = {})
+        RingScreen(
+            alarm = Alarm(id = 1, hour = 7, minute = 30, label = "Work", color = AlarmColor.TEAL),
+            onSnooze = {},
+            onDismiss = {},
+        )
     }
 }

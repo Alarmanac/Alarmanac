@@ -27,6 +27,8 @@ data class AlarmEntity(
     val skippedUntil: Long? = null,
     // Added in database version 4; existing alarms keep vibrating.
     @ColumnInfo(defaultValue = "1") val vibrate: Boolean = true,
+    // Added in database version 5: an AlarmColor key; null (existing alarms) for no color.
+    val color: String? = null,
 )
 
 fun AlarmEntity.toAlarm(): Alarm = Alarm(
@@ -43,6 +45,8 @@ fun AlarmEntity.toAlarm(): Alarm = Alarm(
     volumeRampSeconds = volumeRampSeconds.coerceAtLeast(0),
     skippedUntil = skippedUntil,
     vibrate = vibrate,
+    // An unknown key (for example, written by a newer version) reads as no color.
+    color = AlarmColor.fromKey(color),
 )
 
 fun Alarm.toEntity(): AlarmEntity = AlarmEntity(
@@ -58,6 +62,7 @@ fun Alarm.toEntity(): AlarmEntity = AlarmEntity(
     volumeRampSeconds = volumeRampSeconds,
     skippedUntil = skippedUntil,
     vibrate = vibrate,
+    color = color?.key,
 )
 
 /** Encodes days as a bitmask; [DayOfWeek.getValue] is 1 (Monday) to 7 (Sunday). */

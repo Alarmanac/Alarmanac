@@ -12,6 +12,7 @@ import io.github.alarmanac.app.alarm.SystemRingtoneTitles
 import io.github.alarmanac.app.alarm.nextTrigger
 import io.github.alarmanac.app.calendar.BriefingSource
 import io.github.alarmanac.app.data.Alarm
+import io.github.alarmanac.app.data.AlarmColor
 import io.github.alarmanac.app.data.AlarmRepository
 import io.github.alarmanac.app.data.NEW_ALARM_ID
 import io.github.alarmanac.app.speech.BriefingSpeaker
@@ -44,6 +45,8 @@ data class AlarmEditUiState(
     val volumeRampSeconds: Int = 0,
     /** Whether the phone vibrates while the alarm rings. */
     val vibrate: Boolean = true,
+    /** Color shown in the list and on the ring screen; null for none. */
+    val color: AlarmColor? = null,
     /** Debug-only briefing preview: shown or not, and its text (null without calendar access). */
     val showBriefingPreview: Boolean = false,
     val briefingPreview: String? = null,
@@ -101,6 +104,8 @@ class AlarmEditViewModel(
 
     fun setVibrate(enabled: Boolean) = _uiState.update { it.copy(vibrate = enabled) }
 
+    fun setColor(color: AlarmColor?) = _uiState.update { it.copy(color = color) }
+
     /** Sets the alarm's sound; null means the device's default alarm sound. */
     fun setRingtone(uri: String?) {
         titleJob?.cancel()
@@ -151,6 +156,7 @@ class AlarmEditViewModel(
                 ringtoneUri = state.ringtoneUri,
                 volumeRampSeconds = state.volumeRampSeconds,
                 vibrate = state.vibrate,
+                color = state.color,
             )
             repository.save(alarm)
             _uiState.update { it.copy(isFinished = true, savedNextRing = nextTrigger(alarm, now())) }
@@ -177,6 +183,7 @@ class AlarmEditViewModel(
         ringtoneChecked = ringtoneUri == null,
         volumeRampSeconds = volumeRampSeconds,
         vibrate = vibrate,
+        color = color,
     )
 
     companion object {

@@ -1,7 +1,7 @@
 # Maestro UI flows
 
-End-to-end checks of the notification before the alarm and of selecting and deleting
-alarms in the list (release 0.3.0), run with
+End-to-end checks of the notification before the alarm, of selecting and deleting
+alarms in the list and of the alarm color (release 0.3.0), run with
 [Maestro](https://docs.maestro.dev) on a real phone or an emulator.
 
 - The phone must be unlocked, with the app language set to Italian (the flows match

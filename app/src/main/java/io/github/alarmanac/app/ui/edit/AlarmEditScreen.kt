@@ -51,6 +51,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import io.github.alarmanac.app.BuildConfig
 import io.github.alarmanac.app.R
+import io.github.alarmanac.app.data.AlarmColor
 import io.github.alarmanac.app.ui.dayName
 import io.github.alarmanac.app.ui.firstDayOfWeek
 import io.github.alarmanac.app.ui.is24HourClock
@@ -79,6 +80,7 @@ fun AlarmEditScreen(
     onRingtoneChange: (String?) -> Unit = {},
     onVolumeRampChange: (Int) -> Unit = {},
     onVibrateChange: (Boolean) -> Unit = {},
+    onColorChange: (AlarmColor?) -> Unit = {},
 ) {
     BackHandler(onBack = onBack)
 
@@ -132,6 +134,7 @@ fun AlarmEditScreen(
             onRingtoneChange = onRingtoneChange,
             onVolumeRampChange = onVolumeRampChange,
             onVibrateChange = onVibrateChange,
+            onColorChange = onColorChange,
             onSave = onSave,
             onDelete = onDelete,
             modifier = Modifier
@@ -153,6 +156,7 @@ private fun AlarmEditForm(
     onRingtoneChange: (String?) -> Unit,
     onVolumeRampChange: (Int) -> Unit,
     onVibrateChange: (Boolean) -> Unit,
+    onColorChange: (AlarmColor?) -> Unit,
     onSave: () -> Unit,
     onDelete: () -> Unit,
     modifier: Modifier = Modifier,
@@ -215,6 +219,7 @@ private fun AlarmEditForm(
             onRingtoneChange = onRingtoneChange,
             onVolumeRampChange = onVolumeRampChange,
             onVibrateChange = onVibrateChange,
+            onColorChange = onColorChange,
         )
 
         Row(

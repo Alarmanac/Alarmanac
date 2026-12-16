@@ -3,6 +3,7 @@ package io.github.alarmanac.app.ui.edit
 import io.github.alarmanac.app.alarm.RingtoneTitles
 import io.github.alarmanac.app.calendar.Briefing
 import io.github.alarmanac.app.data.Alarm
+import io.github.alarmanac.app.data.AlarmColor
 import io.github.alarmanac.app.data.FakeAlarmRepository
 import io.github.alarmanac.app.data.NEW_ALARM_ID
 import io.github.alarmanac.app.speech.BriefingSpeaker
@@ -172,6 +173,24 @@ class AlarmEditViewModelTest {
         viewModel.setVibrate(true)
         viewModel.save()
         assertTrue(repository.get(existing.id)!!.vibrate)
+    }
+
+    @Test
+    fun color_isNoneByDefault_loadedChangedAndCleared() = runTest {
+        assertNull(AlarmEditViewModel(FakeAlarmRepository(), NEW_ALARM_ID).uiState.value.color)
+
+        val repository = FakeAlarmRepository(listOf(existing.copy(color = AlarmColor.TEAL)))
+        val viewModel = AlarmEditViewModel(repository, existing.id)
+        assertEquals(AlarmColor.TEAL, viewModel.uiState.value.color)
+
+        viewModel.setColor(AlarmColor.ORANGE)
+        viewModel.save()
+        assertEquals(AlarmColor.ORANGE, repository.get(existing.id)!!.color)
+
+        val again = AlarmEditViewModel(repository, existing.id)
+        again.setColor(null)
+        again.save()
+        assertNull(repository.get(existing.id)!!.color)
     }
 
     @Test

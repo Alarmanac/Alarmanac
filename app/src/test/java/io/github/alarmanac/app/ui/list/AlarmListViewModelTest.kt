@@ -2,6 +2,7 @@ package io.github.alarmanac.app.ui.list
 
 import io.github.alarmanac.app.alarm.ReliabilityIssue
 import io.github.alarmanac.app.data.Alarm
+import io.github.alarmanac.app.data.AlarmColor
 import io.github.alarmanac.app.data.FakeAlarmRepository
 import io.github.alarmanac.app.ui.MainDispatcherRule
 import java.time.DayOfWeek.FRIDAY
@@ -157,6 +158,53 @@ class AlarmListViewModelTest {
         assertEquals(ZonedDateTime.of(2026, 12, 15, 23, 0, 0, 0, rome), state.nextRing)
         assertEquals(RingDay.Today, state.nextRingDay)
         assertEquals(mapOf(1L to RingDay.Today, 2L to RingDay.Tomorrow, 5L to RingDay.Today), state.oneTimeDays)
+    }
+
+    @Test
+    fun nextRingColor_isTheColorOfTheAlarmThatRingsFirst() = runTest {
+        val rome = ZoneId.of("Europe/Rome")
+        val now = ZonedDateTime.of(2026, 12, 15, 22, 0, 0, 0, rome)
+        suspend fun state(vararg alarms: Alarm) =
+            AlarmListViewModel(FakeAlarmRepository(alarms.toList()), now = { now }, ticks = flowOf(Unit))
+                .uiState.first { !it.isLoading }
+
+        // The earlier alarm decides, wherever it is in the list; a disabled one never does.
+        assertEquals(
+            AlarmColor.BLUE,
+            state(
+                Alarm(id = 1, hour = 7, minute = 0, color = AlarmColor.RED),
+                Alarm(id = 2, hour = 23, minute = 0, color = AlarmColor.BLUE),
+                Alarm(id = 3, hour = 22, minute = 30, enabled = false, color = AlarmColor.PINK),
+            ).nextRingColor,
+        )
+        // The first alarm that rings has no color: the card has none either.
+        assertNull(
+            state(
+                Alarm(id = 1, hour = 23, minute = 0),
+                Alarm(id = 2, hour = 23, minute = 30, color = AlarmColor.GREEN),
+            ).nextRingColor,
+        )
+        // Two alarms at the same time: the first one in the list decides.
+        assertEquals(
+            AlarmColor.YELLOW,
+            state(
+                Alarm(id = 1, hour = 23, minute = 0, color = AlarmColor.YELLOW),
+                Alarm(id = 2, hour = 23, minute = 0, color = AlarmColor.GREEN),
+            ).nextRingColor,
+        )
+        assertNull(state(Alarm(id = 1, hour = 23, minute = 0, enabled = false, color = AlarmColor.RED)).nextRingColor)
+    }
+
+    @Test
+    fun undoDelete_keepsTheColor() = runTest {
+        val repository = FakeAlarmRepository(listOf(Alarm(id = 1, hour = 7, minute = 0, color = AlarmColor.PURPLE)))
+        val viewModel = AlarmListViewModel(repository, ticks = flowOf(Unit))
+        val deleted = DeletedAlarms(listOf(repository.get(1)!!))
+        repository.delete(1)
+
+        viewModel.undoDelete(deleted)
+
+        assertEquals(listOf(AlarmColor.PURPLE), repository.alarms.first().map { it.color })
     }
 
     @Test

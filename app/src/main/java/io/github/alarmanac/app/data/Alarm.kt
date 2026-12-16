@@ -18,6 +18,7 @@ import java.time.DayOfWeek
  *   for the first ring after it.
  * @property vibrate whether the phone vibrates while the alarm rings. Without any
  *   playable sound it vibrates anyway, so that the alarm is never silent.
+ * @property color color shown in the list and on the ring screen, or null for none.
  */
 data class Alarm(
     val id: Long,
@@ -32,6 +33,7 @@ data class Alarm(
     val volumeRampSeconds: Int = 0,
     val skippedUntil: Long? = null,
     val vibrate: Boolean = true,
+    val color: AlarmColor? = null,
 ) {
     init {
         require(hour in 0..23) { "hour must be in 0..23, was $hour" }

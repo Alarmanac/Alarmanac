@@ -70,7 +70,7 @@ class MigrationTest {
                 ),
                 migrated,
             )
-            assertEquals(4, database.openHelper.readableDatabase.version)
+            assertEquals(5, database.openHelper.readableDatabase.version)
         } finally {
             database.close()
         }
@@ -111,7 +111,7 @@ class MigrationTest {
                 ),
                 migrated,
             )
-            assertEquals(4, database.openHelper.readableDatabase.version)
+            assertEquals(5, database.openHelper.readableDatabase.version)
         } finally {
             database.close()
         }
@@ -156,7 +156,56 @@ class MigrationTest {
                 ),
                 migrated,
             )
-            assertEquals(4, database.openHelper.readableDatabase.version)
+            assertEquals(5, database.openHelper.readableDatabase.version)
+        } finally {
+            database.close()
+        }
+    }
+
+    @Test
+    fun migrate4To5_keepsAlarmsWithoutColor_andStoresColors() = runBlocking {
+        SQLiteDatabase.openOrCreateDatabase(context.getDatabasePath(DB_NAME), null).use { db ->
+            // From app/schemas/.../4.json.
+            db.execSQL(
+                "CREATE TABLE IF NOT EXISTS `alarms` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                    "`hour` INTEGER NOT NULL, `minute` INTEGER NOT NULL, `repeatDays` INTEGER NOT NULL, " +
+                    "`enabled` INTEGER NOT NULL, `label` TEXT NOT NULL, `readBriefing` INTEGER NOT NULL, " +
+                    "`snoozedUntil` INTEGER, `ringtoneUri` TEXT, `volumeRampSeconds` INTEGER NOT NULL DEFAULT 0, " +
+                    "`skippedUntil` INTEGER, `vibrate` INTEGER NOT NULL DEFAULT 1)",
+            )
+            db.execSQL("CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)")
+            db.execSQL("INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '$V4_IDENTITY_HASH')")
+            db.execSQL(
+                "INSERT INTO alarms (id, hour, minute, repeatDays, enabled, label, readBriefing, snoozedUntil, " +
+                    "ringtoneUri, volumeRampSeconds, skippedUntil, vibrate) " +
+                    "VALUES (5, 7, 0, 16, 1, 'Thursday', 1, NULL, NULL, 0, NULL, 0)",
+            )
+            db.version = 4
+        }
+
+        val database = Room.databaseBuilder(context, AppDatabase::class.java, DB_NAME).build()
+        try {
+            val dao = database.alarmDao()
+            assertEquals(
+                Alarm(
+                    id = 5,
+                    hour = 7,
+                    minute = 0,
+                    repeatDays = 16.toDaySet(),
+                    enabled = true,
+                    label = "Thursday",
+                    readBriefing = true,
+                    vibrate = false,
+                    color = null,
+                ),
+                dao.getById(5)?.toAlarm(),
+            )
+            assertEquals(5, database.openHelper.readableDatabase.version)
+
+            // The new column takes a color and gives it back.
+            val colored = dao.getById(5)!!.toAlarm().copy(color = AlarmColor.GREEN)
+            dao.update(colored.toEntity())
+            assertEquals(colored, dao.getById(5)?.toAlarm())
         } finally {
             database.close()
         }
@@ -164,6 +213,9 @@ class MigrationTest {
 
     private companion object {
         const val DB_NAME = "migration-test.db"
+
+        /** identityHash in app/schemas/.../4.json. */
+        const val V4_IDENTITY_HASH = "7557fcbd84ffee3bea066c1595552034"
 
         /** identityHash in app/schemas/.../3.json. */
         const val V3_IDENTITY_HASH = "fd514babf136c3276ab54d273559215c"
