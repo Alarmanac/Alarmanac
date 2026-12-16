@@ -113,13 +113,13 @@ Legend: ✅ passed (date) · ⏳ to do · ➖ not possible on this device
 
 | Check | Result |
 |---|---|
-| Alarm screen: the seven repeat days fit on one centred row, as letters in circles (Italian L M M G V S D) | ⏳ |
+| Alarm screen: the seven repeat days fit on one centred row, as letters in circles (Italian L M M G V S D) | ✅ 2026-12-16 (screenshot) |
 | Same with the largest font size and display size | ⏳ |
 | TalkBack reads the full day name and whether it is selected | ⏳ |
 | Briefing preview: header line, then one event per line; the voice reads the same as before | ⏳ |
-| After Save, and after turning an alarm on in the list: "Alarm in X hours and Y minutes" at the bottom | ⏳ |
-| Top of the list: next alarm card with day, time and countdown, updated every minute | ⏳ |
-| One-time alarm that is on shows Today, Tomorrow or the date; when off, "Once" | ⏳ |
+| After Save, and after turning an alarm on in the list: "Alarm in X hours and Y minutes" at the bottom | ⏳ after Save ✅ 2026-12-16 (screenshot); turning on in the list still to check |
+| Top of the list: next alarm card with day, time and countdown, updated every minute | ⏳ card with day, time and countdown ✅ 2026-12-16 (screenshot); minute update still to check |
+| One-time alarm that is on shows Today, Tomorrow or the date; when off, "Once" | ⏳ Today ✅ 2026-12-16 (screenshot); Tomorrow, date and "Once" still to check |
 | Advanced options: Vibrate off → the alarm rings without vibrating; on by default | ⏳ |
-| Existing alarms are kept and still vibrate after updating (database 3 → 4) | ⏳ |
-| Empty list: app artwork, invitation and "Create your first alarm" button | ⏳ |
+| Existing alarms are kept and still vibrate after updating (database 3 → 4) | ⏳ kept ✅ 2026-12-15 (MigrationTest on the phone); still vibrating to check |
+| Empty list: app artwork, invitation and "Create your first alarm" button | ✅ 2026-12-16 |

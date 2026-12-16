@@ -6,6 +6,25 @@ project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- A silent notification before each alarm ("Next alarm: …") with a Skip button.
+  Choose when it appears in the options: 30 minutes, 1 hour (default) or 2 hours
+  before, or Off.
+- Skip on a repeating alarm skips only that ring: the list shows "Skipped · next: …"
+  with Undo. Skip on a one-time alarm turns it off.
+- The next alarm is shown at the top of the list, with its day and a countdown.
+- After saving or turning on an alarm, a message says how long until it rings.
+- One-time alarms show their day: today, tomorrow or the date.
+- "Vibrate" in the advanced options, to turn vibration off for one alarm
+  (on by default).
+
+### Changed
+
+- The repeat days are one row of round toggles with the first letter of each day.
+- The briefing preview shows one event per line.
+- The empty alarm list shows the app artwork and a "Create your first alarm" button.
+
 ## [0.2.0] - 2026-12-14
 
 ### Added
