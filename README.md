@@ -22,8 +22,7 @@ review is all the payment I need. 🙂
 
 *Alarmanac is an independent project and is not affiliated with or endorsed by Google.*
 
-> **Status:** version 0.3.0. The first version (0.1.0, MVP) was built step by step
-> following [docs/MVP_PLAN.md](docs/MVP_PLAN.md); what comes next is in
+> **Status:** version 0.3.0. What comes next is in
 > [docs/ROADMAP.md](docs/ROADMAP.md). Not yet published on a store.
 
 ## Features

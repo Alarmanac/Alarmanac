@@ -53,7 +53,7 @@ private fun BugReportDialog(onContinue: () -> Unit, onDismiss: () -> Unit) {
 
 /**
  * Root composable. Switches between the list and the edit screen with plain state
- * instead of a navigation library (two screens only, see docs/MVP_PLAN.md).
+ * instead of a navigation library (only a few screens).
  */
 @Composable
 fun AlarmanacApp() {
