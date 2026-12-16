@@ -3,9 +3,13 @@
 # this flow creates is changed and deleted.
 appId: io.github.alarmanac.app
 name: Give an alarm a color
+# stopApp first: the cleanup must start from the list, because on the edit screen the
+# label field also matches "Maestro test.*".
 onFlowStart:
+  - stopApp
   - runFlow: common/delete_test_alarms.yaml
 onFlowComplete:
+  - stopApp
   - runFlow: common/delete_test_alarms.yaml
 ---
 - launchApp:
@@ -26,8 +30,8 @@ onFlowComplete:
 - runFlow:
     file: common/scroll_to.yaml
     env:
-      TARGET: "Cambia colore"
-- assertVisible: "Nessun colore"
+      # The summary under "Cambia colore", so that the whole row is on screen.
+      TARGET: "Nessun colore"
 - tapOn: "Cambia colore"
 # The circles' names are their content descriptions.
 - assertVisible: "Rosso"
@@ -53,8 +57,7 @@ onFlowComplete:
 - runFlow:
     file: common/scroll_to.yaml
     env:
-      TARGET: "Cambia colore"
-- assertVisible: "Verde acqua"
+      TARGET: "Verde acqua"
 - tapOn: "Cambia colore"
 - tapOn: "Nessun colore"
 - assertNotVisible: "Verde acqua"
