@@ -28,8 +28,7 @@ not started yet (now planned from 0.3.0).
 
 ## 0.3.0 — Look and feel
 
-- Redesigned alarm detail screen (design to be discussed first).
-- Custom color per alarm, decided inside the new design.
+- Custom color per alarm ("Change color" in the advanced options).
 - "Alarm in 1 hour" notification with a button to skip that ring.
 - Repeat days as one row of round toggles; briefing preview with one event per line.
 - "Rings in X h Y min" message after saving or turning on an alarm.
@@ -39,9 +38,11 @@ not started yet (now planned from 0.3.0).
 - Friendlier empty list: app artwork and an invitation to create the first alarm.
 - Long press on an alarm starts selection mode: select several (or all) alarms and
   delete them at once, with Undo for 5 seconds.
-- Home screen widgets (screenshots of the desired widgets needed first).
 
-## 0.4.0 — More natural voices
+## 0.4.0 — Alarm detail, widgets and more natural voices
+
+- Redesigned alarm detail screen (design to be discussed first).
+- Home screen widgets (screenshots of the desired widgets needed first).
 
 - Option to choose the TTS engine installed on the phone.
 - Short guide to free, offline TTS engines with better voices.

@@ -134,3 +134,17 @@ Legend: ✅ passed (date) · ⏳ to do · ➖ not possible on this device
 | Select all, then the bin: every alarm is deleted and "N alarms deleted" with Undo shows for about 5 seconds | ⏳ |
 | Undo brings the alarms back with the same settings, and they ring (and notify) as before | ⏳ |
 | TalkBack: rows offer "Select", and say "selected" while selecting | ⏳ |
+
+### Alarm color
+
+| Check | Result |
+|---|---|
+| Advanced options: "Change color" shows the current color (dot and name), "No color" for new alarms | ⏳ |
+| The dialog shows "No color" and 8 colors in two rows; picking one applies it and closes the dialog; Cancel changes nothing | ⏳ |
+| List: a colored alarm has a tinted card; text and switch stay readable, also when the alarm is off | ⏳ |
+| "Next alarm" card takes the color of the alarm that rings first | ⏳ |
+| Ring screen: background in the alarm's color, Dismiss in its accent; no color = as before | ⏳ |
+| Selecting: a selected card shows the check and a border, whatever its color | ⏳ |
+| Light and dark theme: every color is readable in both | ⏳ |
+| TalkBack reads the color names and which one is selected | ⏳ |
+| Existing alarms are kept, without a color, after updating (database 4 → 5) | ⏳ |
