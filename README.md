@@ -22,7 +22,7 @@ review is all the payment I need. 🙂
 
 *Alarmanac is an independent project and is not affiliated with or endorsed by Google.*
 
-> **Status:** version 0.2.0. The first version (0.1.0, MVP) was built step by step
+> **Status:** version 0.3.0. The first version (0.1.0, MVP) was built step by step
 > following [docs/MVP_PLAN.md](docs/MVP_PLAN.md); what comes next is in
 > [docs/ROADMAP.md](docs/ROADMAP.md). Not yet published on a store.
 
@@ -38,8 +38,14 @@ Working now:
   vibration, a full-screen ring screen over the lock screen, Dismiss and Snooze
   (10 minutes). An unanswered alarm stops after 10 minutes. If no sound of the
   device can be played, short beeps bundled with the app are used.
-- Advanced options per alarm: ringtone choice and gradually increasing volume
-  (30 seconds, 1 or 2 minutes).
+- Advanced options per alarm: ringtone choice, gradually increasing volume
+  (30 seconds, 1 or 2 minutes), vibration on or off, and a color (8 colors) shown in
+  the list and on the ring screen.
+- The next alarm at the top of the list with a countdown; "Alarm in …" after saving
+  or turning on an alarm; one-time alarms show their day.
+- A silent notification before each alarm (30 minutes, 1 or 2 hours before, or off)
+  with a Skip button; a skipped ring can be restored from the list.
+- Long press to select alarms and delete several at once, with Undo.
 - Alarms are scheduled again after a reboot, a clock or time-zone change and an
   app update.
 - Banners on the alarm list when a setting stops alarms from working properly
@@ -55,7 +61,7 @@ Working now:
   GitHub issue form in the browser.
 - English and Italian.
 
-## Known limitations (0.2.0)
+## Known limitations (0.3.0)
 
 - If Alarmanac's notifications are blocked, the alarm still sounds but the ring
   screen cannot open by itself: open the app to reach Dismiss and Snooze.
