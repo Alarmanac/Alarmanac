@@ -28,6 +28,9 @@ not started yet (now planned from 0.3.0).
 
 ## 0.3.0 — Look and feel
 
+Released 2026-12-16. The alarm detail redesign and the widgets moved to 0.4.0; the
+Google Play closed test starts from this version.
+
 - Custom color per alarm ("Change color" in the advanced options).
 - "Alarm in 1 hour" notification with a button to skip that ring.
 - Repeat days as one row of round toggles; briefing preview with one event per line.
