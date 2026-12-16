@@ -18,6 +18,8 @@ project uses [Semantic Versioning](https://semver.org/).
 - One-time alarms show their day: today, tomorrow or the date.
 - "Vibrate" in the advanced options, to turn vibration off for one alarm
   (on by default).
+- Long press on an alarm to select it; select more alarms (or all of them) and delete
+  them at once. "Undo" brings them back for 5 seconds.
 
 ### Changed
 

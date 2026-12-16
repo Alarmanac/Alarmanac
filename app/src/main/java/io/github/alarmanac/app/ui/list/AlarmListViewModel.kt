@@ -14,6 +14,7 @@ import io.github.alarmanac.app.alarm.nextRingAfterSkip
 import io.github.alarmanac.app.alarm.nextTrigger
 import io.github.alarmanac.app.data.Alarm
 import io.github.alarmanac.app.data.AlarmRepository
+import io.github.alarmanac.app.data.NEW_ALARM_ID
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -21,8 +22,10 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.time.ZonedDateTime
 import java.time.temporal.ChronoUnit
@@ -41,6 +44,7 @@ fun minuteTicks(now: () -> ZonedDateTime): Flow<Unit> = flow {
  * @property skipped for each alarm whose next ring was skipped (by id), the ring after it.
  * @property nextRings for each enabled alarm (by id), when it rings next.
  * @property now when this state was computed; refreshed every minute while the list is shown.
+ * @property selected ids of the alarms selected with a long press; empty when not selecting.
  */
 data class AlarmListUiState(
     val alarms: List<Alarm> = emptyList(),
@@ -48,7 +52,11 @@ data class AlarmListUiState(
     val skipped: Map<Long, ZonedDateTime> = emptyMap(),
     val nextRings: Map<Long, ZonedDateTime> = emptyMap(),
     val now: ZonedDateTime? = null,
+    val selected: Set<Long> = emptySet(),
 ) {
+    /** Selection mode: taps select alarms instead of opening them, and switches are locked. */
+    val isSelecting: Boolean get() = selected.isNotEmpty()
+
     /** Day of the next ring of each enabled one-time alarm (by id): repeating ones show their days. */
     val oneTimeDays: Map<Long, RingDay>
         get() = now?.let { time ->
@@ -65,6 +73,12 @@ data class AlarmListUiState(
         get() = nextRing?.let { ring -> now?.let { ringDay(it.toLocalDate(), ring.toLocalDate()) } }
 }
 
+/**
+ * Alarms deleted together from the list. A class (not a plain list) so that two deletions
+ * of equal alarms are still two different messages.
+ */
+class DeletedAlarms(val alarms: List<Alarm>)
+
 class AlarmListViewModel(
     private val repository: AlarmRepository,
     private val now: () -> ZonedDateTime = { ZonedDateTime.now() },
@@ -73,15 +87,21 @@ class AlarmListViewModel(
     private val reliabilityChecker: ReliabilityChecker = ReliabilityChecker { emptyList() },
 ) : ViewModel() {
 
-    // combine: a new state whenever the alarms change or a minute starts.
-    val uiState: StateFlow<AlarmListUiState> = combine(repository.alarms, ticks) { alarms, _ ->
+    // Kept in the ViewModel, so the selection survives screen rotation.
+    private val selection = MutableStateFlow<Set<Long>>(emptySet())
+
+    // combine: a new state whenever the alarms or the selection change, or a minute starts.
+    val uiState: StateFlow<AlarmListUiState> = combine(repository.alarms, ticks, selection) { alarms, _, selected ->
         val time = now()
+        val ids = alarms.map { it.id }.toSet()
         AlarmListUiState(
             alarms = alarms,
             isLoading = false,
             skipped = alarms.mapNotNull { alarm -> nextRingAfterSkip(alarm, time)?.let { alarm.id to it } }.toMap(),
             nextRings = alarms.mapNotNull { alarm -> nextTrigger(alarm, time)?.let { alarm.id to it } }.toMap(),
             now = time,
+            // An alarm deleted elsewhere (e.g. from its edit screen) drops out of the selection.
+            selected = selected intersect ids,
         )
     }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), AlarmListUiState())
@@ -123,6 +143,56 @@ class AlarmListViewModel(
         viewModelScope.launch {
             repository.get(id)?.let { repository.save(it.copy(skippedUntil = null)) }
         }
+    }
+
+    /** Long press: selects the alarm, which starts selection mode, or toggles it. */
+    fun toggleSelection(id: Long) {
+        selection.update { if (id in it) it - id else it + id }
+    }
+
+    fun selectAll() {
+        viewModelScope.launch {
+            selection.value = repository.alarms.first().map { it.id }.toSet()
+        }
+    }
+
+    /** Leaves selection mode (back arrow or the system Back). */
+    fun clearSelection() {
+        selection.value = emptySet()
+    }
+
+    private val _deleted = MutableStateFlow<DeletedAlarms?>(null)
+
+    /** The alarms just deleted from the list, offered back with "Undo" for a few seconds. */
+    val deleted: StateFlow<DeletedAlarms?> = _deleted.asStateFlow()
+
+    /** Deletes the selected alarms and leaves selection mode. Deleting cancels their system alarms. */
+    fun deleteSelected() {
+        val ids = selection.value
+        if (ids.isEmpty()) return
+        selection.value = emptySet()
+        viewModelScope.launch {
+            val alarms = ids.mapNotNull { repository.get(it) }
+            alarms.forEach { repository.delete(it.id) }
+            if (alarms.isNotEmpty()) _deleted.value = DeletedAlarms(alarms)
+        }
+    }
+
+    /**
+     * Brings back alarms deleted from the list, with the same settings. They are saved as new
+     * alarms (new ids); saving schedules them and their upcoming-alarm notifications again.
+     */
+    fun undoDelete(deleted: DeletedAlarms) {
+        _deleted.value = null
+        viewModelScope.launch {
+            deleted.alarms.forEach { repository.save(it.copy(id = NEW_ALARM_ID)) }
+        }
+    }
+
+    /** The "deleted" message was shown, or its time ran out: Undo is no longer offered. */
+    fun deletedShown(deleted: DeletedAlarms) {
+        // Only forget this deletion: a newer one may already be waiting.
+        _deleted.compareAndSet(deleted, null)
     }
 
     companion object {

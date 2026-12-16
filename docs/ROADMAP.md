@@ -37,6 +37,8 @@ not started yet (now planned from 0.3.0).
 - One-time alarms show their day (today, tomorrow or the date).
 - Vibration on or off per alarm, in the advanced options.
 - Friendlier empty list: app artwork and an invitation to create the first alarm.
+- Long press on an alarm starts selection mode: select several (or all) alarms and
+  delete them at once, with Undo for 5 seconds.
 - Home screen widgets (screenshots of the desired widgets needed first).
 
 ## 0.4.0 — More natural voices
@@ -50,5 +52,6 @@ not started yet (now planned from 0.3.0).
 
 - Optional "first event tomorrow" at the end of the briefing.
 - Configurable snooze length and "skip next" for repeating alarms.
+- "Duplicate" and "Skip the next ring" for an alarm, directly from the list.
 - Pick any audio file as the alarm sound (system file picker + persistable URI
   permission); the Samsung ringtone picker cannot add custom sounds.

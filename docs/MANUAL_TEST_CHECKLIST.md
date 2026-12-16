@@ -123,3 +123,14 @@ Legend: ✅ passed (date) · ⏳ to do · ➖ not possible on this device
 | Advanced options: Vibrate off → the alarm rings without vibrating; on by default | ⏳ |
 | Existing alarms are kept and still vibrate after updating (database 3 → 4) | ⏳ kept ✅ 2026-12-15 (MigrationTest on the phone); still vibrating to check |
 | Empty list: app artwork, invitation and "Create your first alarm" button | ✅ 2026-12-16 |
+
+### Selecting and deleting alarms
+
+| Check | Result |
+|---|---|
+| Long press on an alarm: short vibration, the alarm is selected, the bar shows ←, "1 selected", Select all and the bin; the + button is hidden | ⏳ |
+| While selecting, a tap selects or deselects instead of opening; switches cannot be touched | ⏳ |
+| Deselecting the last alarm, ← or the system Back leave selection mode | ⏳ |
+| Select all, then the bin: every alarm is deleted and "N alarms deleted" with Undo shows for about 5 seconds | ⏳ |
+| Undo brings the alarms back with the same settings, and they ring (and notify) as before | ⏳ |
+| TalkBack: rows offer "Select", and say "selected" while selecting | ⏳ |

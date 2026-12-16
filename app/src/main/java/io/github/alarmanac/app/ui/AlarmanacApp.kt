@@ -32,6 +32,7 @@ import io.github.alarmanac.app.ui.edit.AlarmEditScreen
 import io.github.alarmanac.app.ui.edit.AlarmEditViewModel
 import io.github.alarmanac.app.ui.list.AlarmListScreen
 import io.github.alarmanac.app.ui.list.AlarmListViewModel
+import io.github.alarmanac.app.ui.list.SelectionActions
 import io.github.alarmanac.app.ui.list.openSettingsFor
 import java.time.Instant
 import java.time.ZoneId
@@ -141,6 +142,7 @@ fun AlarmanacApp() {
         val uiState by listViewModel.uiState.collectAsStateWithLifecycle()
         val issues by listViewModel.issues.collectAsStateWithLifecycle()
         val ringNotice by listViewModel.ringNotice.collectAsStateWithLifecycle()
+        val deleted by listViewModel.deleted.collectAsStateWithLifecycle()
         LaunchedEffect(savedRingAt) {
             savedRingAt?.let { listViewModel.showRingNotice(Instant.ofEpochMilli(it).atZone(ZoneId.systemDefault())) }
             savedRingAt = null
@@ -166,6 +168,15 @@ fun AlarmanacApp() {
             onOpenInfo = { page = Page.INFO },
             ringNoticeAt = ringNotice,
             onRingNoticeShown = listViewModel::ringNoticeShown,
+            selection = SelectionActions(
+                onToggle = listViewModel::toggleSelection,
+                onSelectAll = listViewModel::selectAll,
+                onClear = listViewModel::clearSelection,
+                onDelete = listViewModel::deleteSelected,
+            ),
+            deleted = deleted,
+            onUndoDelete = listViewModel::undoDelete,
+            onDeletedShown = listViewModel::deletedShown,
         )
     } else {
         val editViewModel: AlarmEditViewModel = viewModel(

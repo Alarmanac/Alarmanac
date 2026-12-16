@@ -1,5 +1,7 @@
 package io.github.alarmanac.app.ui.list
 
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -29,12 +31,15 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -43,9 +48,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalAccessibilityManager
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -65,6 +74,7 @@ import io.github.alarmanac.app.ui.theme.AlarmanacTheme
 import java.time.DayOfWeek
 import java.time.ZonedDateTime
 import java.time.format.TextStyle
+import kotlinx.coroutines.withTimeoutOrNull
 
 /**
  * Main screen: the list of alarms. Stateless: data comes from [uiState],
@@ -86,8 +96,15 @@ fun AlarmListScreen(
     onOpenInfo: () -> Unit = {},
     ringNoticeAt: ZonedDateTime? = null,
     onRingNoticeShown: () -> Unit = {},
+    selection: SelectionActions = SelectionActions(),
+    deleted: DeletedAlarms? = null,
+    onUndoDelete: (DeletedAlarms) -> Unit = {},
+    onDeletedShown: (DeletedAlarms) -> Unit = {},
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
+    // System Back leaves selection mode instead of closing the app.
+    BackHandler(enabled = uiState.isSelecting, onBack = selection.onClear)
+    DeletedSnackbar(snackbarHostState, deleted, onUndoDelete, onDeletedShown)
     val noticeText = ringNoticeAt?.let {
         stringResource(R.string.alarm_rings_in, timeUntilText(timeUntil(ZonedDateTime.now(it.zone), it)))
     }
@@ -104,17 +121,23 @@ fun AlarmListScreen(
         modifier = modifier.fillMaxSize(),
         snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
-            TopAppBar(
-                title = { Text(stringResource(R.string.alarm_list_title)) },
-                actions = { OverflowMenu(onOpenOptions, onReportBug, onOpenInfo) },
-            )
+            if (uiState.isSelecting) {
+                SelectionTopBar(uiState.selected.size, selection)
+            } else {
+                TopAppBar(
+                    title = { Text(stringResource(R.string.alarm_list_title)) },
+                    actions = { OverflowMenu(onOpenOptions, onReportBug, onOpenInfo) },
+                )
+            }
         },
         floatingActionButton = {
-            FloatingActionButton(onClick = onAddAlarm) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_add),
-                    contentDescription = stringResource(R.string.action_add_alarm),
-                )
+            if (!uiState.isSelecting) {
+                FloatingActionButton(onClick = onAddAlarm) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_add),
+                        contentDescription = stringResource(R.string.action_add_alarm),
+                    )
+                }
             }
         },
     ) { innerPadding ->
@@ -126,9 +149,88 @@ fun AlarmListScreen(
                     modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp),
                 )
             }
-            AlarmListContent(uiState, innerPadding, onAddAlarm, onAlarmClick, onEnabledChange, onUndoSkip)
+            AlarmListContent(uiState, innerPadding, onAddAlarm, onAlarmClick, onEnabledChange, onUndoSkip, selection)
         }
     }
+}
+
+/** What the user can do in selection mode (started with a long press on an alarm). */
+data class SelectionActions(
+    /** Selects or deselects one alarm; the first one starts selection mode. */
+    val onToggle: (id: Long) -> Unit = {},
+    val onSelectAll: () -> Unit = {},
+    /** Leaves selection mode. */
+    val onClear: () -> Unit = {},
+    /** Deletes the selected alarms. */
+    val onDelete: () -> Unit = {},
+)
+
+/** How long "N alarms deleted" with Undo stays on screen, before accessibility adjustments. */
+private const val UNDO_DELETE_MILLIS = 5_000L
+
+/**
+ * "2 alarms deleted · Undo" at the bottom for 5 seconds. Snackbar durations are fixed
+ * (4 or 10 seconds), so the snackbar is shown without a limit and dismissed by a timer.
+ */
+@Composable
+private fun DeletedSnackbar(
+    hostState: SnackbarHostState,
+    deleted: DeletedAlarms?,
+    onUndo: (DeletedAlarms) -> Unit,
+    onShown: (DeletedAlarms) -> Unit,
+) {
+    val count = deleted?.alarms?.size ?: 0
+    val message = pluralStringResource(R.plurals.alarms_deleted, count, count)
+    val undoLabel = stringResource(R.string.action_undo)
+    // Users who need more time (an accessibility setting) get it, as with standard snackbars.
+    val timeoutMillis = LocalAccessibilityManager.current?.calculateRecommendedTimeoutMillis(
+        UNDO_DELETE_MILLIS, containsIcons = false, containsText = true, containsControls = true,
+    ) ?: UNDO_DELETE_MILLIS
+    LaunchedEffect(deleted) {
+        if (deleted == null) return@LaunchedEffect
+        // withTimeoutOrNull cancels showSnackbar after the timeout, which hides the snackbar.
+        val result = withTimeoutOrNull(timeoutMillis) {
+            hostState.showSnackbar(message, actionLabel = undoLabel, duration = SnackbarDuration.Indefinite)
+        }
+        if (result == SnackbarResult.ActionPerformed) onUndo(deleted) else onShown(deleted)
+    }
+}
+
+/** Replaces the title bar in selection mode: ← to leave, the count, Select all and Delete. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun SelectionTopBar(count: Int, selection: SelectionActions) {
+    TopAppBar(
+        title = { Text(pluralStringResource(R.plurals.alarms_selected, count, count)) },
+        navigationIcon = {
+            IconButton(onClick = selection.onClear) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_arrow_back),
+                    contentDescription = stringResource(R.string.action_close_selection),
+                )
+            }
+        },
+        actions = {
+            IconButton(onClick = selection.onSelectAll) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_select_all),
+                    contentDescription = stringResource(R.string.action_select_all),
+                )
+            }
+            IconButton(onClick = selection.onDelete) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_delete),
+                    contentDescription = stringResource(R.string.action_delete),
+                )
+            }
+        },
+        colors = TopAppBarDefaults.topAppBarColors(
+            containerColor = MaterialTheme.colorScheme.secondaryContainer,
+            titleContentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+            navigationIconContentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+            actionIconContentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+        ),
+    )
 }
 
 /** The ⋮ button and its menu: Options, Report a bug, Info. */
@@ -170,6 +272,7 @@ private fun ColumnScope.AlarmListContent(
     onAlarmClick: (id: Long) -> Unit,
     onEnabledChange: (id: Long, enabled: Boolean) -> Unit,
     onUndoSkip: (id: Long) -> Unit,
+    selection: SelectionActions,
 ) {
     when {
         uiState.isLoading -> Unit // Loading is near-instant; avoid flashing the empty state.
@@ -201,7 +304,13 @@ private fun ColumnScope.AlarmListContent(
                     alarm = alarm,
                     oneTimeDay = uiState.oneTimeDays[alarm.id],
                     skippedNext = uiState.skipped[alarm.id],
-                    onClick = { onAlarmClick(alarm.id) },
+                    selecting = uiState.isSelecting,
+                    selected = alarm.id in uiState.selected,
+                    // In selection mode a tap selects or deselects instead of opening the alarm.
+                    onClick = {
+                        if (uiState.isSelecting) selection.onToggle(alarm.id) else onAlarmClick(alarm.id)
+                    },
+                    onLongClick = { selection.onToggle(alarm.id) },
                     onEnabledChange = { onEnabledChange(alarm.id, it) },
                     onUndoSkip = { onUndoSkip(alarm.id) },
                 )
@@ -239,23 +348,51 @@ private fun AlarmRow(
     alarm: Alarm,
     oneTimeDay: RingDay?,
     skippedNext: ZonedDateTime?,
+    selecting: Boolean,
+    selected: Boolean,
     onClick: () -> Unit,
+    onLongClick: () -> Unit,
     onEnabledChange: (Boolean) -> Unit,
     onUndoSkip: () -> Unit,
 ) {
     val time = formatTime(alarm.hour, alarm.minute)
-    val contentColor = if (alarm.enabled) {
-        MaterialTheme.colorScheme.onSurface
-    } else {
-        MaterialTheme.colorScheme.onSurfaceVariant
+    val contentColor = when {
+        selected -> MaterialTheme.colorScheme.onSecondaryContainer
+        alarm.enabled -> MaterialTheme.colorScheme.onSurface
+        else -> MaterialTheme.colorScheme.onSurfaceVariant
     }
     val switchDescription = stringResource(R.string.alarm_enabled_switch, time)
+    val selectLabel = stringResource(R.string.action_select)
+    val shape = CardDefaults.shape
 
-    Card(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            // clip: the touch ripple follows the card's rounded corners.
+            .clip(shape)
+            // combinedClickable: tap and long press; a long press also gives haptic feedback.
+            .combinedClickable(onLongClickLabel = selectLabel, onLongClick = onLongClick, onClick = onClick)
+            // TalkBack says "selected" or "not selected" while selecting.
+            .semantics { if (selecting) this.selected = selected },
+        shape = shape,
+        colors = if (selected) {
+            CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)
+        } else {
+            CardDefaults.cardColors()
+        },
+    ) {
         Row(
             modifier = Modifier.padding(horizontal = 20.dp, vertical = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            if (selected) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_check_circle),
+                    contentDescription = null, // The row's "selected" state is announced instead.
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.padding(end = 16.dp),
+                )
+            }
             Column(modifier = Modifier.weight(1f)) {
                 Text(text = time, style = MaterialTheme.typography.displaySmall, color = contentColor)
                 // IntrinsicSize.Min: the row is as tall as its text lines, so the icon
@@ -291,7 +428,10 @@ private fun AlarmRow(
             }
             Switch(
                 checked = alarm.enabled,
-                onCheckedChange = onEnabledChange,
+                // Locked while selecting, so that a tap meant for the row cannot turn an alarm off.
+                // null (instead of enabled = false) keeps the normal colors: a disabled switch
+                // looks off even when the alarm is on.
+                onCheckedChange = if (selecting) null else onEnabledChange,
                 modifier = Modifier.semantics { contentDescription = switchDescription },
             )
         }

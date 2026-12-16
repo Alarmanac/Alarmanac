@@ -1,0 +1,51 @@
+# Long press starts selection mode; the bin deletes the selected alarms, and Undo
+# brings them back. Only the alarms this flow creates are selected and deleted.
+appId: io.github.alarmanac.app
+name: Select alarms, delete them and undo
+onFlowStart:
+  - runFlow: common/delete_test_alarms.yaml
+onFlowComplete:
+  - pressKey: Back
+  - runFlow: common/delete_test_alarms.yaml
+---
+- launchApp:
+    stopApp: false
+- runFlow:
+    file: common/create_alarm.yaml
+    env:
+      REPEAT: "false"
+      LABEL: "Maestro test sel A"
+- runFlow:
+    file: common/create_alarm.yaml
+    env:
+      REPEAT: "false"
+      LABEL: "Maestro test sel B"
+- longPressOn: "Maestro test sel A"
+- assertVisible: "1 selezionata"
+# The add button is hidden while selecting.
+- assertNotVisible: "Aggiungi sveglia"
+# In selection mode a tap selects instead of opening the alarm.
+- tapOn: "Maestro test sel B"
+- assertVisible: "2 selezionate"
+- assertNotVisible: "Modifica sveglia"
+- tapOn: "Elimina"
+- assertVisible: "2 sveglie eliminate"
+- assertNotVisible: "Maestro test sel A"
+- tapOn: "Annulla"
+- assertVisible: "Maestro test sel A"
+- assertVisible: "Maestro test sel B"
+# Without Undo the message goes away by itself after about 5 seconds.
+- longPressOn: "Maestro test sel A"
+- tapOn: "Elimina"
+- assertVisible: "1 sveglia eliminata"
+- extendedWaitUntil:
+    notVisible: "1 sveglia eliminata"
+    timeout: 8000
+- assertNotVisible: "Maestro test sel A"
+- assertVisible: "Maestro test sel B"
+# System Back leaves selection mode.
+- longPressOn: "Maestro test sel B"
+- assertVisible: "1 selezionata"
+- pressKey: Back
+- assertNotVisible: "1 selezionata"
+- assertVisible: "Aggiungi sveglia"

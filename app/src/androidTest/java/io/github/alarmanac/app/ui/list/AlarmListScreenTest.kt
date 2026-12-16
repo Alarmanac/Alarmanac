@@ -1,20 +1,29 @@
 package io.github.alarmanac.app.ui.list
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTouchInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import io.github.alarmanac.app.R
 import io.github.alarmanac.app.data.Alarm
 import io.github.alarmanac.app.ui.theme.AlarmanacTheme
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -113,6 +122,87 @@ class AlarmListScreenTest {
         )
         switch.assertIsOff().performClick()
         assertEquals(5L to true, toggled)
+    }
+
+    @Test
+    fun longPress_startsSelection_withItsBar_lockedSwitches_andNoAddButton() {
+        var selected by mutableStateOf(emptySet<Long>())
+        var opened: Long? = null
+        var selectAllClicks = 0
+        var deleteClicks = 0
+        composeRule.setContent {
+            AlarmanacTheme {
+                AlarmListScreen(
+                    uiState = AlarmListUiState(
+                        isLoading = false,
+                        alarms = listOf(
+                            Alarm(id = 1, hour = 7, minute = 0, label = "First"),
+                            Alarm(id = 2, hour = 8, minute = 0, label = "Second"),
+                        ),
+                        selected = selected,
+                    ),
+                    onAddAlarm = {},
+                    onAlarmClick = { opened = it },
+                    onEnabledChange = { _, _ -> },
+                    selection = SelectionActions(
+                        onToggle = { id -> selected = if (id in selected) selected - id else selected + id },
+                        onSelectAll = { selectAllClicks++ },
+                        onClear = { selected = emptySet() },
+                        onDelete = { deleteClicks++ },
+                    ),
+                )
+            }
+        }
+        val resources = context.resources
+
+        composeRule.onAllNodes(isToggleable()).assertCountEquals(2)
+        composeRule.onNodeWithText("First").performTouchInput { longClick() }
+        assertEquals(setOf(1L), selected)
+        composeRule.onNodeWithText(resources.getQuantityString(R.plurals.alarms_selected, 1, 1)).assertIsDisplayed()
+        composeRule.onNodeWithContentDescription(context.getString(R.string.action_add_alarm)).assertDoesNotExist()
+        // Switches are locked: no on/off control is left on screen.
+        composeRule.onAllNodes(isToggleable()).assertCountEquals(0)
+
+        // A tap now selects instead of opening the alarm.
+        composeRule.onNodeWithText("Second").performClick()
+        assertEquals(setOf(1L, 2L), selected)
+        assertNull(opened)
+        composeRule.onNodeWithText(resources.getQuantityString(R.plurals.alarms_selected, 2, 2)).assertIsDisplayed()
+
+        composeRule.onNodeWithContentDescription(context.getString(R.string.action_select_all)).performClick()
+        composeRule.onNodeWithContentDescription(context.getString(R.string.action_delete)).performClick()
+        assertEquals(1, selectAllClicks)
+        assertEquals(1, deleteClicks)
+
+        composeRule.onNodeWithContentDescription(context.getString(R.string.action_close_selection)).performClick()
+        assertTrue(selected.isEmpty())
+        composeRule.onNodeWithContentDescription(context.getString(R.string.action_add_alarm)).assertIsDisplayed()
+        composeRule.onNodeWithText("First").performClick()
+        assertEquals(1L, opened)
+    }
+
+    @Test
+    fun deletedAlarms_showUndo_whichReportsTheDeletion() {
+        val deleted = DeletedAlarms(listOf(Alarm(id = 1, hour = 7, minute = 0), Alarm(id = 2, hour = 8, minute = 0)))
+        var undone: DeletedAlarms? = null
+        composeRule.setContent {
+            AlarmanacTheme {
+                AlarmListScreen(
+                    uiState = AlarmListUiState(isLoading = false),
+                    onAddAlarm = {},
+                    onAlarmClick = {},
+                    onEnabledChange = { _, _ -> },
+                    deleted = deleted,
+                    onUndoDelete = { undone = it },
+                )
+            }
+        }
+
+        composeRule.onNodeWithText(context.resources.getQuantityString(R.plurals.alarms_deleted, 2, 2))
+            .assertIsDisplayed()
+        composeRule.onNodeWithText(context.getString(R.string.action_undo)).performClick()
+        composeRule.waitForIdle()
+        assertSame(deleted, undone)
     }
 
     @Test

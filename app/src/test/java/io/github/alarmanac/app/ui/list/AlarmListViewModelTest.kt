@@ -13,6 +13,7 @@ import java.time.ZoneId
 import java.time.ZonedDateTime
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -39,6 +40,93 @@ class AlarmListViewModelTest {
 
         val state = viewModel.uiState.first { !it.isLoading }
         assertEquals(listOf(alarm), state.alarms)
+    }
+
+    @Test
+    fun longPress_startsSelection_andTogglingTheLastOneOff_endsIt() = runTest {
+        val viewModel = AlarmListViewModel(
+            FakeAlarmRepository(listOf(Alarm(id = 1, hour = 7, minute = 0), Alarm(id = 2, hour = 8, minute = 0))),
+            ticks = flowOf(Unit),
+        )
+        backgroundScope.launch { viewModel.uiState.collect {} }
+
+        viewModel.toggleSelection(1)
+        viewModel.toggleSelection(2)
+        assertEquals(setOf(1L, 2L), viewModel.uiState.first { it.selected.size == 2 }.selected)
+
+        viewModel.toggleSelection(1)
+        viewModel.toggleSelection(2)
+        assertFalse(viewModel.uiState.first { it.selected.isEmpty() && !it.isLoading }.isSelecting)
+    }
+
+    @Test
+    fun selectAll_selectsEveryAlarm_andClearSelectionLeaves() = runTest {
+        val viewModel = AlarmListViewModel(
+            FakeAlarmRepository(listOf(Alarm(id = 1, hour = 7, minute = 0), Alarm(id = 2, hour = 8, minute = 0))),
+            ticks = flowOf(Unit),
+        )
+        backgroundScope.launch { viewModel.uiState.collect {} }
+
+        viewModel.toggleSelection(1)
+        viewModel.selectAll()
+        assertEquals(setOf(1L, 2L), viewModel.uiState.first { it.selected.size == 2 }.selected)
+
+        viewModel.clearSelection()
+        assertFalse(viewModel.uiState.first { it.selected.isEmpty() && !it.isLoading }.isSelecting)
+    }
+
+    @Test
+    fun deleteSelected_deletesOnlyThem_andOffersUndo() = runTest {
+        val kept = Alarm(id = 3, hour = 9, minute = 0)
+        val repository = FakeAlarmRepository(
+            listOf(Alarm(id = 1, hour = 7, minute = 0), Alarm(id = 2, hour = 8, minute = 0), kept),
+        )
+        val viewModel = AlarmListViewModel(repository, ticks = flowOf(Unit))
+
+        viewModel.toggleSelection(1)
+        viewModel.toggleSelection(2)
+        viewModel.deleteSelected()
+
+        assertEquals(listOf(kept), repository.alarms.value)
+        assertEquals(setOf(1L, 2L), viewModel.deleted.value!!.alarms.map { it.id }.toSet())
+        assertTrue(viewModel.uiState.first { !it.isLoading }.selected.isEmpty())
+    }
+
+    @Test
+    fun undoDelete_bringsBackTheSameSettings() = runTest {
+        val gym = Alarm(
+            id = 1, hour = 6, minute = 45, repeatDays = setOf(MONDAY, THURSDAY), label = "Gym",
+            readBriefing = true, ringtoneUri = "content://sound/1", volumeRampSeconds = 60, vibrate = false,
+        )
+        val repository = FakeAlarmRepository(listOf(gym))
+        val viewModel = AlarmListViewModel(repository, ticks = flowOf(Unit))
+        viewModel.toggleSelection(1)
+        viewModel.deleteSelected()
+        assertTrue(repository.alarms.value.isEmpty())
+
+        viewModel.undoDelete(viewModel.deleted.value!!)
+
+        // Saved again as a new alarm (saving schedules it): only the id may differ.
+        val restored = repository.alarms.value.single()
+        assertEquals(gym, restored.copy(id = gym.id))
+        assertNull(viewModel.deleted.value)
+    }
+
+    @Test
+    fun deletedShown_forgetsOnlyThatDeletion() = runTest {
+        val repository = FakeAlarmRepository(listOf(Alarm(id = 1, hour = 7, minute = 0), Alarm(id = 2, hour = 8, minute = 0)))
+        val viewModel = AlarmListViewModel(repository, ticks = flowOf(Unit))
+        viewModel.toggleSelection(1)
+        viewModel.deleteSelected()
+        val first = viewModel.deleted.value!!
+        viewModel.toggleSelection(2)
+        viewModel.deleteSelected()
+        val second = viewModel.deleted.value!!
+
+        viewModel.deletedShown(first)
+        assertEquals(second, viewModel.deleted.value)
+        viewModel.deletedShown(second)
+        assertNull(viewModel.deleted.value)
     }
 
     @Test
