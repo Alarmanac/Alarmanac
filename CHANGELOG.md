@@ -32,6 +32,11 @@ project uses [Semantic Versioning](https://semver.org/).
 - The briefing preview shows one event per line.
 - The empty alarm list shows the app artwork and a "Create your first alarm" button.
 
+### Fixed
+
+- After an app update, the notifications before the next alarms come back the first
+  time the app starts (some phones did not let the app reschedule them during the update).
+
 ## [0.2.0] - 2026-12-14
 
 ### Added

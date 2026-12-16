@@ -1,12 +1,16 @@
 package io.github.alarmanac.app
 
 import android.app.Application
+import android.util.Log
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.preferencesDataStoreFile
 import io.github.alarmanac.app.alarm.AlarmNotifications
 import io.github.alarmanac.app.alarm.AlarmScheduler
+import io.github.alarmanac.app.alarm.FileLastVersionStore
 import io.github.alarmanac.app.alarm.SystemExactAlarmClock
 import io.github.alarmanac.app.alarm.SystemUpcomingNotices
+import io.github.alarmanac.app.alarm.rescheduleAfterUpdate
+import io.github.alarmanac.app.alarm.rescheduleAll
 import io.github.alarmanac.app.calendar.BriefingSource
 import io.github.alarmanac.app.calendar.CalendarBriefingSource
 import io.github.alarmanac.app.calendar.CalendarReader
@@ -16,7 +20,11 @@ import io.github.alarmanac.app.data.AppDatabase
 import io.github.alarmanac.app.data.DataStoreSettingsRepository
 import io.github.alarmanac.app.data.RoomAlarmRepository
 import io.github.alarmanac.app.data.SettingsRepository
+import java.io.File
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 
 /**
  * Holds the app-wide singletons (simple manual dependency injection): screens, the
@@ -60,5 +68,25 @@ class AlarmanacApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         AlarmNotifications.createChannels(this)
+        // First start after an update: schedule everything again, which also brings back
+        // the upcoming-alarm notifications the update removed (see rescheduleAfterUpdate).
+        // Off the main thread: it reads the database.
+        CoroutineScope(Dispatchers.IO).launch {
+            try {
+                val ran = rescheduleAfterUpdate(
+                    currentVersion = BuildConfig.VERSION_CODE.toLong(),
+                    store = FileLastVersionStore(File(noBackupFilesDir, LAST_VERSION_FILE)),
+                ) { rescheduleAll(alarmRepository, alarmScheduler) }
+                if (ran) Log.i(TAG, "Alarms rescheduled for version ${BuildConfig.VERSION_CODE}")
+            } catch (e: Exception) {
+                // Not fatal: the next start tries again.
+                Log.w(TAG, "Rescheduling after an update failed", e)
+            }
+        }
+    }
+
+    private companion object {
+        const val TAG = "Alarmanac"
+        const val LAST_VERSION_FILE = "last_rescheduled_version"
     }
 }
