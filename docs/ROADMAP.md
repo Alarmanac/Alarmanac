@@ -28,12 +28,13 @@ not started yet (now planned from 0.3.0).
 
 ## 0.3.0 — Look and feel
 
-Released 2026-12-16. The alarm detail redesign and the widgets moved to 0.4.0; the
-Google Play closed test starts from this version.
+Released 2026-12-16 (0.3.1 the same day: release build fix). The widgets moved to
+0.4.0; the Google Play closed test starts from this version.
 
 - Custom color per alarm ("Change color" in the advanced options).
 - "Alarm in 1 hour" notification with a button to skip that ring.
-- Repeat days as one row of round toggles; briefing preview with one event per line.
+- Alarm detail: repeat days as one row of round toggles; briefing preview with one
+  event per line.
 - "Rings in X h Y min" message after saving or turning on an alarm.
 - Next alarm with a countdown at the top of the list.
 - One-time alarms show their day (today, tomorrow or the date).
@@ -42,9 +43,12 @@ Google Play closed test starts from this version.
 - Long press on an alarm starts selection mode: select several (or all) alarms and
   delete them at once, with Undo for 5 seconds.
 
-## 0.4.0 — Alarm detail, widgets and more natural voices
+## 0.4.0 — More languages, widgets and more natural voices
 
-- Redesigned alarm detail screen (design to be discussed first).
+- App in Spanish, French, German and Portuguese (one `values-pt` for Brazil and
+  Portugal): app texts, spoken briefing (check the spoken sentences in each
+  language), Play store listing and privacy policy. Each language reviewed by a
+  native speaker if possible (for example a tester).
 - Home screen widgets (screenshots of the desired widgets needed first).
 
 - Option to choose the TTS engine installed on the phone.
