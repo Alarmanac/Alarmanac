@@ -22,7 +22,7 @@ review is all the payment I need. 🙂
 
 *Alarmanac is an independent project and is not affiliated with or endorsed by Google.*
 
-> **Status:** version 0.3.0. What comes next is in
+> **Status:** version 0.3.1. What comes next is in
 > [docs/ROADMAP.md](docs/ROADMAP.md). Not yet published on a store.
 
 ## Features
@@ -60,7 +60,7 @@ Working now:
   GitHub issue form in the browser.
 - English and Italian.
 
-## Known limitations (0.3.0)
+## Known limitations (0.3.1)
 
 - If Alarmanac's notifications are blocked, the alarm still sounds but the ring
   screen cannot open by itself: open the app to reach Dismiss and Snooze.

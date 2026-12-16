@@ -6,6 +6,13 @@ project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-16
+
+### Fixed
+
+- The optimized release build closed right after starting; it had not been
+  published yet. The whole app is now optimized the same way.
+
 ## [0.3.0] - 2026-12-16
 
 ### Added
