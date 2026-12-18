@@ -191,6 +191,14 @@
     <string name="bug_report_title">Report a bug</string>
     <string name="bug_report_text">This opens the Alarmanac page on GitHub in your browser, where you can describe the problem. You need a free GitHub account. The form is filled in with the app version, Android version, phone model and app language; nothing else is sent, and nothing is sent until you submit the form.</string>
     <string name="bug_report_continue">Open GitHub</string>
+    <!-- Offered at the start after the app closed because of an error -->
+    <string name="crash_report_title">Alarmanac closed unexpectedly</string>
+    <string name="crash_report_text">Would you like to send a report? It helps fix the problem. It holds the app and Android version, the phone model and the technical details of the error; nothing from your calendar or your alarms. You can read and change it before sending.</string>
+    <string name="crash_report_show_details">Show details</string>
+    <string name="crash_report_hide_details">Hide details</string>
+    <string name="crash_report_email">Email</string>
+    <string name="crash_report_github">GitHub</string>
+    <string name="crash_report_no_thanks">No thanks</string>
     <string name="no_browser">No browser found to open the page.</string>
     <string name="no_mail_app">No mail app found. You can write to %1$s.</string>
 

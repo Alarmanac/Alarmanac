@@ -18,6 +18,11 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.ui.res.stringResource
 import io.github.alarmanac.app.BuildConfig
 import io.github.alarmanac.app.R
+import io.github.alarmanac.app.crash.CrashReport
+import io.github.alarmanac.app.crash.CrashReportStore
+import io.github.alarmanac.app.crash.sendCrashReportByEmail
+import io.github.alarmanac.app.crash.sendCrashReportOnGitHub
+import io.github.alarmanac.app.crash.toText
 import io.github.alarmanac.app.data.NEW_ALARM_ID
 import io.github.alarmanac.app.ui.info.ChangelogScreen
 import io.github.alarmanac.app.ui.info.InfoScreen
@@ -37,6 +42,8 @@ import io.github.alarmanac.app.ui.list.SelectionActions
 import io.github.alarmanac.app.ui.list.openSettingsFor
 import java.time.Instant
 import java.time.ZoneId
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 private enum class Page { LIST, OPTIONS, CALENDARS, INFO, CHANGELOG }
 
@@ -84,6 +91,27 @@ fun AlarmanacApp() {
     var page by rememberSaveable { mutableStateOf(Page.LIST) }
     var showBugReportDialog by rememberSaveable { mutableStateOf(false) }
     val context = LocalContext.current
+
+    // A report saved when the app last closed because of an error (see CrashRecorder).
+    val crashStore = remember { CrashReportStore.forApp(context) }
+    var crashReport by remember { mutableStateOf<CrashReport?>(null) }
+    LaunchedEffect(crashStore) { crashReport = withContext(Dispatchers.IO) { crashStore.readFresh() } }
+    crashReport?.let { report ->
+        fun done() {
+            crashStore.delete()
+            crashReport = null
+        }
+        CrashReportDialog(
+            reportText = report.toText(),
+            // Without a mail app the report stays, so it can still go to GitHub.
+            onEmail = { if (sendCrashReportByEmail(context, report)) done() },
+            onGitHub = {
+                sendCrashReportOnGitHub(context, report)
+                done()
+            },
+            onNoThanks = { done() },
+        )
+    }
 
     if (showBugReportDialog) {
         BugReportDialog(

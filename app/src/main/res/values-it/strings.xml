@@ -191,6 +191,14 @@
     <string name="bug_report_title">Segnala un bug</string>
     <string name="bug_report_text">Si apre nel browser la pagina di Alarmanac su GitHub, dove puoi descrivere il problema. Serve un account GitHub gratuito. Il modulo viene compilato con la versione dell\'app, la versione di Android, il modello del telefono e la lingua dell\'app; nient\'altro viene inviato, e niente viene inviato finché non invii il modulo.</string>
     <string name="bug_report_continue">Apri GitHub</string>
+    <!-- Offered at the start after the app closed because of an error -->
+    <string name="crash_report_title">Alarmanac si è chiusa in modo imprevisto</string>
+    <string name="crash_report_text">Vuoi inviare una segnalazione? Aiuta a correggere il problema. Contiene la versione dell\'app e di Android, il modello del telefono e i dettagli tecnici dell\'errore; niente del tuo calendario o delle tue sveglie. Puoi leggerla e modificarla prima di inviarla.</string>
+    <string name="crash_report_show_details">Mostra dettagli</string>
+    <string name="crash_report_hide_details">Nascondi dettagli</string>
+    <string name="crash_report_email">Email</string>
+    <string name="crash_report_github">GitHub</string>
+    <string name="crash_report_no_thanks">No grazie</string>
     <string name="no_browser">Nessun browser trovato per aprire la pagina.</string>
     <string name="no_mail_app">Nessuna app di posta trovata. Puoi scrivere a %1$s.</string>
 

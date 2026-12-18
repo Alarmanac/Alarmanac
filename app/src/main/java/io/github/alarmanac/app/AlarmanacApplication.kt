@@ -15,6 +15,7 @@ import io.github.alarmanac.app.calendar.BriefingSource
 import io.github.alarmanac.app.calendar.CalendarBriefingSource
 import io.github.alarmanac.app.calendar.CalendarReader
 import io.github.alarmanac.app.calendar.ContentResolverCalendarReader
+import io.github.alarmanac.app.crash.CrashRecorder
 import io.github.alarmanac.app.data.AlarmRepository
 import io.github.alarmanac.app.data.AppDatabase
 import io.github.alarmanac.app.data.DataStoreSettingsRepository
@@ -67,6 +68,8 @@ class AlarmanacApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        // First, so that a crash anywhere later is saved for the report offered at the next start.
+        CrashRecorder.install(this)
         AlarmNotifications.createChannels(this)
         // First start after an update: schedule everything again, which also brings back
         // the upcoming-alarm notifications the update removed (see rescheduleAfterUpdate).

@@ -40,11 +40,14 @@ fun currentBugReportInfo(context: Context) = BugReportInfo(
 /**
  * The GitHub "new issue" page with the bug report form (.github/ISSUE_TEMPLATE/bug_report.yml)
  * and its technical fields filled in. GitHub fills a form field from the query
- * parameter named after the field's `id`.
+ * parameter named after the field's `id`. [whatHappened] and [steps] fill the two
+ * text areas when given (used by the crash report).
  */
-fun bugReportUrl(info: BugReportInfo): String {
-    val params = listOf(
+fun bugReportUrl(info: BugReportInfo, whatHappened: String? = null, steps: String? = null): String {
+    val params = listOfNotNull(
         "template" to "bug_report.yml",
+        whatHappened?.let { "what-happened" to it },
+        steps?.let { "steps" to it },
         "app-version" to info.appVersion,
         "android-version" to info.androidVersion,
         "device" to info.device,
