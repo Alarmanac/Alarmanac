@@ -192,6 +192,7 @@
     <string name="bug_report_text">This opens the Alarmanac page on GitHub in your browser, where you can describe the problem. You need a free GitHub account. The form is filled in with the app version, Android version, phone model and app language; nothing else is sent, and nothing is sent until you submit the form.</string>
     <string name="bug_report_continue">Open GitHub</string>
     <string name="no_browser">No browser found to open the page.</string>
+    <string name="no_mail_app">No mail app found. You can write to %1$s.</string>
 
     <!-- Info screen -->
     <string name="info_title">Info</string>
@@ -200,4 +201,5 @@
     <string name="info_description">Open-source alarm clock that can read today\'s calendar events aloud. Free software under the GNU GPL v3.</string>
     <string name="info_whats_new">What\'s new</string>
     <string name="info_source_code">Source code on GitHub</string>
+    <string name="info_contact">Email %1$s</string>
 </resources>

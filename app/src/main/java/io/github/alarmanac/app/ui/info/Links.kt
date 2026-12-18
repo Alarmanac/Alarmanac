@@ -13,6 +13,9 @@ import java.net.URLEncoder
 /** Web pages the app links to. They open in the browser: the app has no INTERNET permission. */
 object Links {
     const val REPOSITORY = "https://github.com/Alarmanac/Alarmanac"
+
+    /** Public contact address of the project (also in PRIVACY.md and on the store listing). */
+    const val EMAIL = "alarmanac@gmail.com"
 }
 
 /**
@@ -57,5 +60,21 @@ fun openInBrowser(context: Context, url: String) {
         context.startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
     } catch (_: ActivityNotFoundException) {
         Toast.makeText(context, R.string.no_browser, Toast.LENGTH_LONG).show()
+    }
+}
+
+/** A `mailto:` link to [Links.EMAIL] with the app name and [appVersion] as the subject. */
+fun contactEmailUri(appVersion: String): String =
+    "mailto:${Links.EMAIL}?subject=" + URLEncoder.encode("Alarmanac $appVersion", "UTF-8").replace("+", "%20")
+
+/**
+ * Opens the mail app on a new message to the project. A mail link needs no INTERNET
+ * permission: the mail app sends it. Shows a short message if there is no mail app.
+ */
+fun openContactEmail(context: Context, appVersion: String) {
+    try {
+        context.startActivity(Intent(Intent.ACTION_SENDTO, contactEmailUri(appVersion).toUri()))
+    } catch (_: ActivityNotFoundException) {
+        Toast.makeText(context, context.getString(R.string.no_mail_app, Links.EMAIL), Toast.LENGTH_LONG).show()
     }
 }

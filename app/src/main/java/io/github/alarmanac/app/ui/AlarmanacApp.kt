@@ -24,6 +24,7 @@ import io.github.alarmanac.app.ui.info.InfoScreen
 import io.github.alarmanac.app.ui.info.Links
 import io.github.alarmanac.app.ui.info.bugReportUrl
 import io.github.alarmanac.app.ui.info.currentBugReportInfo
+import io.github.alarmanac.app.ui.info.openContactEmail
 import io.github.alarmanac.app.ui.info.openInBrowser
 import io.github.alarmanac.app.ui.options.CalendarsScreen
 import io.github.alarmanac.app.ui.options.OptionsScreen
@@ -133,6 +134,7 @@ fun AlarmanacApp() {
             versionName = BuildConfig.VERSION_NAME,
             onWhatsNew = { page = Page.CHANGELOG },
             onOpenRepository = { openInBrowser(context, Links.REPOSITORY) },
+            onContact = { openContactEmail(context, BuildConfig.VERSION_NAME) },
             onBack = { page = Page.LIST },
         )
     } else if (id == null && page == Page.CHANGELOG) {

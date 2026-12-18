@@ -1,6 +1,6 @@
 # Informativa sulla privacy di Alarmanac
 
-Ultimo aggiornamento: 14/12/2026 (versione 0.2.0). Il testo di riferimento è quello
+Ultimo aggiornamento: 18/12/2026 (aggiunto l'indirizzo email). Il testo di riferimento è quello
 inglese in [PRIVACY.md](PRIVACY.md); questa è la traduzione italiana.
 
 ## In breve
@@ -50,4 +50,5 @@ nelle novità dell'app.
 
 ## Contatti
 
-Apri una segnalazione su <https://github.com/Alarmanac/Alarmanac/issues>.
+Scrivi a <alarmanac@gmail.com> oppure apri una segnalazione su
+<https://github.com/Alarmanac/Alarmanac/issues>.

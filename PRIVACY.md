@@ -1,6 +1,6 @@
 # Alarmanac privacy policy
 
-Last updated: 2026-12-14 (version 0.2.0). An Italian translation is in
+Last updated: 2026-12-18 (contact email added). An Italian translation is in
 [PRIVACY_it.md](PRIVACY_it.md).
 
 ## Summary
@@ -49,4 +49,5 @@ changelog.
 
 ## Contact
 
-Open an issue at <https://github.com/Alarmanac/Alarmanac/issues>.
+Write to <alarmanac@gmail.com> or open an issue at
+<https://github.com/Alarmanac/Alarmanac/issues>.

@@ -26,6 +26,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -63,13 +64,14 @@ import io.github.alarmanac.app.ui.theme.AlarmanacTheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-/** Info: logo, name, version, "What's new" and the link to the source code. */
+/** Info: logo, name, version, "What's new", the link to the source code and the contact email. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun InfoScreen(
     versionName: String,
     onWhatsNew: () -> Unit,
     onOpenRepository: () -> Unit,
+    onContact: () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -109,6 +111,9 @@ fun InfoScreen(
             }
             OutlinedButton(onClick = onOpenRepository, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.info_source_code))
+            }
+            TextButton(onClick = onContact, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.info_contact, Links.EMAIL))
             }
         }
     }
@@ -289,6 +294,6 @@ private const val CHANGELOG_ASSET = "CHANGELOG.md"
 @Composable
 private fun InfoScreenPreview() {
     AlarmanacTheme {
-        InfoScreen(versionName = "1.0", onWhatsNew = {}, onOpenRepository = {}, onBack = {})
+        InfoScreen(versionName = "1.0", onWhatsNew = {}, onOpenRepository = {}, onContact = {}, onBack = {})
     }
 }

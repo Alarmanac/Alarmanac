@@ -192,6 +192,7 @@
     <string name="bug_report_text">Si apre nel browser la pagina di Alarmanac su GitHub, dove puoi descrivere il problema. Serve un account GitHub gratuito. Il modulo viene compilato con la versione dell\'app, la versione di Android, il modello del telefono e la lingua dell\'app; nient\'altro viene inviato, e niente viene inviato finché non invii il modulo.</string>
     <string name="bug_report_continue">Apri GitHub</string>
     <string name="no_browser">Nessun browser trovato per aprire la pagina.</string>
+    <string name="no_mail_app">Nessuna app di posta trovata. Puoi scrivere a %1$s.</string>
 
     <!-- Schermata Info -->
     <string name="info_title">Info</string>
@@ -199,5 +200,6 @@
     <string name="info_description">Sveglia open source che può leggere ad alta voce gli impegni di oggi del calendario. Software libero con licenza GNU GPL v3.</string>
     <string name="info_whats_new">Novità</string>
     <string name="info_source_code">Codice sorgente su GitHub</string>
+    <string name="info_contact">Scrivi a %1$s</string>
     <string name="briefing_preview_no_access">L\'accesso al calendario è disattivato.</string>
 </resources>
