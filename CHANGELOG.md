@@ -10,6 +10,10 @@ project uses [Semantic Versioning](https://semver.org/).
 
 - Info: a button to email the project (alarmanac@gmail.com); the privacy policy
   lists the same address.
+- After the app closes because of an error, the next start offers to send a report
+  by email or on GitHub, or to drop it. Nothing is sent automatically; the report
+  holds the app and Android version, the phone model and the error details, never
+  calendar data or alarm labels.
 
 ## [0.3.1] - 2026-12-16
 

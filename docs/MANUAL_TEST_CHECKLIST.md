@@ -148,3 +148,18 @@ Legend: ✅ passed (date) · ⏳ to do · ➖ not possible on this device
 | Light and dark theme: every color is readable in both | ⏳ |
 | TalkBack reads the color names and which one is selected | ⏳ |
 | Existing alarms are kept, without a color, after updating (database 4 → 5) | ⏳ |
+
+### Crash report (0.3.2)
+
+Debug build: `adb shell am start -n io.github.alarmanac.app/.MainActivity --ez crash_test true`
+makes the app crash on purpose.
+
+| Check | Result |
+|---|---|
+| After the test crash, `no_backup/crash_report.txt` holds time, versions, device, language and the stack trace | ✅ 2026-12-18 |
+| Next start: the dialog appears; "Show details" shows the report text | ✅ 2026-12-18 |
+| Email: the mail app opens to alarmanac@gmail.com with subject and text; the report is deleted | ✅ 2026-12-18 |
+| GitHub: the bug report form opens filled in; the report is deleted | ✅ 2026-12-18 |
+| No thanks: the dialog closes and does not come back; the report is deleted | ✅ 2026-12-18 |
+| No mail app: a message shows the address and the dialog can still offer GitHub | ⏳ |
+| A real crash in the release build shows the dialog at the next start | ⏳ |
