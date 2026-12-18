@@ -43,6 +43,19 @@ Released 2026-12-16 (0.3.1 the same day: release build fix). The widgets moved t
 - Long press on an alarm starts selection mode: select several (or all) alarms and
   delete them at once, with Undo for 5 seconds.
 
+## 0.3.2 — Crash reports (during the closed test)
+
+- Info: a button to email the project (done, in Unreleased).
+- After the app closes unexpectedly, the next start offers to send a report:
+  by email (the mail app opens with the report filled in) or as a GitHub issue
+  (shortened stack trace, link length limit), or "No thanks". Nothing is sent
+  automatically and the app keeps no INTERNET permission: the user sends it.
+  The report holds the app and Android version, the device model and the stack
+  trace, never calendar data or alarm labels. "No thanks" deletes the saved
+  report. Written without a library (no third-party crash SDK).
+- Upload the R8 mapping file with every release bundle, so that the crashes in
+  Play Console (Android vitals) are readable.
+
 ## 0.4.0 — More languages, widgets and more natural voices
 
 - App in Spanish, French, German and Portuguese (one `values-pt` for Brazil and
