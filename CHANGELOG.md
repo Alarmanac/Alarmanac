@@ -6,6 +6,14 @@ project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- The app and the spoken briefing in Spanish.
+
+### Fixed
+
+- Italian briefing: events at 1 o'clock are read as "all'1" instead of "alle 1".
+
 ## [0.3.2] - 2026-12-19
 
 ### Added

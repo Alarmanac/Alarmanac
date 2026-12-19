@@ -1,0 +1,218 @@
+<resources>
+    <!-- Alarm list screen -->
+    <string name="alarm_list_title">Alarmas</string>
+    <string name="alarm_list_empty">No hay alarmas</string>
+    <string name="alarm_list_empty_hint">Crea una y, si quieres, Alarmanac te leerá los eventos del día al despertarte.</string>
+    <string name="alarm_list_empty_action">Crea tu primera alarma</string>
+    <string name="action_add_alarm">Añadir alarma</string>
+    <string name="alarm_enabled_switch">Alarma de las %1$s</string>
+    <string name="alarm_reads_briefing">Lee los eventos de hoy</string>
+    <string name="alarm_skipped_next">Omitida · próxima: %1$s %2$s</string>
+    <string name="alarm_skip_undo">Deshacer</string>
+    <string name="day_today">Hoy</string>
+    <string name="day_tomorrow">Mañana</string>
+    <string name="next_alarm_title">Próxima alarma</string>
+    <string name="next_alarm_when">%1$s · %2$s</string>
+    <string name="next_alarm_in">En %1$s</string>
+
+    <!-- Repeat summary shown under the alarm time -->
+    <string name="repeat_once">Una vez</string>
+    <string name="repeat_every_day">Todos los días</string>
+    <string name="repeat_weekdays">Entre semana</string>
+    <string name="repeat_weekends">Fines de semana</string>
+
+    <!-- Alarm edit screen -->
+    <string name="alarm_edit_title_new">Nueva alarma</string>
+    <string name="alarm_edit_title">Editar alarma</string>
+    <string name="alarm_repeat">Repetir</string>
+    <string name="alarm_label">Etiqueta</string>
+    <string name="alarm_read_briefing">Leer los eventos de hoy</string>
+    <string name="alarm_read_briefing_summary">Después de apagar la alarma</string>
+    <string name="advanced_options">Opciones avanzadas</string>
+    <string name="state_expanded">Desplegado</string>
+    <string name="state_collapsed">Contraído</string>
+    <string name="alarm_ringtone">Sonido</string>
+    <string name="ringtone_default">Predeterminado</string>
+    <string name="ringtone_unavailable">Sonido no disponible</string>
+    <string name="ringtone_picker_missing">No hay selector de sonidos en este dispositivo</string>
+    <string name="volume_ramp">Aumentar volumen gradualmente</string>
+    <string name="volume_ramp_off">Desactivado</string>
+    <string name="alarm_vibrate">Vibrar</string>
+    <string name="alarm_color">Cambiar color</string>
+    <string name="alarm_color_none">Sin color</string>
+    <string name="alarm_color_red">Rojo</string>
+    <string name="alarm_color_orange">Naranja</string>
+    <string name="alarm_color_yellow">Amarillo</string>
+    <string name="alarm_color_green">Verde</string>
+    <string name="alarm_color_teal">Verde azulado</string>
+    <string name="alarm_color_blue">Azul</string>
+    <string name="alarm_color_purple">Morado</string>
+    <string name="alarm_color_pink">Rosa</string>
+    <plurals name="duration_seconds">
+        <item quantity="one">%d segundo</item>
+        <item quantity="many">%d segundos</item>
+        <item quantity="other">%d segundos</item>
+    </plurals>
+    <plurals name="duration_minutes">
+        <item quantity="one">%d minuto</item>
+        <item quantity="many">%d minutos</item>
+        <item quantity="other">%d minutos</item>
+    </plurals>
+    <plurals name="duration_hours">
+        <item quantity="one">%d hora</item>
+        <item quantity="many">%d horas</item>
+        <item quantity="other">%d horas</item>
+    </plurals>
+    <plurals name="duration_days">
+        <item quantity="one">%d día</item>
+        <item quantity="many">%d días</item>
+        <item quantity="other">%d días</item>
+    </plurals>
+    <string name="time_until_under_minute">menos de un minuto</string>
+    <string name="alarm_rings_in">Alarma en %1$s</string>
+    <string name="action_back">Atrás</string>
+    <string name="action_save">Guardar</string>
+    <string name="action_delete">Eliminar</string>
+    <string name="action_undo">Deshacer</string>
+
+    <!-- Selection mode of the alarm list (long press on an alarm) -->
+    <string name="action_select">Seleccionar</string>
+    <string name="action_select_all">Seleccionar todas</string>
+    <string name="action_close_selection">Cerrar selección</string>
+    <plurals name="alarms_selected">
+        <item quantity="one">%d seleccionada</item>
+        <item quantity="many">%d seleccionadas</item>
+        <item quantity="other">%d seleccionadas</item>
+    </plurals>
+    <plurals name="alarms_deleted">
+        <item quantity="one">%d alarma eliminada</item>
+        <item quantity="many">%d alarmas eliminadas</item>
+        <item quantity="other">%d alarmas eliminadas</item>
+    </plurals>
+
+    <!-- Notifications -->
+    <string name="notification_channel_ringing">Alarmas sonando</string>
+    <string name="notification_alarm_title">Alarma</string>
+    <string name="notification_channel_hints">Consejos</string>
+    <string name="notification_channel_upcoming">Próximas alarmas</string>
+    <string name="notification_upcoming_title">Próxima alarma: %1$s</string>
+    <string name="notification_upcoming_skip">Omitir</string>
+    <string name="notification_briefing_title">Leyendo los eventos de hoy</string>
+    <string name="notification_briefing_stop">Detener</string>
+    <string name="notification_voice_data_title">Voz no instalada</string>
+    <string name="notification_voice_data_text">No hay una voz para %1$s, así que tus eventos se leyeron con la voz predeterminada. Puedes añadirla en los ajustes de texto a voz del sistema.</string>
+
+    <!-- Ring screen and ringing notification -->
+    <string name="ring_dismiss">Apagar</string>
+    <string name="ring_snooze">Posponer</string>
+    <string name="notification_permission_title">Permitir notificaciones</string>
+    <string name="notification_permission_text">Alarmanac usa una notificación para avisarte cuando suena una alarma. Sin ella, puede que las alarmas no se vean.</string>
+    <string name="action_continue">Continuar</string>
+    <string name="action_not_now">Ahora no</string>
+
+    <!-- Banners on the alarm list when a setting blocks reliable alarms -->
+    <string name="issue_notifications">Las notificaciones de Alarmanac están desactivadas. Las alarmas sonarán, pero para apagarlas tendrás que abrir Alarmanac.</string>
+    <string name="issue_full_screen">Las alarmas a pantalla completa están desactivadas. Las alarmas solo aparecerán como notificación.</string>
+    <string name="issue_exact_alarms">"El permiso \"Alarmas y recordatorios\" está desactivado. Las alarmas no sonarán a su hora."</string>
+    <string name="issue_open_settings">Abrir ajustes</string>
+
+    <!-- Spoken briefing of today's calendar events -->
+    <string name="briefing_greeting_morning">Buenos días.</string>
+    <string name="briefing_greeting_afternoon">Buenas tardes.</string>
+    <string name="briefing_greeting_evening">Buenas noches.</string>
+    <string name="briefing_no_events">Hoy no tienes eventos.</string>
+    <plurals name="briefing_event_count">
+        <item quantity="one">Hoy tienes %d evento.</item>
+        <item quantity="many">Hoy tienes %d eventos.</item>
+        <item quantity="other">Hoy tienes %d eventos.</item>
+    </plurals>
+    <string name="briefing_all_day">Todo el día: %1$s.</string>
+    <!-- "a la 1", but "a las 2", "a las 13" -->
+    <plurals name="briefing_at">
+        <item quantity="one">A la %1$s, %2$s.</item>
+        <item quantity="many">A las %1$s, %2$s.</item>
+        <item quantity="other">A las %1$s, %2$s.</item>
+    </plurals>
+    <plurals name="briefing_until">
+        <item quantity="one">Hasta la %1$s, %2$s.</item>
+        <item quantity="many">Hasta las %1$s, %2$s.</item>
+        <item quantity="other">Hasta las %1$s, %2$s.</item>
+    </plurals>
+    <plurals name="briefing_more">
+        <item quantity="one">Y %d evento más.</item>
+        <item quantity="many">Y %d eventos más.</item>
+        <item quantity="other">Y %d eventos más.</item>
+    </plurals>
+    <string name="briefing_untitled">un evento sin título</string>
+
+    <!-- Calendar permission -->
+    <string name="calendar_permission_title">Permitir acceso al calendario</string>
+    <string name="calendar_permission_text">Para leer en voz alta los eventos de hoy, Alarmanac necesita leer tu calendario. Los eventos se leen solo en este teléfono y nunca se guardan ni se envían.</string>
+    <string name="calendar_permission_denied">El acceso al calendario está desactivado, así que no se pueden leer los eventos de hoy. Puedes permitirlo en los ajustes del sistema, en Aplicaciones, Alarmanac, Permisos.</string>
+    <string name="action_ok">Aceptar</string>
+
+    <!-- Debug-only preview of the briefing -->
+    <string name="briefing_preview">Vista previa del resumen</string>
+    <string name="briefing_preview_no_access">El acceso al calendario está desactivado.</string>
+
+    <!-- Overflow menu of the alarm list -->
+    <string name="action_more_options">Más opciones</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="menu_options">Opciones</string>
+    <string name="menu_report_bug">Informar de un error</string>
+    <string name="menu_info">Información</string>
+
+    <!-- Options screen -->
+    <string name="options_title">Opciones</string>
+    <string name="options_same_as_system">Igual que el sistema</string>
+    <string name="options_time_format">Formato de hora</string>
+    <string name="options_time_12h">12 horas</string>
+    <string name="options_time_24h">24 horas</string>
+    <string name="options_theme">Tema</string>
+    <string name="options_theme_light">Claro</string>
+    <string name="options_theme_dark">Oscuro</string>
+    <string name="options_upcoming">Aviso antes de la alarma</string>
+    <string name="options_upcoming_off">Desactivado</string>
+    <string name="options_upcoming_30">30 minutos antes</string>
+    <string name="options_upcoming_60">1 hora antes</string>
+    <string name="options_upcoming_120">2 horas antes</string>
+    <string name="options_calendars">Calendarios que se leen</string>
+    <string name="options_calendars_summary">Los eventos de hoy se leen solo de los calendarios marcados.</string>
+    <string name="options_calendars_no_access">Permite el acceso al calendario para elegir qué calendarios se leen.</string>
+    <string name="options_calendars_allow">Permitir acceso</string>
+    <string name="options_calendars_none">No hay calendarios en este teléfono.</string>
+    <string name="options_calendars_all_off">Ningún calendario seleccionado: la alarma dirá que no tienes eventos.</string>
+    <string name="options_briefing">Lectura de eventos</string>
+    <string name="options_select_calendars">Seleccionar calendarios</string>
+    <string name="options_calendars_all">Todos los calendarios</string>
+    <string name="options_calendars_none_ticked">Ningún calendario</string>
+    <string name="options_calendars_no_access_short">Acceso al calendario no permitido</string>
+    <plurals name="options_calendars_read">
+        <item quantity="one">%1$d de %2$d calendario</item>
+        <item quantity="many">%1$d de %2$d calendarios</item>
+        <item quantity="other">%1$d de %2$d calendarios</item>
+    </plurals>
+
+    <!-- Report a bug -->
+    <string name="bug_report_title">Informar de un error</string>
+    <string name="bug_report_text">Se abrirá en el navegador la página de Alarmanac en GitHub, donde puedes describir el problema. Necesitas una cuenta gratuita de GitHub. El formulario se rellena con la versión de la app, la versión de Android, el modelo del teléfono y el idioma de la app; no se envía nada más, y no se envía nada hasta que envíes el formulario.</string>
+    <string name="bug_report_continue">Abrir GitHub</string>
+    <!-- Offered at the start after the app closed because of an error -->
+    <string name="crash_report_title">Alarmanac se cerró de forma inesperada</string>
+    <string name="crash_report_text">¿Quieres enviar un informe? Ayuda a corregir el problema. Contiene la versión de la app y de Android, el modelo del teléfono y los detalles técnicos del error; nada de tu calendario ni de tus alarmas. Puedes leerlo y cambiarlo antes de enviarlo.</string>
+    <string name="crash_report_show_details">Mostrar detalles</string>
+    <string name="crash_report_hide_details">Ocultar detalles</string>
+    <string name="crash_report_email">Correo</string>
+    <string name="crash_report_github">GitHub</string>
+    <string name="crash_report_no_thanks">No, gracias</string>
+    <string name="no_browser">No se encontró ningún navegador para abrir la página.</string>
+    <string name="no_mail_app">No se encontró ninguna app de correo. Puedes escribir a %1$s.</string>
+
+    <!-- Info screen -->
+    <string name="info_title">Información</string>
+    <string name="info_version">Versión %1$s</string>
+    <string name="info_description">Despertador de código abierto que puede leer en voz alta los eventos de hoy de tu calendario. Software libre con licencia GNU GPL v3.</string>
+    <string name="info_whats_new">Novedades</string>
+    <string name="info_source_code">Código fuente en GitHub</string>
+    <string name="info_contact">Escribir a %1$s</string>
+</resources>
