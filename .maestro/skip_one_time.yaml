@@ -17,7 +17,7 @@ onFlowComplete:
 - extendedWaitUntil:
     # The on/off switch: its description is a child of the element that holds the state.
     visible:
-      containsChild: "Sveglia delle ${output.time}"
+      containsChild: "Sveglia ${output.time}"
       checked: true
     timeout: 5000
 - runFlow: common/open_upcoming_notification.yaml
@@ -28,8 +28,8 @@ onFlowComplete:
 - pressKey: Back
 # The alarm is still in the list, with its switch off. (checked: false does not match
 # in Maestro 2.14.0 here, so the flow asserts that no switched-on one is left.)
-- assertVisible: "Sveglia delle ${output.time}"
+- assertVisible: "Sveglia ${output.time}"
 - assertNotVisible:
-    containsChild: "Sveglia delle ${output.time}"
+    containsChild: "Sveglia ${output.time}"
     checked: true
 - assertNotVisible: "Saltata . prossima: .*"

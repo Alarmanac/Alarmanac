@@ -5,7 +5,7 @@
     <string name="alarm_list_empty_hint">Impostane una e, se vuoi, Alarmanac ti leggerà gli impegni del giorno al risveglio.</string>
     <string name="alarm_list_empty_action">Crea la prima sveglia</string>
     <string name="action_add_alarm">Aggiungi sveglia</string>
-    <string name="alarm_enabled_switch">Sveglia delle %1$s</string>
+    <string name="alarm_enabled_switch">Sveglia %1$s</string>
     <string name="alarm_reads_briefing">Legge gli impegni di oggi</string>
     <string name="alarm_skipped_next">Saltata · prossima: %1$s %2$s</string>
     <string name="alarm_skip_undo">Annulla</string>

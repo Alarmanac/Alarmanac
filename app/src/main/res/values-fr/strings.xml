@@ -5,7 +5,7 @@
     <string name="alarm_list_empty_hint">Créez-en une et, si vous le souhaitez, Alarmanac vous lira les événements du jour à votre réveil.</string>
     <string name="alarm_list_empty_action">Créer votre première alarme</string>
     <string name="action_add_alarm">Ajouter une alarme</string>
-    <string name="alarm_enabled_switch">Alarme de %1$s</string>
+    <string name="alarm_enabled_switch">Alarme %1$s</string>
     <string name="alarm_reads_briefing">Lit les événements du jour</string>
     <string name="alarm_skipped_next">Ignorée · prochaine\u00A0: %1$s %2$s</string>
     <string name="alarm_skip_undo">Annuler</string>

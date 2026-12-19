@@ -60,7 +60,7 @@ Working now:
   GitHub issue form in the browser; "Email" writes to the project.
 - After the app closes because of an error, the next start offers to send a report
   by email or on GitHub; nothing is sent automatically.
-- English and Italian.
+- English, Italian, Spanish, French, German and Portuguese (Brazil).
 
 ## Known limitations (0.3.2)
 
