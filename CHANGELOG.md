@@ -8,7 +8,7 @@ project uses [Semantic Versioning](https://semver.org/).
 
 ### Added
 
-- The app and the spoken briefing in Spanish.
+- The app and the spoken briefing in Spanish and French.
 
 ### Fixed
 
