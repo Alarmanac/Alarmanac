@@ -56,12 +56,19 @@ Released 2026-12-16 (0.3.1 the same day: release build fix). The widgets moved t
 - Upload the R8 mapping file with every release bundle, so that the crashes in
   Play Console (Android vitals) are readable.
 
-## 0.4.0 — More languages, widgets and more natural voices
+## 0.4.0 — More languages
 
-- App in Spanish, French, German and Portuguese (one `values-pt` for Brazil and
+- App in Spanish, French, German and Portuguese (one `values-pt` in Brazilian Portuguese, for Brazil and
   Portugal): app texts, spoken briefing (check the spoken sentences in each
   language), Play store listing and privacy policy. Each language reviewed by a
   native speaker if possible (for example a tester).
+- Spanish and Portuguese reviewed by native speakers among the testers; French and
+  German translated without a native review for now.
+- Spoken briefing: the words for 1 o'clock can differ from the other hours (Spanish
+  "a la 1", Italian "all'1").
+
+## 0.5.0 — Widgets and more natural voices
+
 - Home screen widgets (screenshots of the desired widgets needed first).
 
 - Option to choose the TTS engine installed on the phone.

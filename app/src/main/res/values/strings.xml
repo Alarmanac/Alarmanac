@@ -130,10 +130,17 @@
     </plurals>
     <!-- %1$s: event title -->
     <string name="briefing_all_day">All day: %1$s.</string>
-    <!-- %1$s: time, %2$s: event title -->
-    <string name="briefing_at">At %1$s, %2$s.</string>
-    <!-- An event already in progress. %1$s: end time, %2$s: event title -->
-    <string name="briefing_until">Until %1$s, %2$s.</string>
+    <!-- %1$s: time, %2$s: event title. The quantity is the hour as shown (1-12 or 0-23),
+         for languages that say 1 o'clock differently (Spanish "a la 1", "a las 2"). -->
+    <plurals name="briefing_at">
+        <item quantity="one">At %1$s, %2$s.</item>
+        <item quantity="other">At %1$s, %2$s.</item>
+    </plurals>
+    <!-- An event already in progress. %1$s: end time, %2$s: event title. Quantity as above. -->
+    <plurals name="briefing_until">
+        <item quantity="one">Until %1$s, %2$s.</item>
+        <item quantity="other">Until %1$s, %2$s.</item>
+    </plurals>
     <plurals name="briefing_more">
         <item quantity="one">And %d more event.</item>
         <item quantity="other">And %d more events.</item>

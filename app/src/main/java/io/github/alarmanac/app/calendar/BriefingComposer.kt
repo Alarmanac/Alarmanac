@@ -8,8 +8,12 @@ interface BriefingStrings {
     fun noEvents(): String
     fun eventCount(count: Int): String
     fun allDay(title: String): String
-    fun at(time: String, title: String): String
-    fun until(time: String, title: String): String
+    /**
+     * @param clockHour the hour as shown in [time] (1-12 or 0-23): some languages change
+     *   the words for 1 o'clock, for example Spanish "a la 1" but "a las 2".
+     */
+    fun at(time: String, clockHour: Int, title: String): String
+    fun until(time: String, clockHour: Int, title: String): String
     fun more(count: Int): String
     fun untitled(): String
 }
@@ -47,13 +51,15 @@ data class Briefing(
  * the rest are summarised as "and N more".
  *
  * @param formatTime formats a time for the current locale and 12/24-hour setting.
+ * @param clockHour the hour as [formatTime] shows it (for example 1 for 13:00 on a 12-hour clock).
  */
 fun composeBriefing(
     events: List<DayEvent>,
     now: LocalTime,
     strings: BriefingStrings,
     formatTime: (LocalTime) -> String,
-): String = briefingFor(events, now, strings, formatTime).spoken
+    clockHour: (LocalTime) -> Int = { it.hour },
+): String = briefingFor(events, now, strings, formatTime, clockHour).spoken
 
 /** Same rules as [composeBriefing], keeping the sentences grouped in a [Briefing]. */
 fun briefingFor(
@@ -61,6 +67,7 @@ fun briefingFor(
     now: LocalTime,
     strings: BriefingStrings,
     formatTime: (LocalTime) -> String,
+    clockHour: (LocalTime) -> Int = { it.hour },
 ): Briefing {
     val remaining = events.filter { it.allDay || it.end == null || it.end > now }
     if (remaining.isEmpty()) return Briefing(header = listOf(strings.greeting(now), strings.noEvents()))
@@ -68,8 +75,8 @@ fun briefingFor(
         val title = event.title.ifBlank { strings.untitled() }
         when {
             event.allDay -> strings.allDay(title)
-            event.start != null && event.start > now -> strings.at(formatTime(event.start), title)
-            event.end != null -> strings.until(formatTime(event.end), title)
+            event.start != null && event.start > now -> strings.at(formatTime(event.start), clockHour(event.start), title)
+            event.end != null -> strings.until(formatTime(event.end), clockHour(event.end), title)
             else -> strings.allDay(title) // Started earlier and lasts all day.
         }
     }

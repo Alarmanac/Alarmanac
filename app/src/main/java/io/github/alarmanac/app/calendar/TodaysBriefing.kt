@@ -33,11 +33,13 @@ class CalendarBriefingSource(
     override suspend fun todaysBriefing(): Briefing? = withContext(Dispatchers.IO) {
         val now = now()
         val instances = reader.instancesAround(now.toLocalDate()) ?: return@withContext null
+        val format = timeFormat()
         briefingFor(
             events = eventsOn(instances.fromCalendarsToRead(excludedCalendars()), now.toLocalDate(), now.zone),
             now = now.toLocalTime(),
             strings = ResourceBriefingStrings(context),
-            formatTime = timeFormatter(context, timeFormat()),
+            formatTime = timeFormatter(context, format),
+            clockHour = clockHourOf(format.use24Hour(DateFormat.is24HourFormat(context))),
         )
     }
 }
@@ -57,11 +59,17 @@ class ResourceBriefingStrings(private val context: Context) : BriefingStrings {
         context.resources.getQuantityString(R.plurals.briefing_event_count, count, count)
 
     override fun allDay(title: String) = context.getString(R.string.briefing_all_day, title)
-    override fun at(time: String, title: String) = context.getString(R.string.briefing_at, time, title)
-    override fun until(time: String, title: String) = context.getString(R.string.briefing_until, time, title)
+    override fun at(time: String, clockHour: Int, title: String) =
+        context.resources.getQuantityString(R.plurals.briefing_at, clockHour, time, title)
+    override fun until(time: String, clockHour: Int, title: String) =
+        context.resources.getQuantityString(R.plurals.briefing_until, clockHour, time, title)
     override fun more(count: Int) = context.resources.getQuantityString(R.plurals.briefing_more, count, count)
     override fun untitled() = context.getString(R.string.briefing_untitled)
 }
+
+/** The hour as a clock shows it: 0-23, or 1-12 on a 12-hour clock (13:00 shows 1). */
+fun clockHourOf(use24Hour: Boolean): (LocalTime) -> Int =
+    if (use24Hour) { time -> time.hour } else { time -> (time.hour + 11) % 12 + 1 }
 
 /** Formats times for the app's locale and the chosen (or system) 12/24-hour setting. */
 fun timeFormatter(context: Context, timeFormat: TimeFormat): (LocalTime) -> String {

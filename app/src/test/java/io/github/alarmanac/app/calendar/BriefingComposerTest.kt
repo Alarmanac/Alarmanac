@@ -16,8 +16,8 @@ private object EnglishStrings : BriefingStrings {
     override fun noEvents() = "You have no events today."
     override fun eventCount(count: Int) = if (count == 1) "Today you have 1 event." else "Today you have $count events."
     override fun allDay(title: String) = "All day: $title."
-    override fun at(time: String, title: String) = "At $time, $title."
-    override fun until(time: String, title: String) = "Until $time, $title."
+    override fun at(time: String, clockHour: Int, title: String) = "At $time, $title."
+    override fun until(time: String, clockHour: Int, title: String) = "Until $time, $title."
     override fun more(count: Int) = if (count == 1) "And 1 more event." else "And $count more events."
     override fun untitled() = "an event without a title"
 }
@@ -32,8 +32,10 @@ private object ItalianStrings : BriefingStrings {
     override fun noEvents() = "Oggi non hai impegni."
     override fun eventCount(count: Int) = if (count == 1) "Oggi hai 1 impegno." else "Oggi hai $count impegni."
     override fun allDay(title: String) = "Tutto il giorno: $title."
-    override fun at(time: String, title: String) = "Alle $time, $title."
-    override fun until(time: String, title: String) = "Fino alle $time, $title."
+    override fun at(time: String, clockHour: Int, title: String) =
+        if (clockHour == 1) "All'$time, $title." else "Alle $time, $title."
+    override fun until(time: String, clockHour: Int, title: String) =
+        if (clockHour == 1) "Fino all'$time, $title." else "Fino alle $time, $title."
     override fun more(count: Int) = if (count == 1) "E ancora 1 impegno." else "E ancora $count impegni."
     override fun untitled() = "un impegno senza titolo"
 }
@@ -192,6 +194,31 @@ class BriefingComposerTest {
         assertEquals(
             composeBriefing(events, morning, EnglishStrings, h24),
             briefingFor(events, morning, EnglishStrings, h24).spoken,
+        )
+    }
+
+    @Test
+    fun clockHour_onA12HourClock_countsFrom1To12() {
+        val hour = clockHourOf(use24Hour = false)
+        assertEquals(listOf(12, 1, 11, 12, 1, 11), listOf(0, 1, 11, 12, 13, 23).map { hour(LocalTime.of(it, 0)) })
+    }
+
+    @Test
+    fun clockHour_onA24HourClock_isTheHour() {
+        val hour = clockHourOf(use24Hour = true)
+        assertEquals(listOf(0, 1, 13, 23), listOf(0, 1, 13, 23).map { hour(LocalTime.of(it, 0)) })
+    }
+
+    @Test
+    fun oneOClock_usesTheClockHour() {
+        val events = listOf(timed("Pranzo", 13, 14), timed("Riunione", 15, 16))
+        assertEquals(
+            "Buongiorno. Oggi hai 2 impegni. Alle 13:00, Pranzo. Alle 15:00, Riunione.",
+            composeBriefing(events, morning, ItalianStrings, h24, clockHourOf(use24Hour = true)),
+        )
+        assertEquals(
+            "Buongiorno. Oggi hai 2 impegni. All'1:00 PM, Pranzo. Alle 3:00 PM, Riunione.",
+            composeBriefing(events, morning, ItalianStrings, h12, clockHourOf(use24Hour = false)),
         )
     }
 }

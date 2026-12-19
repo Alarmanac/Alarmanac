@@ -130,9 +130,17 @@
     <!-- %1$s: titolo dell'impegno -->
     <string name="briefing_all_day">Tutto il giorno: %1$s.</string>
     <!-- %1$s: ora, %2$s: titolo dell'impegno -->
-    <string name="briefing_at">Alle %1$s, %2$s.</string>
+    <plurals name="briefing_at">
+        <item quantity="one">All\'%1$s, %2$s.</item>
+        <item quantity="many">Alle %1$s, %2$s.</item>
+        <item quantity="other">Alle %1$s, %2$s.</item>
+    </plurals>
     <!-- Impegno già in corso. %1$s: ora di fine, %2$s: titolo -->
-    <string name="briefing_until">Fino alle %1$s, %2$s.</string>
+    <plurals name="briefing_until">
+        <item quantity="one">Fino all\'%1$s, %2$s.</item>
+        <item quantity="many">Fino alle %1$s, %2$s.</item>
+        <item quantity="other">Fino alle %1$s, %2$s.</item>
+    </plurals>
     <plurals name="briefing_more">
         <item quantity="one">E ancora %d impegno.</item>
         <item quantity="many">E ancora %d impegni.</item>
