@@ -22,7 +22,7 @@ review is all the payment I need. 🙂
 
 *Alarmanac is an independent project and is not affiliated with or endorsed by Google.*
 
-> **Status:** version 0.3.2. What comes next is in
+> **Status:** version 0.4.0. What comes next is in
 > [docs/ROADMAP.md](docs/ROADMAP.md). Not yet published on a store.
 
 ## Features
@@ -66,7 +66,7 @@ Working now:
   you would like to improve it, just send an email to <alarmanac@gmail.com> and I will
   fix it right away. Thank you!
 
-## Known limitations (0.3.2)
+## Known limitations (0.4.0)
 
 - If Alarmanac's notifications are blocked, the alarm still sounds but the ring
   screen cannot open by itself: open the app to reach Dismiss and Snooze.
@@ -78,6 +78,7 @@ Working now:
   while ringing. Today the request is granted; this is re-checked after Android updates.
 - On some phones (for example Samsung) the system sound picker cannot add your own
   sounds, so only the phone's sounds can be chosen.
+- The French and German translations have not been reviewed by a native speaker.
 - Tested on one Android 17 phone only; Android 12 (API 31-32) has not been tested on
   a device.
 

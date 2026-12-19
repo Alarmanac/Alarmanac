@@ -6,11 +6,16 @@ project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-19
+
 ### Added
 
 - The app and the spoken briefing in Spanish, French, German and Portuguese (Brazilian
   Portuguese, also used in Portugal). Choose the language in the system settings,
-  under Apps, Alarmanac, Language.
+  under Apps, Alarmanac, Language. The Spanish and Portuguese texts are being
+  reviewed by native speakers; corrections are welcome at alarmanac@gmail.com.
+- The privacy policy in Spanish, French, German and Portuguese; it now also describes
+  the error reports.
 
 ### Fixed
 

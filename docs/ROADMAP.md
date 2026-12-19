@@ -56,7 +56,7 @@ Released 2026-12-16 (0.3.1 the same day: release build fix). The widgets moved t
 - Upload the R8 mapping file with every release bundle, so that the crashes in
   Play Console (Android vitals) are readable.
 
-## 0.4.0 — More languages
+## 0.4.0 — More languages — Done (2026-12-19)
 
 - App in Spanish, French, German and Portuguese (one `values-pt` in Brazilian Portuguese, for Brazil and
   Portugal): app texts, spoken briefing (check the spoken sentences in each
