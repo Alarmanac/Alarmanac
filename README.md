@@ -22,7 +22,7 @@ review is all the payment I need. 🙂
 
 *Alarmanac is an independent project and is not affiliated with or endorsed by Google.*
 
-> **Status:** version 0.3.1. What comes next is in
+> **Status:** version 0.3.2. What comes next is in
 > [docs/ROADMAP.md](docs/ROADMAP.md). Not yet published on a store.
 
 ## Features
@@ -57,10 +57,12 @@ Working now:
 - Options: 12/24-hour format and light/dark theme, each "Same as system" by default,
   and "Select calendars" to choose which calendars the briefing reads.
 - Info screen with version, changelog and source code link; "Report a bug" opens the
-  GitHub issue form in the browser.
+  GitHub issue form in the browser; "Email" writes to the project.
+- After the app closes because of an error, the next start offers to send a report
+  by email or on GitHub; nothing is sent automatically.
 - English and Italian.
 
-## Known limitations (0.3.1)
+## Known limitations (0.3.2)
 
 - If Alarmanac's notifications are blocked, the alarm still sounds but the ring
   screen cannot open by itself: open the app to reach Dismiss and Snooze.

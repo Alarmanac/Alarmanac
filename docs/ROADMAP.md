@@ -43,7 +43,7 @@ Released 2026-12-16 (0.3.1 the same day: release build fix). The widgets moved t
 - Long press on an alarm starts selection mode: select several (or all) alarms and
   delete them at once, with Undo for 5 seconds.
 
-## 0.3.2 — Crash reports (during the closed test)
+## 0.3.2 — Crash reports — Done (2026-12-19)
 
 - Info: a button to email the project (done, in Unreleased).
 - After the app closes unexpectedly, the next start offers to send a report:

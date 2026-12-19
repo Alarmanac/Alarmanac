@@ -6,6 +6,8 @@ project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-19
+
 ### Added
 
 - Info: a button to email the project (alarmanac@gmail.com); the privacy policy
