@@ -1,0 +1,207 @@
+<resources>
+    <!-- Alarm list screen -->
+    <string name="alarm_list_title">Wecker</string>
+    <string name="alarm_list_empty">Keine Wecker</string>
+    <string name="alarm_list_empty_hint">Stell einen Wecker und Alarmanac liest dir auf Wunsch beim Aufwachen die heutigen Termine vor.</string>
+    <string name="alarm_list_empty_action">Ersten Wecker erstellen</string>
+    <string name="action_add_alarm">Wecker hinzufügen</string>
+    <string name="alarm_enabled_switch">Wecker um %1$s</string>
+    <string name="alarm_reads_briefing">Liest die heutigen Termine vor</string>
+    <string name="alarm_skipped_next">Übersprungen · nächster: %1$s %2$s</string>
+    <string name="alarm_skip_undo">Rückgängig</string>
+    <string name="day_today">Heute</string>
+    <string name="day_tomorrow">Morgen</string>
+    <string name="next_alarm_title">Nächster Wecker</string>
+    <string name="next_alarm_when">%1$s · %2$s</string>
+    <string name="next_alarm_in">In %1$s</string>
+
+    <!-- Repeat summary shown under the alarm time -->
+    <string name="repeat_once">Einmalig</string>
+    <string name="repeat_every_day">Täglich</string>
+    <string name="repeat_weekdays">Werktags</string>
+    <string name="repeat_weekends">Am Wochenende</string>
+
+    <!-- Alarm edit screen -->
+    <string name="alarm_edit_title_new">Neuer Wecker</string>
+    <string name="alarm_edit_title">Wecker bearbeiten</string>
+    <string name="alarm_repeat">Wiederholen</string>
+    <string name="alarm_label">Bezeichnung</string>
+    <string name="alarm_read_briefing">Heutige Termine vorlesen</string>
+    <string name="alarm_read_briefing_summary">Nachdem du den Wecker ausgeschaltet hast</string>
+    <string name="advanced_options">Erweiterte Optionen</string>
+    <string name="state_expanded">Maximiert</string>
+    <string name="state_collapsed">Minimiert</string>
+    <string name="alarm_ringtone">Klingelton</string>
+    <string name="ringtone_default">Standard</string>
+    <string name="ringtone_unavailable">Klingelton nicht verfügbar</string>
+    <string name="ringtone_picker_missing">Keine Klingeltonauswahl auf diesem Gerät</string>
+    <string name="volume_ramp">Lautstärke langsam erhöhen</string>
+    <string name="volume_ramp_off">Aus</string>
+    <string name="alarm_vibrate">Vibration</string>
+    <string name="alarm_color">Farbe ändern</string>
+    <string name="alarm_color_none">Keine Farbe</string>
+    <string name="alarm_color_red">Rot</string>
+    <string name="alarm_color_orange">Orange</string>
+    <string name="alarm_color_yellow">Gelb</string>
+    <string name="alarm_color_green">Grün</string>
+    <string name="alarm_color_teal">Petrol</string>
+    <string name="alarm_color_blue">Blau</string>
+    <string name="alarm_color_purple">Lila</string>
+    <string name="alarm_color_pink">Rosa</string>
+    <plurals name="duration_seconds">
+        <item quantity="one">%d Sekunde</item>
+        <item quantity="other">%d Sekunden</item>
+    </plurals>
+    <plurals name="duration_minutes">
+        <item quantity="one">%d Minute</item>
+        <item quantity="other">%d Minuten</item>
+    </plurals>
+    <plurals name="duration_hours">
+        <item quantity="one">%d Stunde</item>
+        <item quantity="other">%d Stunden</item>
+    </plurals>
+    <!-- Only used after "in" ("In 2 Tagen"), so the dative plural. -->
+    <plurals name="duration_days">
+        <item quantity="one">%d Tag</item>
+        <item quantity="other">%d Tagen</item>
+    </plurals>
+    <string name="time_until_under_minute">weniger als einer Minute</string>
+    <string name="alarm_rings_in">Wecker klingelt in %1$s</string>
+    <string name="action_back">Zurück</string>
+    <string name="action_save">Speichern</string>
+    <string name="action_delete">Löschen</string>
+    <string name="action_undo">Rückgängig</string>
+
+    <!-- Selection mode of the alarm list (long press on an alarm) -->
+    <string name="action_select">Auswählen</string>
+    <string name="action_select_all">Alle auswählen</string>
+    <string name="action_close_selection">Auswahl schließen</string>
+    <plurals name="alarms_selected">
+        <item quantity="one">%d ausgewählt</item>
+        <item quantity="other">%d ausgewählt</item>
+    </plurals>
+    <plurals name="alarms_deleted">
+        <item quantity="one">%d Wecker gelöscht</item>
+        <item quantity="other">%d Wecker gelöscht</item>
+    </plurals>
+
+    <!-- Notifications -->
+    <string name="notification_channel_ringing">Klingelnde Wecker</string>
+    <string name="notification_alarm_title">Wecker</string>
+    <string name="notification_channel_hints">Tipps</string>
+    <string name="notification_channel_upcoming">Anstehende Wecker</string>
+    <string name="notification_upcoming_title">Nächster Wecker: %1$s</string>
+    <string name="notification_upcoming_skip">Überspringen</string>
+    <string name="notification_briefing_title">Heutige Termine werden vorgelesen</string>
+    <string name="notification_briefing_stop">Stopp</string>
+    <string name="notification_voice_data_title">Stimme nicht installiert</string>
+    <string name="notification_voice_data_text">Für %1$s gibt es keine Stimme, deshalb wurden deine Termine mit der Standardstimme vorgelesen. Du kannst sie in den Sprachausgabe-Einstellungen des Systems hinzufügen.</string>
+
+    <!-- Ring screen and ringing notification -->
+    <string name="ring_dismiss">Beenden</string>
+    <string name="ring_snooze">Schlummern</string>
+    <string name="notification_permission_title">Benachrichtigungen erlauben</string>
+    <string name="notification_permission_text">Alarmanac zeigt eine Benachrichtigung an, wenn ein Wecker klingelt. Ohne sie sind Wecker eventuell nicht zu sehen.</string>
+    <string name="action_continue">Weiter</string>
+    <string name="action_not_now">Nicht jetzt</string>
+
+    <!-- Banners on the alarm list when a setting blocks reliable alarms -->
+    <string name="issue_notifications">Benachrichtigungen für Alarmanac sind deaktiviert. Wecker klingeln trotzdem, aber zum Ausschalten musst du Alarmanac öffnen.</string>
+    <string name="issue_full_screen">Vollbild-Wecker sind deaktiviert. Wecker erscheinen nur als Benachrichtigung.</string>
+    <string name="issue_exact_alarms">"Die Berechtigung „Wecker und Erinnerungen“ ist deaktiviert. Wecker klingeln nicht pünktlich."</string>
+    <string name="issue_open_settings">Einstellungen öffnen</string>
+
+    <!-- Spoken briefing of today's calendar events -->
+    <string name="briefing_greeting_morning">Guten Morgen.</string>
+    <string name="briefing_greeting_afternoon">Guten Tag.</string>
+    <string name="briefing_greeting_evening">Guten Abend.</string>
+    <string name="briefing_no_events">Du hast heute keine Termine.</string>
+    <plurals name="briefing_event_count">
+        <item quantity="one">Heute hast du %d Termin.</item>
+        <item quantity="other">Heute hast du %d Termine.</item>
+    </plurals>
+    <string name="briefing_all_day">Ganztägig: %1$s.</string>
+    <plurals name="briefing_at">
+        <item quantity="one">Um %1$s: %2$s.</item>
+        <item quantity="other">Um %1$s: %2$s.</item>
+    </plurals>
+    <plurals name="briefing_until">
+        <item quantity="one">Bis %1$s: %2$s.</item>
+        <item quantity="other">Bis %1$s: %2$s.</item>
+    </plurals>
+    <plurals name="briefing_more">
+        <item quantity="one">Und %d weiterer Termin.</item>
+        <item quantity="other">Und %d weitere Termine.</item>
+    </plurals>
+    <string name="briefing_untitled">ein Termin ohne Titel</string>
+
+    <!-- Calendar permission -->
+    <string name="calendar_permission_title">Kalenderzugriff erlauben</string>
+    <string name="calendar_permission_text">Um dir die heutigen Termine vorzulesen, muss Alarmanac deinen Kalender lesen. Die Termine werden nur auf diesem Smartphone gelesen und nie gespeichert oder gesendet.</string>
+    <string name="calendar_permission_denied">Der Kalenderzugriff ist deaktiviert, deshalb können die heutigen Termine nicht vorgelesen werden. Du kannst ihn in den Systemeinstellungen unter Apps, Alarmanac, Berechtigungen erlauben.</string>
+    <string name="action_ok">OK</string>
+
+    <!-- Debug-only preview of the briefing -->
+    <string name="briefing_preview">Vorschau der Ansage</string>
+    <string name="briefing_preview_no_access">Der Kalenderzugriff ist deaktiviert.</string>
+
+    <!-- Overflow menu of the alarm list -->
+    <string name="action_more_options">Weitere Optionen</string>
+    <string name="action_cancel">Abbrechen</string>
+    <string name="menu_options">Optionen</string>
+    <string name="menu_report_bug">Fehler melden</string>
+    <string name="menu_info">Info</string>
+
+    <!-- Options screen -->
+    <string name="options_title">Optionen</string>
+    <string name="options_same_as_system">Wie im System</string>
+    <string name="options_time_format">Zeitformat</string>
+    <string name="options_time_12h">12 Stunden</string>
+    <string name="options_time_24h">24 Stunden</string>
+    <string name="options_theme">Design</string>
+    <string name="options_theme_light">Hell</string>
+    <string name="options_theme_dark">Dunkel</string>
+    <string name="options_upcoming">Hinweis vor dem Wecker</string>
+    <string name="options_upcoming_off">Aus</string>
+    <string name="options_upcoming_30">30 Minuten vorher</string>
+    <string name="options_upcoming_60">1 Stunde vorher</string>
+    <string name="options_upcoming_120">2 Stunden vorher</string>
+    <string name="options_calendars">Vorgelesene Kalender</string>
+    <string name="options_calendars_summary">Die heutigen Termine werden nur aus den markierten Kalendern vorgelesen.</string>
+    <string name="options_calendars_no_access">Erlaube den Kalenderzugriff, um die vorgelesenen Kalender auszuwählen.</string>
+    <string name="options_calendars_allow">Zugriff erlauben</string>
+    <string name="options_calendars_none">Keine Kalender auf diesem Smartphone.</string>
+    <string name="options_calendars_all_off">Kein Kalender ausgewählt: Der Wecker sagt, dass du keine Termine hast.</string>
+    <string name="options_briefing">Terminansage</string>
+    <string name="options_select_calendars">Kalender auswählen</string>
+    <string name="options_calendars_all">Alle Kalender</string>
+    <string name="options_calendars_none_ticked">Kein Kalender</string>
+    <string name="options_calendars_no_access_short">Kalenderzugriff nicht erlaubt</string>
+    <plurals name="options_calendars_read">
+        <item quantity="one">%1$d von %2$d Kalendern</item>
+        <item quantity="other">%1$d von %2$d Kalendern</item>
+    </plurals>
+
+    <!-- Report a bug -->
+    <string name="bug_report_title">Fehler melden</string>
+    <string name="bug_report_text">Im Browser öffnet sich die Seite von Alarmanac auf GitHub, wo du das Problem beschreiben kannst. Du brauchst ein kostenloses GitHub-Konto. Das Formular wird mit der App-Version, der Android-Version, dem Smartphone-Modell und der App-Sprache ausgefüllt; sonst wird nichts gesendet, und nichts wird gesendet, bevor du das Formular abschickst.</string>
+    <string name="bug_report_continue">GitHub öffnen</string>
+    <!-- Offered at the start after the app closed because of an error -->
+    <string name="crash_report_title">Alarmanac wurde unerwartet beendet</string>
+    <string name="crash_report_text">Möchtest du einen Bericht senden? Er hilft, das Problem zu beheben. Er enthält die App- und Android-Version, das Smartphone-Modell und die technischen Details des Fehlers; nichts aus deinem Kalender oder deinen Weckern. Du kannst ihn vor dem Senden lesen und ändern.</string>
+    <string name="crash_report_show_details">Details anzeigen</string>
+    <string name="crash_report_hide_details">Details ausblenden</string>
+    <string name="crash_report_email">E-Mail</string>
+    <string name="crash_report_github">GitHub</string>
+    <string name="crash_report_no_thanks">Nein, danke</string>
+    <string name="no_browser">Kein Browser zum Öffnen der Seite gefunden.</string>
+    <string name="no_mail_app">Keine E-Mail-App gefunden. Du kannst an %1$s schreiben.</string>
+
+    <!-- Info screen -->
+    <string name="info_title">Info</string>
+    <string name="info_version">Version %1$s</string>
+    <string name="info_description">Open-Source-Wecker, der die heutigen Termine aus deinem Kalender vorlesen kann. Freie Software unter der GNU GPL v3.</string>
+    <string name="info_whats_new">Neuigkeiten</string>
+    <string name="info_source_code">Quellcode auf GitHub</string>
+    <string name="info_contact">E-Mail an %1$s</string>
+</resources>
