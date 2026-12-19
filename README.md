@@ -62,6 +62,10 @@ Working now:
   by email or on GitHub; nothing is sent automatically.
 - English, Italian, Spanish, French, German and Portuguese (Brazil).
 
+  Sorry if the Spanish, French, German or Portuguese translation is not accurate: if
+  you would like to improve it, just send an email to <alarmanac@gmail.com> and I will
+  fix it right away. Thank you!
+
 ## Known limitations (0.3.2)
 
 - If Alarmanac's notifications are blocked, the alarm still sounds but the ring
