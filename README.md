@@ -22,7 +22,7 @@ review is all the payment I need. 🙂
 
 *Alarmanac is an independent project and is not affiliated with or endorsed by Google.*
 
-> **Status:** version 0.4.1. What comes next is in
+> **Status:** version 0.5.0. What comes next is in
 > [docs/ROADMAP.md](docs/ROADMAP.md). Not yet published on a store.
 
 ## Features
@@ -54,6 +54,11 @@ Working now:
   language (text-to-speech on the alarm volume). The ring screen stays open while it
   is read, with a Stop button, and the volume keys change the voice volume. A
   megaphone icon in the list marks the alarms with the briefing.
+- "Briefing voice" in the options: choose among the phone's offline voices for the
+  app language, set the speed and test it. Only offline voices are used; if there is
+  none, a warning above the alarms leads to a button that opens the voices on Google
+  Play.
+- Home screen clock widget with the date and the next alarm; resizable.
 - Options: 12/24-hour format and light/dark theme, each "Same as system" by default,
   and "Select calendars" to choose which calendars the briefing reads.
 - Info screen with version, changelog and source code link; "Report a bug" opens the
@@ -66,14 +71,16 @@ Working now:
   you would like to improve it, just send an email to <alarmanac@gmail.com> and I will
   fix it right away. Thank you!
 
-## Known limitations (0.4.1)
+## Known limitations (0.5.0)
 
 - If Alarmanac's notifications are blocked, the alarm still sounds but the ring
   screen cannot open by itself: open the app to reach Dismiss and Snooze.
 - After a reboot, alarms are scheduled again only after the first unlock (no
   direct-boot support yet).
-- If the phone has no text-to-speech voice for the app language, the default voice is
-  used and a notification explains how to add one (not yet tested on a device).
+- If the phone has no offline voice for the app language, another offline voice reads
+  the briefing and a warning above the alarms explains how to add one.
+- On a Samsung phone the app could not see Samsung's own speech engine, only Google's
+  (cause unknown): languages that only the Samsung engine has are not read.
 - Android 17 logs a warning that it "would ignore" the app's audio focus request
   while ringing. Today the request is granted; this is re-checked after Android updates.
 - On some phones (for example Samsung) the system sound picker cannot add your own

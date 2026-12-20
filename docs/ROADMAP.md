@@ -67,7 +67,7 @@ Released 2026-12-16 (0.3.1 the same day: release build fix). The widgets moved t
 - Spoken briefing: the words for 1 o'clock can differ from the other hours (Spanish
   "a la 1", Italian "all'1").
 
-## 0.5.0 — Widgets and more natural voices
+## 0.5.0 — Widgets and more natural voices — Done (2026-12-20)
 
 - Home screen widgets (screenshots of the desired widgets needed first).
 
@@ -75,6 +75,8 @@ Released 2026-12-16 (0.3.1 the same day: release build fix). The widgets moved t
   choice and no engine guide in the app (decided 2026-12-20, for simplicity).
 - No bundled neural voice: it would make the app much larger and is not
   needed to stay offline and F-Droid friendly.
+- Open: on a Samsung phone the app sees only Google's speech engine, not Samsung's
+  (cause not investigated, decided 2026-12-20).
 
 ## Ideas not scheduled yet
 
