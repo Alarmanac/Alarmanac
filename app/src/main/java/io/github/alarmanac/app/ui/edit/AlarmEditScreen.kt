@@ -25,7 +25,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
@@ -210,7 +209,7 @@ private fun AlarmEditForm(
 
         // Lets the user hear the briefing without waiting for an alarm.
         if (uiState.readBriefing) {
-            OutlinedButton(onClick = onPreviewBriefing) { Text(stringResource(R.string.briefing_preview_listen)) }
+            Button(onClick = onPreviewBriefing) { Text(stringResource(R.string.briefing_preview_listen)) }
         }
 
         AdvancedOptions(
