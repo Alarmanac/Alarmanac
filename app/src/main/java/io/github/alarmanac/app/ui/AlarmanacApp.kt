@@ -94,6 +94,8 @@ fun AlarmanacApp() {
 
     // Secondary screen opened from the list's ⋮ menu.
     var page by rememberSaveable { mutableStateOf(Page.LIST) }
+    // Options was opened from the voice warning: it scrolls to the voice section.
+    var optionsAtVoice by rememberSaveable { mutableStateOf(false) }
     var showBugReportDialog by rememberSaveable { mutableStateOf(false) }
     val context = LocalContext.current
 
@@ -166,6 +168,8 @@ fun AlarmanacApp() {
                 calendars = calendars,
                 onOpenCalendars = { page = Page.CALENDARS },
                 onBack = { page = Page.LIST },
+                scrollToVoice = optionsAtVoice,
+                onScrolledToVoice = { optionsAtVoice = false },
             )
         } else {
             CalendarsScreen(
@@ -194,6 +198,7 @@ fun AlarmanacApp() {
         val listViewModel: AlarmListViewModel = viewModel(factory = AlarmListViewModel.Factory)
         val uiState by listViewModel.uiState.collectAsStateWithLifecycle()
         val issues by listViewModel.issues.collectAsStateWithLifecycle()
+        val voiceIssue by listViewModel.voiceIssue.collectAsStateWithLifecycle()
         val ringNotice by listViewModel.ringNotice.collectAsStateWithLifecycle()
         val deleted by listViewModel.deleted.collectAsStateWithLifecycle()
         LaunchedEffect(savedRingAt) {
@@ -216,6 +221,11 @@ fun AlarmanacApp() {
             onUndoSkip = listViewModel::undoSkip,
             issues = issues,
             onFixIssue = { openSettingsFor(context, it) },
+            voiceIssue = voiceIssue,
+            onFixVoice = {
+                optionsAtVoice = true
+                page = Page.OPTIONS
+            },
             onOpenOptions = { page = Page.OPTIONS },
             onReportBug = { showBugReportDialog = true },
             onOpenInfo = { page = Page.INFO },

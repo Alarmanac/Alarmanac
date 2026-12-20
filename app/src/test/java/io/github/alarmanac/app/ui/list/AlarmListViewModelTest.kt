@@ -1,5 +1,6 @@
 package io.github.alarmanac.app.ui.list
 
+import io.github.alarmanac.app.speech.VoiceIssue
 import io.github.alarmanac.app.alarm.ReliabilityIssue
 import io.github.alarmanac.app.data.Alarm
 import io.github.alarmanac.app.data.AlarmColor
@@ -15,6 +16,7 @@ import java.time.ZonedDateTime
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -266,5 +268,28 @@ class AlarmListViewModelTest {
         current = emptyList() // e.g. the user allowed notifications in Settings
         viewModel.refreshIssues()
         assertEquals(emptyList<ReliabilityIssue>(), viewModel.issues.value)
+    }
+
+    @Test
+    fun voiceIssue_onlyWhileAnEnabledAlarmReadsTheBriefing() = runTest(UnconfinedTestDispatcher()) {
+        val briefing = Alarm(id = 1, hour = 7, minute = 0, readBriefing = true)
+        val repository = FakeAlarmRepository(listOf(briefing))
+        var checks = 0
+        val viewModel = AlarmListViewModel(repository, voiceChecker = { checks++; VoiceIssue.NO_VOICE })
+        backgroundScope.launch { viewModel.voiceIssue.collect {} }
+
+        assertEquals(VoiceIssue.NO_VOICE, viewModel.voiceIssue.value)
+        viewModel.refreshIssues() // back to the front: checked again
+        assertEquals(2, checks)
+
+        repository.setEnabled(1, false) // the banner goes away with the alarm
+        assertNull(viewModel.voiceIssue.value)
+
+        viewModel.refreshIssues() // no alarm reads the briefing: the engine is not started
+        assertEquals(2, checks)
+
+        repository.setEnabled(1, true) // turned on again from the list: checked at once
+        assertEquals(VoiceIssue.NO_VOICE, viewModel.voiceIssue.value)
+        assertEquals(3, checks)
     }
 }

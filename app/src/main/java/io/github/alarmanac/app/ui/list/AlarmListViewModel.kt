@@ -16,6 +16,8 @@ import io.github.alarmanac.app.data.Alarm
 import io.github.alarmanac.app.data.AlarmColor
 import io.github.alarmanac.app.data.AlarmRepository
 import io.github.alarmanac.app.data.NEW_ALARM_ID
+import io.github.alarmanac.app.speech.VoiceIssue
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -23,8 +25,11 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -92,6 +97,9 @@ class AlarmListViewModel(
     private val now: () -> ZonedDateTime = { ZonedDateTime.now() },
     /** Emits at the start of every minute, so the countdown and the days stay current. */
     ticks: Flow<Unit> = minuteTicks(now),
+    /** Checks the briefing voice (it starts the speech engine, so it is slow). */
+    private val voiceChecker: suspend () -> VoiceIssue? = { null },
+    // Last, so that tests can pass it as a trailing lambda.
     private val reliabilityChecker: ReliabilityChecker = ReliabilityChecker { emptyList() },
 ) : ViewModel() {
 
@@ -114,6 +122,23 @@ class AlarmListViewModel(
     }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), AlarmListUiState())
 
+    // Bumped by [refreshIssues], to check the voice again.
+    private val voiceRefresh = MutableStateFlow(0)
+
+    /**
+     * A problem with the briefing voice, shown as a banner. Checked only while an enabled
+     * alarm reads the briefing (the check starts the speech engine), and again whenever
+     * that becomes true or the screen comes back to the front.
+     */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val voiceIssue: StateFlow<VoiceIssue?> =
+        combine(
+            repository.alarms.map { alarms -> alarms.any { it.enabled && it.readBriefing } }.distinctUntilChanged(),
+            voiceRefresh,
+        ) { needsVoice, _ -> needsVoice }
+            .mapLatest { needsVoice -> if (needsVoice) voiceChecker() else null }
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), null)
+
     private val _issues = MutableStateFlow<List<ReliabilityIssue>>(emptyList())
 
     /** Settings that stop alarms from working properly; shown as banners. */
@@ -122,6 +147,7 @@ class AlarmListViewModel(
     /** Reads the permission state again; called whenever the screen comes back to the front. */
     fun refreshIssues() {
         _issues.value = reliabilityChecker.currentIssues()
+        voiceRefresh.update { it + 1 }
     }
 
     private val _ringNotice = MutableStateFlow<ZonedDateTime?>(null)
@@ -210,7 +236,11 @@ class AlarmListViewModel(
         val Factory: ViewModelProvider.Factory = viewModelFactory {
             initializer {
                 val app = this[APPLICATION_KEY] as AlarmanacApplication
-                AlarmListViewModel(app.alarmRepository, reliabilityChecker = SystemReliabilityChecker(app))
+                AlarmListViewModel(
+                    app.alarmRepository,
+                    reliabilityChecker = SystemReliabilityChecker(app),
+                    voiceChecker = { app.checkVoice() },
+                )
             }
         }
     }

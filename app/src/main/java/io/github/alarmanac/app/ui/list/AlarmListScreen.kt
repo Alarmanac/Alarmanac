@@ -53,6 +53,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.platform.LocalAccessibilityManager
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -64,6 +65,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import io.github.alarmanac.app.R
 import io.github.alarmanac.app.alarm.ReliabilityIssue
+import io.github.alarmanac.app.speech.VoiceIssue
 import io.github.alarmanac.app.data.Alarm
 import io.github.alarmanac.app.data.AlarmColor
 import io.github.alarmanac.app.ui.dayName
@@ -96,6 +98,8 @@ fun AlarmListScreen(
     onUndoSkip: (id: Long) -> Unit = {},
     issues: List<ReliabilityIssue> = emptyList(),
     onFixIssue: (ReliabilityIssue) -> Unit = {},
+    voiceIssue: VoiceIssue? = null,
+    onFixVoice: () -> Unit = {},
     onOpenOptions: () -> Unit = {},
     onReportBug: () -> Unit = {},
     onOpenInfo: () -> Unit = {},
@@ -151,6 +155,14 @@ fun AlarmListScreen(
                 IssueBanner(
                     issue = issue,
                     onFix = { onFixIssue(issue) },
+                    modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp),
+                )
+            }
+            voiceIssue?.let { issue ->
+                Banner(
+                    text = voiceIssueText(issue),
+                    action = stringResource(R.string.voice_section),
+                    onAction = onFixVoice,
                     modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp),
                 )
             }
@@ -483,6 +495,24 @@ private fun IssueBanner(issue: ReliabilityIssue, onFix: () -> Unit, modifier: Mo
         ReliabilityIssue.FULL_SCREEN -> R.string.issue_full_screen
         ReliabilityIssue.EXACT_ALARMS -> R.string.issue_exact_alarms
     }
+    Banner(stringResource(text), stringResource(R.string.issue_open_settings), onFix, modifier)
+}
+
+/** What [VoiceIssue] means for the briefing, in the app language. */
+@Composable
+private fun voiceIssueText(issue: VoiceIssue): String = when (issue) {
+    VoiceIssue.NO_ENGINE -> stringResource(R.string.voice_issue_no_engine)
+    VoiceIssue.ENGINE_REMOVED -> stringResource(R.string.voice_issue_engine_removed)
+    VoiceIssue.NO_VOICE -> {
+        val locale = LocalConfiguration.current.locales[0]
+        stringResource(R.string.voice_issue_no_voice, locale.getDisplayLanguage(locale))
+    }
+    VoiceIssue.VOICE_REMOVED -> stringResource(R.string.voice_issue_voice_removed)
+}
+
+/** A problem that keeps alarms or the briefing from working, with a button to fix it. */
+@Composable
+private fun Banner(text: String, action: String, onAction: () -> Unit, modifier: Modifier = Modifier) {
     Card(
         modifier = modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(
@@ -491,15 +521,15 @@ private fun IssueBanner(issue: ReliabilityIssue, onFix: () -> Unit, modifier: Mo
         ),
     ) {
         Column(modifier = Modifier.padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 4.dp)) {
-            Text(text = stringResource(text), style = MaterialTheme.typography.bodyMedium)
+            Text(text = text, style = MaterialTheme.typography.bodyMedium)
             TextButton(
-                onClick = onFix,
+                onClick = onAction,
                 modifier = Modifier.align(Alignment.End),
                 colors = ButtonDefaults.textButtonColors(
                     contentColor = MaterialTheme.colorScheme.onErrorContainer,
                 ),
             ) {
-                Text(stringResource(R.string.issue_open_settings))
+                Text(action)
             }
         }
     }

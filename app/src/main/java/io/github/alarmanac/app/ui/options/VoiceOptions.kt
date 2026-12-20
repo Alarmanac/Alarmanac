@@ -81,6 +81,7 @@ fun VoiceSection(state: VoiceUiState, language: Locale, actions: VoiceActions) {
             }
         }
     }
+    if (state.voiceRemoved) Note(stringResource(R.string.voice_issue_voice_removed))
     if (state.missingLanguage) {
         Note(stringResource(R.string.voice_missing_language, language.getDisplayLanguage(language)))
         Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {

@@ -21,8 +21,15 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -52,6 +59,10 @@ fun OptionsScreen(
     voiceActions: VoiceActions,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
+    /** Opened from the voice warning above the alarms: scroll to "Briefing voice". */
+    scrollToVoice: Boolean = false,
+    /** Called once the screen has scrolled there. */
+    onScrolledToVoice: () -> Unit = {},
 ) {
     BackHandler(onBack = onBack)
     Scaffold(
@@ -64,10 +75,21 @@ fun OptionsScreen(
         },
     ) { innerPadding ->
         if (settings == null) return@Scaffold
+        val scroll = rememberScrollState()
+        // Top of the voice section inside the scrolled column; known after the first layout.
+        var voiceTop by remember { mutableStateOf<Int?>(null) }
+        LaunchedEffect(scrollToVoice, voiceTop, voice.loading) {
+            val top = voiceTop
+            // Wait for the voices: their notes change the height of the screen.
+            if (scrollToVoice && top != null && !voice.loading) {
+                scroll.animateScrollTo(top)
+                onScrolledToVoice()
+            }
+        }
         Column(
             modifier = Modifier
                 .padding(innerPadding)
-                .verticalScroll(rememberScrollState())
+                .verticalScroll(scroll)
                 .padding(vertical = 8.dp),
         ) {
             ChoiceGroup(
@@ -103,7 +125,9 @@ fun OptionsScreen(
             )
             SectionTitle(R.string.options_briefing)
             CalendarsEntry(calendars, settings.excludedCalendarIds, onClick = onOpenCalendars)
-            VoiceSection(voice, voiceLanguage, voiceActions)
+            Column(modifier = Modifier.onGloballyPositioned { voiceTop = it.positionInParent().y.toInt() }) {
+                VoiceSection(voice, voiceLanguage, voiceActions)
+            }
         }
     }
 }

@@ -24,6 +24,9 @@ import io.github.alarmanac.app.data.SettingsRepository
 import io.github.alarmanac.app.speech.BriefingSpeaker
 import io.github.alarmanac.app.speech.TtsBriefingSpeaker
 import io.github.alarmanac.app.speech.VoiceSettings
+import io.github.alarmanac.app.speech.TtsVoiceCatalog
+import io.github.alarmanac.app.speech.VoiceIssue
+import io.github.alarmanac.app.speech.voiceIssue
 import io.github.alarmanac.app.widget.ClockWidgetProvider
 import java.io.File
 import kotlinx.coroutines.CoroutineScope
@@ -68,6 +71,17 @@ class AlarmanacApplication : Application() {
         TtsBriefingSpeaker(this) {
             settingsRepository.settings.first().let { VoiceSettings(it.ttsEngine, it.ttsVoice, it.speechRate) }
         }
+    }
+
+    /**
+     * Checks that the briefing can be read with the voice chosen in Options, in the app
+     * language. Starts the speech engine for a moment.
+     */
+    suspend fun checkVoice(): VoiceIssue? {
+        val settings = settingsRepository.settings.first()
+        val data = TtsVoiceCatalog(this).load(settings.ttsEngine)
+        // The app's resources follow the per-app language.
+        return voiceIssue(data, settings.ttsEngine, settings.ttsVoice, resources.configuration.locales[0])
     }
 
     val settingsRepository: SettingsRepository by lazy {

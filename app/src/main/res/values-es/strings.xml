@@ -252,4 +252,9 @@
         <item quantity="many">%1$s a las %2$s</item>
         <item quantity="other">%1$s a las %2$s</item>
     </plurals>
+    <!-- Banners above the alarm list when the briefing voice has a problem -->
+    <string name="voice_issue_no_engine">Ningún motor de voz funciona: la lectura no es posible.</string>
+    <string name="voice_issue_engine_removed">El motor de voz elegido se desinstaló: la lectura usa el predeterminado.</string>
+    <string name="voice_issue_no_voice">Ninguna voz en %1$s funciona sin internet: la lectura podría hacerse en otro idioma o no hacerse.</string>
+    <string name="voice_issue_voice_removed">La voz elegida ya no está disponible sin conexión: la lectura usa otra voz.</string>
 </resources>

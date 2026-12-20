@@ -157,4 +157,16 @@ class VoiceOptionsViewModelTest {
         assertFalse(vm.state.value.testing)
         assertEquals(1, spoken.size)
     }
+
+    @Test
+    fun storedVoiceGone_isReported() = runTest(UnconfinedTestDispatcher()) {
+        val vm = viewModel(settings = FakeSettings(AppSettings(ttsVoice = "it-network")))
+        backgroundScope.launch { vm.state.collect {} }
+        vm.refresh()
+        assertTrue(vm.state.value.voiceRemoved)
+        assertNull(vm.state.value.selectedVoice)
+
+        vm.selectVoice("it-local")
+        assertFalse(vm.state.value.voiceRemoved)
+    }
 }

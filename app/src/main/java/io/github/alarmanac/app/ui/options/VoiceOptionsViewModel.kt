@@ -34,6 +34,7 @@ import kotlinx.coroutines.launch
  * @property defaultEngine the system default engine, shown next to "System default".
  * @property voices the engine's offline voices for the app language, in display order.
  * @property selectedVoice the stored voice; null = automatic.
+ * @property voiceRemoved a voice was chosen, but it is no longer an offline voice of the engine.
  * @property testing "Test the voice" is speaking.
  */
 data class VoiceUiState(
@@ -44,6 +45,7 @@ data class VoiceUiState(
     val defaultEngine: TtsEngine? = null,
     val voices: List<VoiceInfo> = emptyList(),
     val selectedVoice: String? = null,
+    val voiceRemoved: Boolean = false,
     val rate: SpeechRate = SpeechRate.NORMAL,
     val testing: Boolean = false,
 ) {
@@ -84,6 +86,8 @@ class VoiceOptionsViewModel(
             defaultEngine = catalog.defaultEngine,
             voices = catalog.voices,
             selectedVoice = settings.ttsVoice?.takeIf { name -> catalog.voices.any { it.name == name } },
+            voiceRemoved = !catalog.loading && settings.ttsVoice != null && catalog.voices.isNotEmpty() &&
+                catalog.voices.none { it.name == settings.ttsVoice },
             rate = settings.speechRate,
             testing = testing,
         )

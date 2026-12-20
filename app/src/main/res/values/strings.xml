@@ -259,4 +259,10 @@
         <item quantity="one">%1$s at %2$s</item>
         <item quantity="other">%1$s at %2$s</item>
     </plurals>
+    <!-- Banners above the alarm list when the briefing voice has a problem -->
+    <string name="voice_issue_no_engine">No speech engine works: the briefing cannot be read.</string>
+    <string name="voice_issue_engine_removed">The speech engine you chose was removed: the briefing uses the default one.</string>
+    <!-- %1$s: the app language, e.g. "Italian" -->
+    <string name="voice_issue_no_voice">No %1$s voice works without internet: the briefing may be read in another language, or not at all.</string>
+    <string name="voice_issue_voice_removed">The voice you chose is no longer available offline: the briefing uses another voice.</string>
 </resources>

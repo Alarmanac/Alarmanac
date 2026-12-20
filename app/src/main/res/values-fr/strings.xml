@@ -251,4 +251,9 @@
         <item quantity="many">%1$s à %2$s</item>
         <item quantity="other">%1$s à %2$s</item>
     </plurals>
+    <!-- Banners above the alarm list when the briefing voice has a problem -->
+    <string name="voice_issue_no_engine">Aucun moteur vocal ne fonctionne\u00A0: la lecture est impossible.</string>
+    <string name="voice_issue_engine_removed">Le moteur vocal choisi a été désinstallé\u00A0: la lecture utilise celui par défaut.</string>
+    <string name="voice_issue_no_voice">Aucune voix en %1$s ne fonctionne sans internet\u00A0: la lecture pourrait se faire dans une autre langue, ou pas du tout.</string>
+    <string name="voice_issue_voice_removed">La voix choisie n\'est plus disponible hors connexion\u00A0: la lecture utilise une autre voix.</string>
 </resources>

@@ -255,4 +255,9 @@
         <item quantity="many">%1$s alle %2$s</item>
         <item quantity="other">%1$s alle %2$s</item>
     </plurals>
+    <!-- Banners above the alarm list when the briefing voice has a problem -->
+    <string name="voice_issue_no_engine">Nessun motore vocale funziona: la lettura degli impegni non è possibile.</string>
+    <string name="voice_issue_engine_removed">Il motore vocale scelto è stato disinstallato: la lettura usa quello predefinito.</string>
+    <string name="voice_issue_no_voice">Nessuna voce in %1$s funziona senza internet: gli impegni potrebbero essere letti in un\'altra lingua o non essere letti.</string>
+    <string name="voice_issue_voice_removed">La voce scelta non è più disponibile offline: la lettura usa un\'altra voce.</string>
 </resources>
