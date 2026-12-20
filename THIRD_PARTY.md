@@ -8,6 +8,7 @@ Everything listed here is used under a license compatible with GPL-3.0.
 |---|---|---|
 | `app/src/main/res/drawable/ic_add.xml` | "add" icon, [Material Icons](https://github.com/google/material-design-icons) by Google | Apache-2.0 |
 | `app/src/main/res/drawable/ic_alarm.xml` | "alarm" icon, Material Icons by Google | Apache-2.0 |
+| `app/src/main/res/drawable/ic_widget_alarm.xml` | "alarm" icon, Material Icons by Google (smaller copy for the widget) | Apache-2.0 |
 | `app/src/main/res/drawable/ic_arrow_back.xml` | "arrow_back" icon, Material Icons by Google | Apache-2.0 |
 | `app/src/main/res/drawable/ic_more_vert.xml` | "more_vert" icon, Material Icons by Google | Apache-2.0 |
 | `app/src/main/res/drawable/ic_expand_more.xml` | "expand_more" icon, Material Icons by Google | Apache-2.0 |

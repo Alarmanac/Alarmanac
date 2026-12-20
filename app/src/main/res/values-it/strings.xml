@@ -247,4 +247,12 @@
     <string name="voice_guide_espeak">eSpeak NG: open source, su F-Droid. Molte lingue, ma una voce più robotica.</string>
     <string name="voice_guide_espeak_button">Apri su F-Droid</string>
     <string name="voice_guide_after">Dopo averne installato uno, sceglilo in \"Motore vocale\".</string>
+    <!-- Home screen clock widget -->
+    <string name="widget_description">Ora, data e la prossima sveglia</string>
+    <string name="widget_next_alarm_description">Prossima sveglia: %1$s</string>
+    <plurals name="widget_next_alarm">
+        <item quantity="one">%1$s all\'%2$s</item>
+        <item quantity="many">%1$s alle %2$s</item>
+        <item quantity="other">%1$s alle %2$s</item>
+    </plurals>
 </resources>

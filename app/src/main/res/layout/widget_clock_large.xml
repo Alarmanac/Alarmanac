@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home screen clock widget, large size: time, date and the next Alarmanac alarm.
+     White text with a soft shadow, so it reads on light and dark wallpapers. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center_vertical|start"
+    android:orientation="vertical"
+    android:paddingHorizontal="12dp">
+
+    <TextClock
+        android:id="@+id/widget_time"
+        style="@style/Widget.Alarmanac.ClockText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-light"
+        android:includeFontPadding="false"
+        android:textSize="64sp" />
+
+    <!-- A TextView, not a TextClock: a TextClock would name the day in the launcher's
+         language, not the app's. The app redraws it at midnight. -->
+    <TextView
+        android:id="@+id/widget_date"
+        style="@style/Widget.Alarmanac.ClockText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="16sp" />
+
+    <TextView
+        android:id="@+id/widget_next_alarm"
+        style="@style/Widget.Alarmanac.ClockText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:drawableStart="@drawable/ic_widget_alarm"
+        android:drawablePadding="6dp"
+        android:visibility="gone"
+        android:gravity="center_vertical"
+        android:textSize="14sp" />
+</LinearLayout>

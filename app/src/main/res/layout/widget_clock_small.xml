@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home screen clock widget, small size: time and the next Alarmanac alarm, no date. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center_vertical|start"
+    android:orientation="vertical"
+    android:paddingHorizontal="8dp">
+
+    <TextClock
+        android:id="@+id/widget_time"
+        style="@style/Widget.Alarmanac.ClockText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-light"
+        android:includeFontPadding="false"
+        android:textSize="40sp" />
+
+    <TextView
+        android:id="@+id/widget_next_alarm"
+        style="@style/Widget.Alarmanac.ClockText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:drawableStart="@drawable/ic_widget_alarm"
+        android:drawablePadding="4dp"
+        android:visibility="gone"
+        android:gravity="center_vertical"
+        android:textSize="12sp" />
+</LinearLayout>

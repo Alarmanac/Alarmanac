@@ -249,4 +249,14 @@
     <string name="voice_guide_espeak">eSpeak NG: open source, on F-Droid. Many languages, but a more robotic voice.</string>
     <string name="voice_guide_espeak_button">Open on F-Droid</string>
     <string name="voice_guide_after">After installing one, choose it under \"Speech engine\".</string>
+    <!-- Home screen clock widget -->
+    <string name="widget_description">Time, date and your next alarm</string>
+    <!-- %1$s: the next alarm, e.g. "Tomorrow at 18:30" -->
+    <string name="widget_next_alarm_description">Next alarm: %1$s</string>
+    <!-- Next alarm on the widget. %1$s: day ("Tomorrow", "Wednesday" or a date), %2$s: time.
+         Quantity: the hour shown on the clock (0-23 or 1-12), as in briefing_at. -->
+    <plurals name="widget_next_alarm">
+        <item quantity="one">%1$s at %2$s</item>
+        <item quantity="other">%1$s at %2$s</item>
+    </plurals>
 </resources>

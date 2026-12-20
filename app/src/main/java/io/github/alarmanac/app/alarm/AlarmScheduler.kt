@@ -51,6 +51,9 @@ class AlarmScheduler(
     private val notices: UpcomingNotices = UpcomingNotices.None,
     /** Lead time of the upcoming-alarm notification, read from the options when needed. */
     private val noticeMinutes: suspend () -> Int = { 0 },
+    /** Called after every change, e.g. to redraw the clock widget with the next alarm. */
+    private val afterChange: () -> Unit = {},
+    // Last, so that tests can pass the clock as a trailing lambda.
     private val now: () -> ZonedDateTime = { ZonedDateTime.now() },
 ) {
     /**
@@ -71,10 +74,12 @@ class AlarmScheduler(
         } else {
             notices.set(alarm.id, notice.showAt.toInstant().toEpochMilli())
         }
+        afterChange()
     }
 
     fun cancel(alarmId: Long) {
         clock.cancel(alarmId)
         notices.cancel(alarmId)
+        afterChange()
     }
 }

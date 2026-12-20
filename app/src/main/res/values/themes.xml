@@ -2,4 +2,14 @@
 <resources>
 
     <style name="Theme.Alarmanac" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <!-- Text of the home screen clock widget: white with a soft shadow, readable on any wallpaper. -->
+    <style name="Widget.Alarmanac.ClockText" parent="">
+        <item name="android:textColor">@android:color/white</item>
+        <item name="android:shadowColor">#99000000</item>
+        <item name="android:shadowDy">1</item>
+        <item name="android:shadowRadius">4</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+    </style>
 </resources>

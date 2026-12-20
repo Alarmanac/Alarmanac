@@ -12,6 +12,9 @@ project uses [Semantic Versioning](https://semver.org/).
   speed (slow, normal, fast) and test the voice. When the engine has no voice for the
   app language, a button opens its voice download; a short guide lists free offline
   engines.
+- Home screen clock widget: time, date and the next alarm ("Tomorrow at 18:30").
+  Resizable; at small sizes it shows the time and the next alarm only. A tap opens
+  the app.
 
 ### Changed
 

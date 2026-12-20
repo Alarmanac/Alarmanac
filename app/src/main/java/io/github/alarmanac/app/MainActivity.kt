@@ -10,6 +10,7 @@ import io.github.alarmanac.app.alarm.RingingAlarm
 import io.github.alarmanac.app.ui.ring.RingActivity
 import io.github.alarmanac.app.ui.AlarmanacApp
 import io.github.alarmanac.app.ui.setAlarmanacContent
+import io.github.alarmanac.app.widget.ClockWidgetProvider
 import kotlinx.coroutines.launch
 
 /**
@@ -26,6 +27,12 @@ class MainActivity : ComponentActivity() {
             AlarmanacApp()
         }
         showRingScreenWhileRinging()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        // The app language or time format may have changed: redraw the clock widget.
+        ClockWidgetProvider.requestUpdate(this)
     }
 
     /**
