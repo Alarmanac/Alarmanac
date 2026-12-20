@@ -46,11 +46,14 @@ android {
     }
 }
 
-/** Copies the repository's CHANGELOG.md into the app's assets, so there is one source. */
+/**
+ * Copies the repository's release notes (folder release-notes, one file per language) into
+ * the app's assets for "What's new", so there is one source for the app and Play Console.
+ */
 abstract class CopyChangelogTask : DefaultTask() {
-    @get:InputFile
-    @get:PathSensitive(PathSensitivity.NONE)
-    abstract val changelog: RegularFileProperty
+    @get:InputDirectory
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val notes: DirectoryProperty
 
     @get:OutputDirectory
     abstract val outputDir: DirectoryProperty
@@ -60,12 +63,12 @@ abstract class CopyChangelogTask : DefaultTask() {
         val out = outputDir.get().asFile
         out.deleteRecursively()
         out.mkdirs()
-        changelog.get().asFile.copyTo(out.resolve("CHANGELOG.md"))
+        notes.get().asFile.copyRecursively(out.resolve("release-notes"))
     }
 }
 
 val copyChangelog = tasks.register<CopyChangelogTask>("copyChangelog") {
-    changelog.set(rootProject.layout.projectDirectory.file("CHANGELOG.md"))
+    notes.set(rootProject.layout.projectDirectory.dir("release-notes"))
 }
 
 androidComponents {
@@ -101,4 +104,28 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
+}
+/**
+ * Writes the newest section of every release-notes file in the format Play Console
+ * expects ("<en-US> … </en-US>"), to paste as the release notes of a new release.
+ * Run `./gradlew playReleaseNotes`; the result is in build/play-release-notes.txt.
+ */
+tasks.register("playReleaseNotes") {
+    val notes = rootProject.layout.projectDirectory.dir("release-notes").asFile
+    val out = layout.buildDirectory.file("play-release-notes.txt")
+    inputs.dir(notes)
+    outputs.file(out)
+    doLast {
+        val text = notes.listFiles { f -> f.name.endsWith(".md") }!!.sortedBy { it.name }.joinToString("\n") { file ->
+            val tag = file.name.removeSuffix(".md")
+            val section = file.readText().lines()
+                .dropWhile { !it.startsWith("## ") }.drop(1)
+                .takeWhile { !it.startsWith("## ") }
+                .joinToString("\n").trim()
+                .replace(Regex("(?m)^- "), "• ")
+            "<$tag>\n$section\n</$tag>"
+        }
+        out.get().asFile.writeText(text + "\n")
+        println(out.get().asFile)
+    }
 }

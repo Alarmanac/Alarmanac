@@ -61,8 +61,9 @@ Working now:
 - Home screen clock widget with the date and the next alarm; resizable.
 - Options: 12/24-hour format and light/dark theme, each "Same as system" by default,
   and "Select calendars" to choose which calendars the briefing reads.
-- Info screen with version, changelog and source code link; "Report a bug" opens the
-  GitHub issue form in the browser; "Email" writes to the project.
+- Info screen with version, "What's new" (short release notes in the app language)
+  and source code link; "Report a bug" opens the GitHub issue form in the browser;
+  "Email" writes to the project.
 - After the app closes because of an error, the next start offers to send a report
   by email or on GitHub; nothing is sent automatically.
 - English, Italian, Spanish, French, German and Portuguese (Brazil).
@@ -130,7 +131,8 @@ GitHub account. The in-app entry opens the form in the browser with the app vers
 Android version, phone model and app language filled in; the app itself sends nothing.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Third-party material and its licenses are
-listed in [THIRD_PARTY.md](THIRD_PARTY.md); changes in [CHANGELOG.md](CHANGELOG.md).
+listed in [THIRD_PARTY.md](THIRD_PARTY.md); changes in [CHANGELOG.md](CHANGELOG.md)
+(short notes for users, by language, in [release-notes](release-notes)).
 
 ## License
 

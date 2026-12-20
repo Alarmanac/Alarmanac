@@ -6,6 +6,11 @@ project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- "What's new" shows short release notes in the app language, the same as on
+  Google Play. This technical changelog stays in English on GitHub.
+
 ## [0.5.0] - 2026-12-20
 
 ### Added

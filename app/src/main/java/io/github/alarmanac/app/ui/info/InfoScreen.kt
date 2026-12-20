@@ -137,20 +137,20 @@ internal fun AppLogo(modifier: Modifier = Modifier, size: Dp = 144.dp) {
     }
 }
 
-/** "What's new": the changelog bundled in the app (CHANGELOG.md, copied at build time). */
+/** "What's new": the release notes bundled in the app, in the app language (copied at build time). */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ChangelogScreen(onBack: () -> Unit, onHome: () -> Unit, modifier: Modifier = Modifier) {
     BackHandler(onBack = onBack)
     val context = LocalContext.current
-    val blocks = remember {
+    val locale = LocalConfiguration.current.locales[0]
+    val blocks = remember(locale) {
         parseChangelog(
-            context.assets.open(CHANGELOG_ASSET).bufferedReader().use { it.readText() },
+            context.assets.open(releaseNotesAsset(locale)).bufferedReader().use { it.readText() },
         )
     }
     // Read on first use only.
     val data = remember { lazy { ChangelogData.read(context.assets.open(ChangelogData.ASSET).use { it.readBytes() }) } }
-    val locale = LocalConfiguration.current.locales[0]
     val taps = remember { ChangelogTaps() }
     var toast by remember { mutableStateOf<Toast?>(null) }
     var showSlides by remember { mutableStateOf(false) }
@@ -285,8 +285,6 @@ private fun withCode(text: String): AnnotatedString = buildAnnotatedString {
         }
     }
 }
-
-private const val CHANGELOG_ASSET = "CHANGELOG.md"
 
 @Preview(showBackground = true)
 @Composable

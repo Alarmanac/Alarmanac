@@ -94,3 +94,19 @@ private val BRACKETED = Regex("""\[([^\]]+)]""")
 /** "[text](url)" becomes "text"; "[0.1.0]" becomes "0.1.0". */
 private fun inline(text: String): String =
     text.replace(LINK, "$1").replace(BRACKETED, "$1")
+
+/** Language files in the release-notes folder, by language code; English is the fallback. */
+private val RELEASE_NOTES_FILES = mapOf(
+    "it" to "it-IT",
+    "es" to "es-ES",
+    "fr" to "fr-FR",
+    "de" to "de-DE",
+    "pt" to "pt-BR",
+)
+
+/**
+ * Asset path of the release notes shown in "What's new" for [locale] (the app language):
+ * the file of that language, or the English one for any other language.
+ */
+fun releaseNotesAsset(locale: java.util.Locale): String =
+    "release-notes/${RELEASE_NOTES_FILES[locale.language] ?: "en-US"}.md"
