@@ -153,6 +153,7 @@
 
     <!-- Debug-only preview of the briefing -->
     <string name="briefing_preview">Vista previa del resumen</string>
+    <string name="briefing_preview_listen">Escuchar una vista previa</string>
     <string name="briefing_preview_no_access">El acceso al calendario está desactivado.</string>
 
     <!-- Overflow menu of the alarm list -->

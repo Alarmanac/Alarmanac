@@ -155,6 +155,7 @@
 
     <!-- Preview of the briefing in the alarm detail -->
     <string name="briefing_preview">Preview briefing</string>
+    <string name="briefing_preview_listen">Listen to a preview</string>
     <string name="briefing_preview_no_access">Calendar access is off.</string>
 
     <!-- Overflow menu of the alarm list -->

@@ -210,7 +210,7 @@ private fun AlarmEditForm(
 
         // Lets the user hear the briefing without waiting for an alarm.
         if (uiState.readBriefing) {
-            OutlinedButton(onClick = onPreviewBriefing) { Text(stringResource(R.string.briefing_preview)) }
+            OutlinedButton(onClick = onPreviewBriefing) { Text(stringResource(R.string.briefing_preview_listen)) }
         }
 
         AdvancedOptions(

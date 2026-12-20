@@ -154,6 +154,7 @@
 
     <!-- Debug-only preview of the briefing -->
     <string name="briefing_preview">Prévia do resumo</string>
+    <string name="briefing_preview_listen">Ouvir uma prévia</string>
     <string name="briefing_preview_no_access">O acesso à agenda está desativado.</string>
 
     <!-- Overflow menu of the alarm list -->

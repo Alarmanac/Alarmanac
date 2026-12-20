@@ -156,6 +156,7 @@
 
     <!-- Anteprima del riepilogo (solo build di debug) -->
     <string name="briefing_preview">Anteprima del riepilogo</string>
+    <string name="briefing_preview_listen">Ascolta un\'anteprima</string>
 
     <!-- Menu della lista sveglie -->
     <string name="action_more_options">Altre opzioni</string>

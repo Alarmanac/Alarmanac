@@ -143,6 +143,7 @@
 
     <!-- Debug-only preview of the briefing -->
     <string name="briefing_preview">Vorschau der Ansage</string>
+    <string name="briefing_preview_listen">Vorschau anhören</string>
     <string name="briefing_preview_no_access">Der Kalenderzugriff ist deaktiviert.</string>
 
     <!-- Overflow menu of the alarm list -->
