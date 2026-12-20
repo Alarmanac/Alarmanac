@@ -236,8 +236,7 @@
     <!-- %1$s: the language, e.g. "English" -->
     <string name="voice_missing_language">There is no offline voice in %1$s. Download one.</string>
     <string name="voice_download">Download voices</string>
-    <string name="voice_download_unavailable">This engine has no screen to download voices. Look for them in its settings.</string>
-    <string name="voice_no_engine">No speech engine is installed, so the events cannot be read aloud. Install one from your app store.</string>
+    <string name="voice_no_engine">No speech engine is installed, so the events cannot be read aloud. Download the voices with the button below.</string>
     <!-- Home screen clock widget -->
     <string name="widget_description">Time, date and your next alarm</string>
     <!-- %1$s: the next alarm, e.g. "Tomorrow at 18:30" -->

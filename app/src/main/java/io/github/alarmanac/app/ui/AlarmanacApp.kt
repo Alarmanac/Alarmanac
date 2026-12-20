@@ -36,7 +36,7 @@ import io.github.alarmanac.app.ui.options.OptionsScreen
 import io.github.alarmanac.app.ui.options.OptionsViewModel
 import io.github.alarmanac.app.ui.options.VoiceActions
 import io.github.alarmanac.app.ui.options.VoiceOptionsViewModel
-import io.github.alarmanac.app.ui.options.openVoiceDownload
+import io.github.alarmanac.app.ui.options.openVoicesStorePage
 import androidx.compose.ui.platform.LocalConfiguration
 import io.github.alarmanac.app.ui.edit.AlarmEditScreen
 import io.github.alarmanac.app.ui.edit.AlarmEditViewModel
@@ -143,7 +143,7 @@ fun AlarmanacApp() {
         if (page == Page.OPTIONS) {
             val voiceViewModel: VoiceOptionsViewModel = viewModel(factory = VoiceOptionsViewModel.Factory)
             val voice by voiceViewModel.state.collectAsStateWithLifecycle()
-            // Also after returning from the voice download, where a voice may have been
+            // Also after returning from the store, where a voice may have been
             // installed. Leaving Options stops "Test the voice".
             LifecycleResumeEffect(voiceViewModel) {
                 voiceViewModel.refresh()
@@ -156,7 +156,7 @@ fun AlarmanacApp() {
                     onSelectVoice = voiceViewModel::selectVoice,
                     onRateChange = voiceViewModel::setRate,
                     onTest = voiceViewModel::testVoice,
-                    onDownloadVoices = { openVoiceDownload(context, voice.defaultEngine) },
+                    onDownloadVoices = { openVoicesStorePage(context) },
                 ),
                 settings = settings,
                 onTimeFormatChange = optionsViewModel::setTimeFormat,

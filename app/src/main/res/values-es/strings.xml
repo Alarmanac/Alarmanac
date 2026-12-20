@@ -231,8 +231,7 @@
     <string name="voice_test_sentence">Buenos días. Esta es la voz que leerá tus eventos.</string>
     <string name="voice_missing_language">No hay una voz sin conexión en %1$s. Descarga una.</string>
     <string name="voice_download">Descargar voces</string>
-    <string name="voice_download_unavailable">Este motor no tiene una pantalla para descargar voces. Búscalas en sus ajustes.</string>
-    <string name="voice_no_engine">No hay ningún motor de voz instalado, así que los eventos no se pueden leer en voz alta. Instala uno desde tu tienda de aplicaciones.</string>
+    <string name="voice_no_engine">No hay ningún motor de voz instalado, así que los eventos no se pueden leer en voz alta. Descarga las voces con el botón de abajo.</string>
     <!-- Home screen clock widget -->
     <string name="widget_description">Hora, fecha y tu próxima alarma</string>
     <string name="widget_next_alarm_description">Próxima alarma: %1$s</string>

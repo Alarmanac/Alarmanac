@@ -234,8 +234,7 @@
     <string name="voice_test_sentence">Buongiorno. Questa è la voce che leggerà i tuoi impegni.</string>
     <string name="voice_missing_language">Non c\'è una voce offline in %1$s. Scaricane una.</string>
     <string name="voice_download">Scarica le voci</string>
-    <string name="voice_download_unavailable">Questo motore non ha una schermata per scaricare le voci. Cercale nelle sue impostazioni.</string>
-    <string name="voice_no_engine">Non è installato nessun motore vocale, quindi gli impegni non possono essere letti. Installane uno dallo store delle app.</string>
+    <string name="voice_no_engine">Non è installato nessun motore vocale, quindi gli impegni non possono essere letti. Scarica le voci con il pulsante qui sotto.</string>
     <!-- Home screen clock widget -->
     <string name="widget_description">Ora, data e la prossima sveglia</string>
     <string name="widget_next_alarm_description">Prossima sveglia: %1$s</string>

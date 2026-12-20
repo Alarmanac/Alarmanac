@@ -232,8 +232,7 @@
     <string name="voice_test_sentence">Bom dia. Esta é a voz que vai ler seus compromissos.</string>
     <string name="voice_missing_language">Não há uma voz off-line em %1$s. Baixe uma.</string>
     <string name="voice_download">Baixar vozes</string>
-    <string name="voice_download_unavailable">Este mecanismo não tem uma tela para baixar vozes. Procure nas configurações dele.</string>
-    <string name="voice_no_engine">Nenhum mecanismo de voz está instalado, então os compromissos não podem ser lidos em voz alta. Instale um na sua loja de apps.</string>
+    <string name="voice_no_engine">Nenhum mecanismo de voz está instalado, então os compromissos não podem ser lidos em voz alta. Baixe as vozes com o botão abaixo.</string>
     <!-- Home screen clock widget -->
     <string name="widget_description">Hora, data e seu próximo alarme</string>
     <string name="widget_next_alarm_description">Próximo alarme: %1$s</string>

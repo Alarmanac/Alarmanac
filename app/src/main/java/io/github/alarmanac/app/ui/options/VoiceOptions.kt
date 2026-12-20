@@ -45,8 +45,8 @@ class VoiceActions(
 
 /**
  * "Briefing voice": voice of the system default engine, speed, a test button, and a
- * warning with a download button when that engine has no offline voice for the app
- * language.
+ * button to the voices on Google Play when there is no offline voice for the app
+ * language (or no engine at all).
  */
 @Composable
 fun VoiceSection(state: VoiceUiState, language: Locale, actions: VoiceActions) {
@@ -77,7 +77,9 @@ fun VoiceSection(state: VoiceUiState, language: Locale, actions: VoiceActions) {
     if (state.voiceRemoved) Note(stringResource(R.string.voice_issue_voice_removed))
     if (state.missingLanguage) {
         Note(stringResource(R.string.voice_missing_language, language.getDisplayLanguage(language)))
-        Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
+    }
+    if (state.missingLanguage || state.noEngine) {
+        Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
             Button(onClick = actions.onDownloadVoices, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.voice_download))
             }

@@ -1,27 +1,14 @@
 package io.github.alarmanac.app.ui.options
 
-import android.content.ActivityNotFoundException
 import android.content.Context
-import android.content.Intent
-import android.speech.tts.TextToSpeech
-import android.widget.Toast
-import io.github.alarmanac.app.R
+import io.github.alarmanac.app.ui.info.openInBrowser
 
 /**
- * Opens the screen where [engine] (package name; null = default engine) downloads its
- * voices. Android documents this action for "the platform engine"; the engine package is
- * tried first and, if it does not answer, any engine that does.
+ * Page of Speech Services by Google on Google Play: free offline voices in many
+ * languages. Opened by "Download voices" when the phone has no offline voice for the
+ * app language.
  */
-fun openVoiceDownload(context: Context, engine: String?) {
-    val intent = Intent(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-    val attempts = listOfNotNull(engine?.let { Intent(intent).setPackage(it) }, intent)
-    for (attempt in attempts) {
-        try {
-            context.startActivity(attempt)
-            return
-        } catch (_: ActivityNotFoundException) {
-            // Try the next one.
-        }
-    }
-    Toast.makeText(context, R.string.voice_download_unavailable, Toast.LENGTH_LONG).show()
-}
+const val VOICES_STORE_PAGE = "https://play.google.com/store/apps/details?id=com.google.android.tts"
+
+/** Opens [VOICES_STORE_PAGE] in the store app or the browser. */
+fun openVoicesStorePage(context: Context) = openInBrowser(context, VOICES_STORE_PAGE)
