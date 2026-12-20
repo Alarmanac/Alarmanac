@@ -89,6 +89,19 @@
         <item quantity="many">%d alarmes supprimées</item>
         <item quantity="other">%d alarmes supprimées</item>
     </plurals>
+    <string name="action_duplicate">Dupliquer</string>
+    <string name="action_skip_next">Ignorer la prochaine</string>
+    <plurals name="alarms_duplicated">
+        <item quantity="one">%d alarme dupliquée</item>
+        <item quantity="many">%d alarmes dupliquées</item>
+        <item quantity="other">%d alarmes dupliquées</item>
+    </plurals>
+    <plurals name="alarms_skipped">
+        <item quantity="one">Prochaine sonnerie ignorée pour %d alarme</item>
+        <item quantity="many">Prochaine sonnerie ignorée pour %d alarmes</item>
+        <item quantity="other">Prochaine sonnerie ignorée pour %d alarmes</item>
+    </plurals>
+    <string name="alarms_skip_none">Aucune des alarmes sélectionnées n\'est activée</string>
 
     <!-- Notifications -->
     <string name="notification_channel_ringing">Alarmes en cours</string>

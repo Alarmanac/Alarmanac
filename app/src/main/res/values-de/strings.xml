@@ -84,6 +84,17 @@
         <item quantity="one">%d Wecker gelöscht</item>
         <item quantity="other">%d Wecker gelöscht</item>
     </plurals>
+    <string name="action_duplicate">Duplizieren</string>
+    <string name="action_skip_next">Nächsten überspringen</string>
+    <plurals name="alarms_duplicated">
+        <item quantity="one">%d Wecker dupliziert</item>
+        <item quantity="other">%d Wecker dupliziert</item>
+    </plurals>
+    <plurals name="alarms_skipped">
+        <item quantity="one">Nächstes Klingeln bei %d Wecker übersprungen</item>
+        <item quantity="other">Nächstes Klingeln bei %d Weckern übersprungen</item>
+    </plurals>
+    <string name="alarms_skip_none">Keiner der ausgewählten Wecker ist eingeschaltet</string>
 
     <!-- Notifications -->
     <string name="notification_channel_ringing">Klingelnde Wecker</string>

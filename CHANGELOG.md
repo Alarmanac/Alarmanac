@@ -6,6 +6,11 @@ project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- "Duplicate" and "Skip next ring" in the ⋮ menu of the list selection (long press on
+  an alarm), for one or more alarms, with Undo. Copies are off until you turn them on.
+
 ### Changed
 
 - "What's new" shows short release notes in the app language, the same as on

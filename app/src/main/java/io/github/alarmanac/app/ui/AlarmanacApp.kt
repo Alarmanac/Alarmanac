@@ -197,7 +197,7 @@ fun AlarmanacApp() {
         val issues by listViewModel.issues.collectAsStateWithLifecycle()
         val voiceIssue by listViewModel.voiceIssue.collectAsStateWithLifecycle()
         val ringNotice by listViewModel.ringNotice.collectAsStateWithLifecycle()
-        val deleted by listViewModel.deleted.collectAsStateWithLifecycle()
+        val lastChange by listViewModel.lastChange.collectAsStateWithLifecycle()
         LaunchedEffect(savedRingAt) {
             savedRingAt?.let { listViewModel.showRingNotice(Instant.ofEpochMilli(it).atZone(ZoneId.systemDefault())) }
             savedRingAt = null
@@ -233,10 +233,12 @@ fun AlarmanacApp() {
                 onSelectAll = listViewModel::selectAll,
                 onClear = listViewModel::clearSelection,
                 onDelete = listViewModel::deleteSelected,
+                onDuplicate = listViewModel::duplicateSelected,
+                onSkipNext = listViewModel::skipNextSelected,
             ),
-            deleted = deleted,
-            onUndoDelete = listViewModel::undoDelete,
-            onDeletedShown = listViewModel::deletedShown,
+            lastChange = lastChange,
+            onUndo = listViewModel::undo,
+            onChangeShown = listViewModel::changeShown,
         )
     } else {
         val editViewModel: AlarmEditViewModel = viewModel(

@@ -90,6 +90,19 @@
         <item quantity="many">%d alarmes excluídos</item>
         <item quantity="other">%d alarmes excluídos</item>
     </plurals>
+    <string name="action_duplicate">Duplicar</string>
+    <string name="action_skip_next">Pular o próximo</string>
+    <plurals name="alarms_duplicated">
+        <item quantity="one">%d alarme duplicado</item>
+        <item quantity="many">%d alarmes duplicados</item>
+        <item quantity="other">%d alarmes duplicados</item>
+    </plurals>
+    <plurals name="alarms_skipped">
+        <item quantity="one">Próximo toque pulado em %d alarme</item>
+        <item quantity="many">Próximo toque pulado em %d alarmes</item>
+        <item quantity="other">Próximo toque pulado em %d alarmes</item>
+    </plurals>
+    <string name="alarms_skip_none">Nenhum dos alarmes selecionados está ativado</string>
 
     <!-- Notifications -->
     <string name="notification_channel_ringing">Alarmes tocando</string>

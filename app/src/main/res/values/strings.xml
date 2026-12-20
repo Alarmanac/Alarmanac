@@ -91,6 +91,17 @@
         <item quantity="one">%d alarm deleted</item>
         <item quantity="other">%d alarms deleted</item>
     </plurals>
+    <string name="action_duplicate">Duplicate</string>
+    <string name="action_skip_next">Skip next ring</string>
+    <plurals name="alarms_duplicated">
+        <item quantity="one">%d alarm duplicated</item>
+        <item quantity="other">%d alarms duplicated</item>
+    </plurals>
+    <plurals name="alarms_skipped">
+        <item quantity="one">Next ring of %d alarm skipped</item>
+        <item quantity="other">Next ring of %d alarms skipped</item>
+    </plurals>
+    <string name="alarms_skip_none">None of the selected alarms is on</string>
 
     <!-- Notifications -->
     <string name="notification_channel_ringing">Ringing alarms</string>

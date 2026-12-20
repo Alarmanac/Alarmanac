@@ -78,10 +78,15 @@ Released 2026-12-16 (0.3.1 the same day: release build fix). The widgets moved t
 - Open: on a Samsung phone the app sees only Google's speech engine, not Samsung's
   (cause not investigated, decided 2026-12-20).
 
+## 0.5.1 — In progress
+
+- "What's new" in the app language.
+- "Duplicate" and "Skip next ring" from the list selection (decided 2026-12-20: ⋮ menu
+  in the selection bar; copies start off).
+
 ## Ideas not scheduled yet
 
 - Optional "first event tomorrow" at the end of the briefing.
-- Configurable snooze length and "skip next" for repeating alarms.
-- "Duplicate" and "Skip the next ring" for an alarm, directly from the list.
+- Configurable snooze length.
 - Pick any audio file as the alarm sound (system file picker + persistable URI
   permission); the Samsung ringtone picker cannot add custom sounds.

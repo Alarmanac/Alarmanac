@@ -87,10 +87,16 @@ data class AlarmListUiState(
 }
 
 /**
- * Alarms deleted together from the list. A class (not a plain list) so that two deletions
- * of equal alarms are still two different messages.
+ * A change made from the list to several alarms at once, offered back with "Undo" for a
+ * few seconds. A class (not a plain list) so that two equal changes are still two
+ * different messages.
+ *
+ * @property alarms for [Kind.DELETED] the deleted alarms, for [Kind.DUPLICATED] the new
+ *   copies, for [Kind.SKIPPED] the alarms as they were before the skip.
  */
-class DeletedAlarms(val alarms: List<Alarm>)
+class UndoableChange(val kind: Kind, val alarms: List<Alarm>) {
+    enum class Kind { DELETED, DUPLICATED, SKIPPED }
+}
 
 class AlarmListViewModel(
     private val repository: AlarmRepository,
@@ -195,10 +201,10 @@ class AlarmListViewModel(
         selection.value = emptySet()
     }
 
-    private val _deleted = MutableStateFlow<DeletedAlarms?>(null)
+    private val _lastChange = MutableStateFlow<UndoableChange?>(null)
 
-    /** The alarms just deleted from the list, offered back with "Undo" for a few seconds. */
-    val deleted: StateFlow<DeletedAlarms?> = _deleted.asStateFlow()
+    /** The last change made to the selected alarms, offered back with "Undo" for a few seconds. */
+    val lastChange: StateFlow<UndoableChange?> = _lastChange.asStateFlow()
 
     /** Deletes the selected alarms and leaves selection mode. Deleting cancels their system alarms. */
     fun deleteSelected() {
@@ -208,25 +214,77 @@ class AlarmListViewModel(
         viewModelScope.launch {
             val alarms = ids.mapNotNull { repository.get(it) }
             alarms.forEach { repository.delete(it.id) }
-            if (alarms.isNotEmpty()) _deleted.value = DeletedAlarms(alarms)
+            if (alarms.isNotEmpty()) _lastChange.value = UndoableChange(UndoableChange.Kind.DELETED, alarms)
         }
     }
 
     /**
-     * Brings back alarms deleted from the list, with the same settings. They are saved as new
-     * alarms (new ids); saving schedules them and their upcoming-alarm notifications again.
+     * Copies the selected alarms with all their settings and leaves selection mode. The
+     * copies are off, so that two alarms do not ring at once until the user changes one;
+     * a skipped or snoozed ring is not copied.
      */
-    fun undoDelete(deleted: DeletedAlarms) {
-        _deleted.value = null
+    fun duplicateSelected() {
+        val ids = selection.value
+        if (ids.isEmpty()) return
+        selection.value = emptySet()
         viewModelScope.launch {
-            deleted.alarms.forEach { repository.save(it.copy(id = NEW_ALARM_ID)) }
+            // In list order, so that the copies are made in the order the user sees.
+            val originals = repository.alarms.first().filter { it.id in ids }
+            val copies = originals.map { original ->
+                val copy = original.copy(id = NEW_ALARM_ID, enabled = false, skippedUntil = null, snoozedUntil = null)
+                copy.copy(id = repository.save(copy))
+            }
+            if (copies.isNotEmpty()) _lastChange.value = UndoableChange(UndoableChange.Kind.DUPLICATED, copies)
         }
     }
 
-    /** The "deleted" message was shown, or its time ran out: Undo is no longer offered. */
-    fun deletedShown(deleted: DeletedAlarms) {
-        // Only forget this deletion: a newer one may already be waiting.
-        _deleted.compareAndSet(deleted, null)
+    /**
+     * Skips the next ring of the selected alarms that are on, as "Skip" in the upcoming-alarm
+     * notification does: a repeating alarm skips that ring only, a one-time alarm is turned
+     * off. Alarms that are off are left as they are. Leaves selection mode.
+     */
+    fun skipNextSelected() {
+        val ids = selection.value
+        if (ids.isEmpty()) return
+        selection.value = emptySet()
+        viewModelScope.launch {
+            val time = now()
+            val skipped = mutableListOf<Alarm>()
+            for (alarm in repository.alarms.first().filter { it.id in ids && it.enabled }) {
+                val next = nextTrigger(alarm, time) ?: continue
+                // Saving reschedules the alarm and its upcoming-alarm notification.
+                if (alarm.isRepeating) {
+                    repository.save(alarm.copy(skippedUntil = next.toInstant().toEpochMilli()))
+                } else {
+                    repository.setEnabled(alarm.id, false)
+                }
+                skipped += alarm
+            }
+            // An empty change tells the user that none of the selected alarms was on.
+            _lastChange.value = UndoableChange(UndoableChange.Kind.SKIPPED, skipped)
+        }
+    }
+
+    /**
+     * Undoes [change]. Deleted alarms come back with the same settings, saved as new alarms
+     * (new ids); copies are deleted; skipped alarms get their previous state back. Saving
+     * schedules the alarms and their upcoming-alarm notifications again.
+     */
+    fun undo(change: UndoableChange) {
+        _lastChange.value = null
+        viewModelScope.launch {
+            when (change.kind) {
+                UndoableChange.Kind.DELETED -> change.alarms.forEach { repository.save(it.copy(id = NEW_ALARM_ID)) }
+                UndoableChange.Kind.DUPLICATED -> change.alarms.forEach { repository.delete(it.id) }
+                UndoableChange.Kind.SKIPPED -> change.alarms.forEach { repository.save(it) }
+            }
+        }
+    }
+
+    /** The message of [change] was shown, or its time ran out: Undo is no longer offered. */
+    fun changeShown(change: UndoableChange) {
+        // Only forget this change: a newer one may already be waiting.
+        _lastChange.compareAndSet(change, null)
     }
 
     companion object {

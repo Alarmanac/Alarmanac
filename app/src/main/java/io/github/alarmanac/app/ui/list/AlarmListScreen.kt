@@ -106,14 +106,14 @@ fun AlarmListScreen(
     ringNoticeAt: ZonedDateTime? = null,
     onRingNoticeShown: () -> Unit = {},
     selection: SelectionActions = SelectionActions(),
-    deleted: DeletedAlarms? = null,
-    onUndoDelete: (DeletedAlarms) -> Unit = {},
-    onDeletedShown: (DeletedAlarms) -> Unit = {},
+    lastChange: UndoableChange? = null,
+    onUndo: (UndoableChange) -> Unit = {},
+    onChangeShown: (UndoableChange) -> Unit = {},
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     // System Back leaves selection mode instead of closing the app.
     BackHandler(enabled = uiState.isSelecting, onBack = selection.onClear)
-    DeletedSnackbar(snackbarHostState, deleted, onUndoDelete, onDeletedShown)
+    ChangeSnackbar(snackbarHostState, lastChange, onUndo, onChangeShown)
     val noticeText = ringNoticeAt?.let {
         stringResource(R.string.alarm_rings_in, timeUntilText(timeUntil(ZonedDateTime.now(it.zone), it)))
     }
@@ -180,40 +180,58 @@ data class SelectionActions(
     val onClear: () -> Unit = {},
     /** Deletes the selected alarms. */
     val onDelete: () -> Unit = {},
+    /** Copies the selected alarms (the copies are off). */
+    val onDuplicate: () -> Unit = {},
+    /** Skips the next ring of the selected alarms that are on. */
+    val onSkipNext: () -> Unit = {},
 )
 
-/** How long "N alarms deleted" with Undo stays on screen, before accessibility adjustments. */
-private const val UNDO_DELETE_MILLIS = 5_000L
+/** How long a message with Undo stays on screen, before accessibility adjustments. */
+private const val UNDO_MILLIS = 5_000L
 
 /**
- * "2 alarms deleted · Undo" at the bottom for 5 seconds. Snackbar durations are fixed
- * (4 or 10 seconds), so the snackbar is shown without a limit and dismissed by a timer.
+ * "2 alarms deleted · Undo" (or duplicated, or skipped) at the bottom for 5 seconds.
+ * Snackbar durations are fixed (4 or 10 seconds), so the snackbar is shown without a
+ * limit and dismissed by a timer. A skip that changed nothing (no selected alarm was on)
+ * says so, without Undo.
  */
 @Composable
-private fun DeletedSnackbar(
+private fun ChangeSnackbar(
     hostState: SnackbarHostState,
-    deleted: DeletedAlarms?,
-    onUndo: (DeletedAlarms) -> Unit,
-    onShown: (DeletedAlarms) -> Unit,
+    change: UndoableChange?,
+    onUndo: (UndoableChange) -> Unit,
+    onShown: (UndoableChange) -> Unit,
 ) {
-    val count = deleted?.alarms?.size ?: 0
-    val message = pluralStringResource(R.plurals.alarms_deleted, count, count)
-    val undoLabel = stringResource(R.string.action_undo)
+    val count = change?.alarms?.size ?: 0
+    val message = when {
+        change == null -> ""
+        change.kind == UndoableChange.Kind.SKIPPED && count == 0 -> stringResource(R.string.alarms_skip_none)
+        else -> pluralStringResource(
+            when (change.kind) {
+                UndoableChange.Kind.DELETED -> R.plurals.alarms_deleted
+                UndoableChange.Kind.DUPLICATED -> R.plurals.alarms_duplicated
+                UndoableChange.Kind.SKIPPED -> R.plurals.alarms_skipped
+            },
+            count,
+            count,
+        )
+    }
+    val undoLabel = stringResource(R.string.action_undo).takeIf { count > 0 }
     // Users who need more time (an accessibility setting) get it, as with standard snackbars.
     val timeoutMillis = LocalAccessibilityManager.current?.calculateRecommendedTimeoutMillis(
-        UNDO_DELETE_MILLIS, containsIcons = false, containsText = true, containsControls = true,
-    ) ?: UNDO_DELETE_MILLIS
-    LaunchedEffect(deleted) {
-        if (deleted == null) return@LaunchedEffect
+        UNDO_MILLIS, containsIcons = false, containsText = true, containsControls = undoLabel != null,
+    ) ?: UNDO_MILLIS
+    LaunchedEffect(change) {
+        if (change == null) return@LaunchedEffect
         // withTimeoutOrNull cancels showSnackbar after the timeout, which hides the snackbar.
         val result = withTimeoutOrNull(timeoutMillis) {
             hostState.showSnackbar(message, actionLabel = undoLabel, duration = SnackbarDuration.Indefinite)
         }
-        if (result == SnackbarResult.ActionPerformed) onUndo(deleted) else onShown(deleted)
+        if (result == SnackbarResult.ActionPerformed) onUndo(change) else onShown(change)
     }
 }
 
-/** Replaces the title bar in selection mode: ← to leave, the count, Select all and Delete. */
+/** Replaces the title bar in selection mode: ← to leave, the count, Select all, Delete and ⋮ (Duplicate, Skip next). */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun SelectionTopBar(count: Int, selection: SelectionActions) {
@@ -240,6 +258,12 @@ private fun SelectionTopBar(count: Int, selection: SelectionActions) {
                     contentDescription = stringResource(R.string.action_delete),
                 )
             }
+            MenuButton(
+                listOf(
+                    R.string.action_duplicate to selection.onDuplicate,
+                    R.string.action_skip_next to selection.onSkipNext,
+                ),
+            )
         },
         colors = TopAppBarDefaults.topAppBarColors(
             containerColor = MaterialTheme.colorScheme.secondaryContainer,
@@ -253,6 +277,18 @@ private fun SelectionTopBar(count: Int, selection: SelectionActions) {
 /** The ⋮ button and its menu: Options, Report a bug, Info. */
 @Composable
 private fun OverflowMenu(onOpenOptions: () -> Unit, onReportBug: () -> Unit, onOpenInfo: () -> Unit) {
+    MenuButton(
+        listOf(
+            R.string.menu_options to onOpenOptions,
+            R.string.menu_report_bug to onReportBug,
+            R.string.menu_info to onOpenInfo,
+        ),
+    )
+}
+
+/** A ⋮ button with a menu of [items] (label and action). */
+@Composable
+private fun MenuButton(items: List<Pair<Int, () -> Unit>>) {
     // `by remember { mutableStateOf(...) }`: state kept across recompositions; changing
     // it redraws the menu.
     var expanded by remember { mutableStateOf(false) }
@@ -264,11 +300,7 @@ private fun OverflowMenu(onOpenOptions: () -> Unit, onReportBug: () -> Unit, onO
             )
         }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-            listOf(
-                R.string.menu_options to onOpenOptions,
-                R.string.menu_report_bug to onReportBug,
-                R.string.menu_info to onOpenInfo,
-            ).forEach { (label, action) ->
+            items.forEach { (label, action) ->
                 DropdownMenuItem(
                     text = { Text(stringResource(label)) },
                     onClick = {

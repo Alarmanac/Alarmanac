@@ -195,8 +195,8 @@ class AlarmListScreenTest {
 
     @Test
     fun deletedAlarms_showUndo_whichReportsTheDeletion() {
-        val deleted = DeletedAlarms(listOf(Alarm(id = 1, hour = 7, minute = 0), Alarm(id = 2, hour = 8, minute = 0)))
-        var undone: DeletedAlarms? = null
+        val deleted = UndoableChange(UndoableChange.Kind.DELETED, listOf(Alarm(id = 1, hour = 7, minute = 0), Alarm(id = 2, hour = 8, minute = 0)))
+        var undone: UndoableChange? = null
         composeRule.setContent {
             AlarmanacTheme {
                 AlarmListScreen(
@@ -204,8 +204,8 @@ class AlarmListScreenTest {
                     onAddAlarm = {},
                     onAlarmClick = {},
                     onEnabledChange = { _, _ -> },
-                    deleted = deleted,
-                    onUndoDelete = { undone = it },
+                    lastChange = deleted,
+                    onUndo = { undone = it },
                 )
             }
         }

@@ -91,7 +91,7 @@ class AlarmListViewModelTest {
         viewModel.deleteSelected()
 
         assertEquals(listOf(kept), repository.alarms.value)
-        assertEquals(setOf(1L, 2L), viewModel.deleted.value!!.alarms.map { it.id }.toSet())
+        assertEquals(setOf(1L, 2L), viewModel.lastChange.value!!.alarms.map { it.id }.toSet())
         assertTrue(viewModel.uiState.first { !it.isLoading }.selected.isEmpty())
     }
 
@@ -107,12 +107,12 @@ class AlarmListViewModelTest {
         viewModel.deleteSelected()
         assertTrue(repository.alarms.value.isEmpty())
 
-        viewModel.undoDelete(viewModel.deleted.value!!)
+        viewModel.undo(viewModel.lastChange.value!!)
 
         // Saved again as a new alarm (saving schedules it): only the id may differ.
         val restored = repository.alarms.value.single()
         assertEquals(gym, restored.copy(id = gym.id))
-        assertNull(viewModel.deleted.value)
+        assertNull(viewModel.lastChange.value)
     }
 
     @Test
@@ -121,15 +121,115 @@ class AlarmListViewModelTest {
         val viewModel = AlarmListViewModel(repository, ticks = flowOf(Unit))
         viewModel.toggleSelection(1)
         viewModel.deleteSelected()
-        val first = viewModel.deleted.value!!
+        val first = viewModel.lastChange.value!!
         viewModel.toggleSelection(2)
         viewModel.deleteSelected()
-        val second = viewModel.deleted.value!!
+        val second = viewModel.lastChange.value!!
 
-        viewModel.deletedShown(first)
-        assertEquals(second, viewModel.deleted.value)
-        viewModel.deletedShown(second)
-        assertNull(viewModel.deleted.value)
+        viewModel.changeShown(first)
+        assertEquals(second, viewModel.lastChange.value)
+        viewModel.changeShown(second)
+        assertNull(viewModel.lastChange.value)
+    }
+
+    @Test
+    fun duplicateSelected_copiesEverything_butOffAndNotSkipped() = runTest {
+        val gym = Alarm(
+            id = 1, hour = 6, minute = 45, repeatDays = setOf(MONDAY, THURSDAY), label = "Gym",
+            readBriefing = true, ringtoneUri = "content://sound/1", volumeRampSeconds = 60, vibrate = false,
+            color = AlarmColor.PURPLE, skippedUntil = 123L, snoozedUntil = 456L,
+        )
+        val other = Alarm(id = 2, hour = 8, minute = 0)
+        val repository = FakeAlarmRepository(listOf(gym, other))
+        val viewModel = AlarmListViewModel(repository, ticks = flowOf(Unit))
+
+        viewModel.toggleSelection(1)
+        viewModel.duplicateSelected()
+
+        val alarms = repository.alarms.value
+        assertEquals(3, alarms.size)
+        assertEquals(gym, alarms.first { it.id == 1L })
+        val copy = alarms.single { it.id !in setOf(1L, 2L) }
+        assertEquals(gym.copy(enabled = false, skippedUntil = null, snoozedUntil = null), copy.copy(id = gym.id))
+        val change = viewModel.lastChange.value!!
+        assertEquals(UndoableChange.Kind.DUPLICATED, change.kind)
+        assertEquals(listOf(copy.id), change.alarms.map { it.id })
+        assertTrue(viewModel.uiState.first { !it.isLoading }.selected.isEmpty())
+    }
+
+    @Test
+    fun undoDuplicate_deletesOnlyTheCopies() = runTest {
+        val original = Alarm(id = 1, hour = 7, minute = 0)
+        val repository = FakeAlarmRepository(listOf(original))
+        val viewModel = AlarmListViewModel(repository, ticks = flowOf(Unit))
+        viewModel.toggleSelection(1)
+        viewModel.duplicateSelected()
+        assertEquals(2, repository.alarms.value.size)
+
+        viewModel.undo(viewModel.lastChange.value!!)
+
+        assertEquals(listOf(original), repository.alarms.value)
+        assertNull(viewModel.lastChange.value)
+    }
+
+    @Test
+    fun skipNextSelected_skipsRepeatingRing_turnsOneTimeOff_andLeavesOffAlarms() = runTest {
+        val rome = ZoneId.of("Europe/Rome")
+        // Tuesday 15 December 2026, 22:00.
+        val now = ZonedDateTime.of(2026, 12, 15, 22, 0, 0, 0, rome)
+        val weekdays = Alarm(id = 1, hour = 7, minute = 0, repeatDays = setOf(MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY))
+        val once = Alarm(id = 2, hour = 23, minute = 0)
+        val off = Alarm(id = 3, hour = 8, minute = 0, enabled = false)
+        val repository = FakeAlarmRepository(listOf(weekdays, once, off))
+        val viewModel = AlarmListViewModel(repository, now = { now }, ticks = flowOf(Unit))
+        listOf(1L, 2L, 3L).forEach(viewModel::toggleSelection)
+
+        viewModel.skipNextSelected()
+
+        val wednesday7 = ZonedDateTime.of(2026, 12, 16, 7, 0, 0, 0, rome).toInstant().toEpochMilli()
+        assertEquals(wednesday7, repository.get(1)!!.skippedUntil)
+        assertFalse(repository.get(2)!!.enabled)
+        assertEquals(off, repository.get(3))
+        val change = viewModel.lastChange.value!!
+        assertEquals(UndoableChange.Kind.SKIPPED, change.kind)
+        assertEquals(listOf(weekdays, once), change.alarms)
+        // The list shows the skip and the ring after it (Thursday).
+        assertEquals(
+            ZonedDateTime.of(2026, 12, 17, 7, 0, 0, 0, rome),
+            viewModel.uiState.first { !it.isLoading }.skipped[1L],
+        )
+    }
+
+    @Test
+    fun undoSkipNext_restoresThePreviousState() = runTest {
+        val rome = ZoneId.of("Europe/Rome")
+        val now = ZonedDateTime.of(2026, 12, 15, 22, 0, 0, 0, rome)
+        val weekdays = Alarm(id = 1, hour = 7, minute = 0, repeatDays = setOf(MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY))
+        val once = Alarm(id = 2, hour = 23, minute = 0)
+        val repository = FakeAlarmRepository(listOf(weekdays, once))
+        val viewModel = AlarmListViewModel(repository, now = { now }, ticks = flowOf(Unit))
+        viewModel.selectAll()
+        viewModel.uiState.first { it.selected.size == 2 }
+        viewModel.skipNextSelected()
+
+        viewModel.undo(viewModel.lastChange.value!!)
+
+        assertEquals(listOf(weekdays, once), repository.alarms.value)
+    }
+
+    @Test
+    fun skipNextSelected_withOnlyOffAlarms_changesNothing_andSaysSo() = runTest {
+        val off = Alarm(id = 1, hour = 7, minute = 0, enabled = false)
+        val repository = FakeAlarmRepository(listOf(off))
+        val viewModel = AlarmListViewModel(repository, ticks = flowOf(Unit))
+        viewModel.toggleSelection(1)
+
+        viewModel.skipNextSelected()
+
+        assertEquals(listOf(off), repository.alarms.value)
+        val change = viewModel.lastChange.value!!
+        assertEquals(UndoableChange.Kind.SKIPPED, change.kind)
+        assertTrue(change.alarms.isEmpty())
     }
 
     @Test
@@ -201,10 +301,10 @@ class AlarmListViewModelTest {
     fun undoDelete_keepsTheColor() = runTest {
         val repository = FakeAlarmRepository(listOf(Alarm(id = 1, hour = 7, minute = 0, color = AlarmColor.PURPLE)))
         val viewModel = AlarmListViewModel(repository, ticks = flowOf(Unit))
-        val deleted = DeletedAlarms(listOf(repository.get(1)!!))
+        val deleted = UndoableChange(UndoableChange.Kind.DELETED, listOf(repository.get(1)!!))
         repository.delete(1)
 
-        viewModel.undoDelete(deleted)
+        viewModel.undo(deleted)
 
         assertEquals(listOf(AlarmColor.PURPLE), repository.alarms.first().map { it.color })
     }

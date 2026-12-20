@@ -90,6 +90,19 @@
         <item quantity="many">%d sveglie eliminate</item>
         <item quantity="other">%d sveglie eliminate</item>
     </plurals>
+    <string name="action_duplicate">Duplica</string>
+    <string name="action_skip_next">Salta la prossima</string>
+    <plurals name="alarms_duplicated">
+        <item quantity="one">%d sveglia duplicata</item>
+        <item quantity="many">%d sveglie duplicate</item>
+        <item quantity="other">%d sveglie duplicate</item>
+    </plurals>
+    <plurals name="alarms_skipped">
+        <item quantity="one">Prossimo suono saltato per %d sveglia</item>
+        <item quantity="many">Prossimo suono saltato per %d sveglie</item>
+        <item quantity="other">Prossimo suono saltato per %d sveglie</item>
+    </plurals>
+    <string name="alarms_skip_none">Nessuna delle sveglie selezionate è attiva</string>
 
     <!-- Notifications -->
     <string name="notification_channel_ringing">Sveglie che suonano</string>
