@@ -69,7 +69,7 @@ class AlarmanacApplication : Application() {
     /** Reads the briefing with the voice chosen in Options. */
     val briefingSpeaker: BriefingSpeaker by lazy {
         TtsBriefingSpeaker(this) {
-            settingsRepository.settings.first().let { VoiceSettings(it.ttsEngine, it.ttsVoice, it.speechRate) }
+            settingsRepository.settings.first().let { VoiceSettings(it.ttsVoice, it.speechRate) }
         }
     }
 
@@ -79,9 +79,9 @@ class AlarmanacApplication : Application() {
      */
     suspend fun checkVoice(): VoiceIssue? {
         val settings = settingsRepository.settings.first()
-        val data = TtsVoiceCatalog(this).load(settings.ttsEngine)
+        val data = TtsVoiceCatalog(this).load()
         // The app's resources follow the per-app language.
-        return voiceIssue(data, settings.ttsEngine, settings.ttsVoice, resources.configuration.locales[0])
+        return voiceIssue(data, settings.ttsVoice, resources.configuration.locales[0])
     }
 
     val settingsRepository: SettingsRepository by lazy {

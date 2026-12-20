@@ -218,9 +218,6 @@
     <string name="info_contact">Escribir a %1$s</string>
     <!-- Briefing voice (Options) -->
     <string name="voice_section">Voz de la lectura</string>
-    <string name="voice_engine">Motor de voz</string>
-    <string name="voice_engine_default">Predeterminado del sistema</string>
-    <string name="voice_engine_default_named">Predeterminado del sistema (%1$s)</string>
     <string name="voice_voice">Voz</string>
     <string name="voice_automatic">Automática</string>
     <string name="voice_number">Voz %1$d</string>
@@ -232,18 +229,10 @@
     <string name="voice_test">Probar la voz</string>
     <string name="voice_test_stop">Detener</string>
     <string name="voice_test_sentence">Buenos días. Esta es la voz que leerá tus eventos.</string>
-    <string name="voice_missing_language">Este motor no tiene una voz sin conexión en %1$s. Descarga una o elige otro motor.</string>
+    <string name="voice_missing_language">No hay una voz sin conexión en %1$s. Descarga una.</string>
     <string name="voice_download">Descargar voces</string>
     <string name="voice_download_unavailable">Este motor no tiene una pantalla para descargar voces. Búscalas en sus ajustes.</string>
-    <string name="voice_no_engine">No hay ningún motor de voz instalado, así que los eventos no se pueden leer en voz alta. Consulta \"Otros motores de voz gratuitos\" más abajo.</string>
-    <string name="voice_offline_only">Solo se usan voces que funcionan sin internet: tus eventos nunca salen del teléfono.</string>
-    <string name="voice_more_engines">Otros motores de voz gratuitos</string>
-    <string name="voice_guide_intro">La voz viene de un motor de voz instalado en el teléfono. Estos dos son gratuitos y funcionan sin conexión:</string>
-    <string name="voice_guide_google">Servicios de voz de Google: voces naturales. En sus ajustes, descarga la voz de tu idioma.</string>
-    <string name="voice_guide_google_button">Abrir en Google Play</string>
-    <string name="voice_guide_espeak">eSpeak NG: código abierto, en F-Droid. Muchos idiomas, pero una voz más robótica.</string>
-    <string name="voice_guide_espeak_button">Abrir en F-Droid</string>
-    <string name="voice_guide_after">Después de instalar uno, elígelo en \"Motor de voz\".</string>
+    <string name="voice_no_engine">No hay ningún motor de voz instalado, así que los eventos no se pueden leer en voz alta. Instala uno desde tu tienda de aplicaciones.</string>
     <!-- Home screen clock widget -->
     <string name="widget_description">Hora, fecha y tu próxima alarma</string>
     <string name="widget_next_alarm_description">Próxima alarma: %1$s</string>
@@ -254,7 +243,6 @@
     </plurals>
     <!-- Banners above the alarm list when the briefing voice has a problem -->
     <string name="voice_issue_no_engine">Ningún motor de voz funciona: la lectura no es posible.</string>
-    <string name="voice_issue_engine_removed">El motor de voz elegido se desinstaló: la lectura usa el predeterminado.</string>
     <string name="voice_issue_no_voice">Ninguna voz en %1$s funciona sin internet: la lectura podría hacerse en otro idioma o no hacerse.</string>
     <string name="voice_issue_voice_removed">La voz elegida ya no está disponible sin conexión: la lectura usa otra voz.</string>
 </resources>

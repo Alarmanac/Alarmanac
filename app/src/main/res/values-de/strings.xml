@@ -207,9 +207,6 @@
     <string name="info_contact">E-Mail an %1$s</string>
     <!-- Briefing voice (Options) -->
     <string name="voice_section">Stimme der Ansage</string>
-    <string name="voice_engine">Sprachausgabe</string>
-    <string name="voice_engine_default">Systemstandard</string>
-    <string name="voice_engine_default_named">Systemstandard (%1$s)</string>
     <string name="voice_voice">Stimme</string>
     <string name="voice_automatic">Automatisch</string>
     <string name="voice_number">Stimme %1$d</string>
@@ -221,18 +218,10 @@
     <string name="voice_test">Stimme testen</string>
     <string name="voice_test_stop">Stopp</string>
     <string name="voice_test_sentence">Guten Morgen. Das ist die Stimme, die deine Termine vorliest.</string>
-    <string name="voice_missing_language">Diese Sprachausgabe hat keine Offline-Stimme für %1$s. Lade eine herunter oder wähle eine andere Sprachausgabe.</string>
+    <string name="voice_missing_language">Es gibt keine Offline-Stimme für %1$s. Lade eine herunter.</string>
     <string name="voice_download">Stimmen herunterladen</string>
     <string name="voice_download_unavailable">Diese Sprachausgabe hat keinen Bildschirm zum Herunterladen von Stimmen. Suche sie in ihren Einstellungen.</string>
-    <string name="voice_no_engine">Es ist keine Sprachausgabe installiert, daher können die Termine nicht vorgelesen werden. Siehe „Weitere kostenlose Sprachausgaben“ unten.</string>
-    <string name="voice_offline_only">Es werden nur Stimmen verwendet, die ohne Internet funktionieren: Deine Termine verlassen nie das Telefon.</string>
-    <string name="voice_more_engines">Weitere kostenlose Sprachausgaben</string>
-    <string name="voice_guide_intro">Die Stimme kommt von einer auf dem Telefon installierten Sprachausgabe. Diese beiden sind kostenlos und funktionieren offline:</string>
-    <string name="voice_guide_google">Sprachdienste von Google: natürliche Stimmen. Lade in den Einstellungen die Stimme für deine Sprache herunter.</string>
-    <string name="voice_guide_google_button">Bei Google Play öffnen</string>
-    <string name="voice_guide_espeak">eSpeak NG: Open Source, bei F-Droid. Viele Sprachen, aber eine eher roboterhafte Stimme.</string>
-    <string name="voice_guide_espeak_button">Bei F-Droid öffnen</string>
-    <string name="voice_guide_after">Wähle sie nach der Installation unter „Sprachausgabe“ aus.</string>
+    <string name="voice_no_engine">Es ist keine Sprachausgabe installiert, daher können die Termine nicht vorgelesen werden. Installiere eine aus deinem App-Store.</string>
     <!-- Home screen clock widget -->
     <string name="widget_description">Uhrzeit, Datum und dein nächster Wecker</string>
     <string name="widget_next_alarm_description">Nächster Wecker: %1$s</string>
@@ -242,7 +231,6 @@
     </plurals>
     <!-- Banners above the alarm list when the briefing voice has a problem -->
     <string name="voice_issue_no_engine">Keine Sprachausgabe funktioniert: Die Ansage ist nicht möglich.</string>
-    <string name="voice_issue_engine_removed">Die gewählte Sprachausgabe wurde deinstalliert: Die Ansage nutzt die Standard-Sprachausgabe.</string>
     <string name="voice_issue_no_voice">Keine Stimme auf %1$s funktioniert ohne Internet: Die Ansage erfolgt eventuell in einer anderen Sprache oder gar nicht.</string>
     <string name="voice_issue_voice_removed">Die gewählte Stimme ist offline nicht mehr verfügbar: Die Ansage nutzt eine andere Stimme.</string>
 </resources>

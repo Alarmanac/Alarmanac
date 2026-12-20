@@ -220,9 +220,6 @@
     <string name="info_contact">Email %1$s</string>
     <!-- Briefing voice (Options) -->
     <string name="voice_section">Briefing voice</string>
-    <string name="voice_engine">Speech engine</string>
-    <string name="voice_engine_default">System default</string>
-    <string name="voice_engine_default_named">System default (%1$s)</string>
     <string name="voice_voice">Voice</string>
     <string name="voice_automatic">Automatic</string>
     <string name="voice_number">Voice %1$d</string>
@@ -237,18 +234,10 @@
     <string name="voice_test_stop">Stop</string>
     <string name="voice_test_sentence">Good morning. This is the voice that will read your events.</string>
     <!-- %1$s: the language, e.g. "English" -->
-    <string name="voice_missing_language">This engine has no offline voice in %1$s. Download one, or choose another engine.</string>
+    <string name="voice_missing_language">There is no offline voice in %1$s. Download one.</string>
     <string name="voice_download">Download voices</string>
     <string name="voice_download_unavailable">This engine has no screen to download voices. Look for them in its settings.</string>
-    <string name="voice_no_engine">No speech engine is installed, so the events cannot be read aloud. See \"Other free voice engines\" below.</string>
-    <string name="voice_offline_only">Only voices that work without internet are used, so your events never leave the phone.</string>
-    <string name="voice_more_engines">Other free voice engines</string>
-    <string name="voice_guide_intro">The voice comes from a speech engine installed on the phone. These two are free and work offline:</string>
-    <string name="voice_guide_google">Speech Services by Google: natural voices. In its settings, download the voice for your language.</string>
-    <string name="voice_guide_google_button">Open on Google Play</string>
-    <string name="voice_guide_espeak">eSpeak NG: open source, on F-Droid. Many languages, but a more robotic voice.</string>
-    <string name="voice_guide_espeak_button">Open on F-Droid</string>
-    <string name="voice_guide_after">After installing one, choose it under \"Speech engine\".</string>
+    <string name="voice_no_engine">No speech engine is installed, so the events cannot be read aloud. Install one from your app store.</string>
     <!-- Home screen clock widget -->
     <string name="widget_description">Time, date and your next alarm</string>
     <!-- %1$s: the next alarm, e.g. "Tomorrow at 18:30" -->
@@ -261,7 +250,6 @@
     </plurals>
     <!-- Banners above the alarm list when the briefing voice has a problem -->
     <string name="voice_issue_no_engine">No speech engine works: the briefing cannot be read.</string>
-    <string name="voice_issue_engine_removed">The speech engine you chose was removed: the briefing uses the default one.</string>
     <!-- %1$s: the app language, e.g. "Italian" -->
     <string name="voice_issue_no_voice">No %1$s voice works without internet: the briefing may be read in another language, or not at all.</string>
     <string name="voice_issue_voice_removed">The voice you chose is no longer available offline: the briefing uses another voice.</string>

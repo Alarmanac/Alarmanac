@@ -71,8 +71,8 @@ Released 2026-12-16 (0.3.1 the same day: release build fix). The widgets moved t
 
 - Home screen widgets (screenshots of the desired widgets needed first).
 
-- Option to choose the TTS engine installed on the phone.
-- Short guide to free, offline TTS engines with better voices.
+- Choice of the voice and speed of the phone's default TTS engine. No engine
+  choice and no engine guide in the app (decided 2026-12-20, for simplicity).
 - No bundled neural voice: it would make the app much larger and is not
   needed to stay offline and F-Droid friendly.
 

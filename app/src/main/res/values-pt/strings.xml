@@ -219,9 +219,6 @@
     <string name="info_contact">Escrever para %1$s</string>
     <!-- Briefing voice (Options) -->
     <string name="voice_section">Voz da leitura</string>
-    <string name="voice_engine">Mecanismo de voz</string>
-    <string name="voice_engine_default">Padrão do sistema</string>
-    <string name="voice_engine_default_named">Padrão do sistema (%1$s)</string>
     <string name="voice_voice">Voz</string>
     <string name="voice_automatic">Automática</string>
     <string name="voice_number">Voz %1$d</string>
@@ -233,18 +230,10 @@
     <string name="voice_test">Testar a voz</string>
     <string name="voice_test_stop">Parar</string>
     <string name="voice_test_sentence">Bom dia. Esta é a voz que vai ler seus compromissos.</string>
-    <string name="voice_missing_language">Este mecanismo não tem uma voz off-line em %1$s. Baixe uma ou escolha outro mecanismo.</string>
+    <string name="voice_missing_language">Não há uma voz off-line em %1$s. Baixe uma.</string>
     <string name="voice_download">Baixar vozes</string>
     <string name="voice_download_unavailable">Este mecanismo não tem uma tela para baixar vozes. Procure nas configurações dele.</string>
-    <string name="voice_no_engine">Nenhum mecanismo de voz está instalado, então os compromissos não podem ser lidos em voz alta. Veja \"Outros mecanismos de voz gratuitos\" abaixo.</string>
-    <string name="voice_offline_only">Só são usadas vozes que funcionam sem internet: seus compromissos nunca saem do celular.</string>
-    <string name="voice_more_engines">Outros mecanismos de voz gratuitos</string>
-    <string name="voice_guide_intro">A voz vem de um mecanismo de voz instalado no celular. Estes dois são gratuitos e funcionam off-line:</string>
-    <string name="voice_guide_google">Serviços de voz do Google: vozes naturais. Nas configurações dele, baixe a voz do seu idioma.</string>
-    <string name="voice_guide_google_button">Abrir no Google Play</string>
-    <string name="voice_guide_espeak">eSpeak NG: código aberto, no F-Droid. Muitos idiomas, mas uma voz mais robótica.</string>
-    <string name="voice_guide_espeak_button">Abrir no F-Droid</string>
-    <string name="voice_guide_after">Depois de instalar um, escolha-o em \"Mecanismo de voz\".</string>
+    <string name="voice_no_engine">Nenhum mecanismo de voz está instalado, então os compromissos não podem ser lidos em voz alta. Instale um na sua loja de apps.</string>
     <!-- Home screen clock widget -->
     <string name="widget_description">Hora, data e seu próximo alarme</string>
     <string name="widget_next_alarm_description">Próximo alarme: %1$s</string>
@@ -255,7 +244,6 @@
     </plurals>
     <!-- Banners above the alarm list when the briefing voice has a problem -->
     <string name="voice_issue_no_engine">Nenhum mecanismo de voz funciona: a leitura não é possível.</string>
-    <string name="voice_issue_engine_removed">O mecanismo de voz escolhido foi desinstalado: a leitura usa o padrão.</string>
     <string name="voice_issue_no_voice">Nenhuma voz em %1$s funciona sem internet: a leitura pode ser feita em outro idioma ou não ser feita.</string>
     <string name="voice_issue_voice_removed">A voz escolhida não está mais disponível off-line: a leitura usa outra voz.</string>
 </resources>

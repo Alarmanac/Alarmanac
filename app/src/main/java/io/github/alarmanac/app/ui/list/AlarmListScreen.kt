@@ -502,7 +502,6 @@ private fun IssueBanner(issue: ReliabilityIssue, onFix: () -> Unit, modifier: Mo
 @Composable
 private fun voiceIssueText(issue: VoiceIssue): String = when (issue) {
     VoiceIssue.NO_ENGINE -> stringResource(R.string.voice_issue_no_engine)
-    VoiceIssue.ENGINE_REMOVED -> stringResource(R.string.voice_issue_engine_removed)
     VoiceIssue.NO_VOICE -> {
         val locale = LocalConfiguration.current.locales[0]
         stringResource(R.string.voice_issue_no_voice, locale.getDisplayLanguage(locale))

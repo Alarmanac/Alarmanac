@@ -241,7 +241,7 @@ private fun OptionsScreenPreview() {
             onOpenCalendars = {},
             voice = VoiceUiState(loading = false),
             voiceLanguage = Locale.ITALY,
-            voiceActions = VoiceActions({}, {}, {}, {}, {}, {}),
+            voiceActions = VoiceActions({}, {}, {}, {}),
             onBack = {},
         )
     }

@@ -21,10 +21,7 @@ interface SettingsRepository {
     suspend fun setExcludedCalendars(ids: Set<Long>)
     suspend fun setUpcomingNoticeMinutes(minutes: Int)
 
-    /** Chooses the text-to-speech engine (null = system default) and resets the voice. */
-    suspend fun setTtsEngine(engine: String?)
-
-    /** Chooses a voice of the current engine (null = automatic). */
+    /** Chooses a voice of the system default engine (null = automatic). */
     suspend fun setTtsVoice(voice: String?)
     suspend fun setSpeechRate(rate: SpeechRate)
 }
@@ -50,14 +47,6 @@ class DataStoreSettingsRepository(private val dataStore: DataStore<Preferences>)
         dataStore.edit { it[UPCOMING_NOTICE] = minutes }
     }
 
-    override suspend fun setTtsEngine(engine: String?) {
-        dataStore.edit {
-            if (engine == null) it.remove(TTS_ENGINE) else it[TTS_ENGINE] = engine
-            // Voice names belong to one engine.
-            it.remove(TTS_VOICE)
-        }
-    }
-
     override suspend fun setTtsVoice(voice: String?) {
         dataStore.edit { if (voice == null) it.remove(TTS_VOICE) else it[TTS_VOICE] = voice }
     }
@@ -80,8 +69,8 @@ class DataStoreSettingsRepository(private val dataStore: DataStore<Preferences>)
         // Minutes; a value that is not one of the choices (none today) means the default.
         private val UPCOMING_NOTICE = intPreferencesKey("upcoming_notice_minutes")
 
-        // Package and voice names as the engine gives them; missing means default / automatic.
-        private val TTS_ENGINE = stringPreferencesKey("tts_engine")
+        // Voice name as the engine gives it; missing means automatic. (Key "tts_engine" was
+        // used by unreleased builds only and is ignored.)
         private val TTS_VOICE = stringPreferencesKey("tts_voice")
         private val SPEECH_RATE = stringPreferencesKey("speech_rate")
 
@@ -91,7 +80,6 @@ class DataStoreSettingsRepository(private val dataStore: DataStore<Preferences>)
             excludedCalendarIds = this[EXCLUDED_CALENDARS].orEmpty().mapNotNullTo(mutableSetOf()) { it.toLongOrNull() },
             upcomingNoticeMinutes = this[UPCOMING_NOTICE]
                 ?.takeIf { it in UPCOMING_NOTICE_CHOICES } ?: DEFAULT_UPCOMING_NOTICE_MINUTES,
-            ttsEngine = this[TTS_ENGINE],
             ttsVoice = this[TTS_VOICE],
             speechRate = enumOrDefault(this[SPEECH_RATE], SpeechRate.NORMAL),
         )

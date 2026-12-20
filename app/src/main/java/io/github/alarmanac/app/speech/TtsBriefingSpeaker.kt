@@ -14,7 +14,6 @@ import kotlinx.coroutines.withTimeoutOrNull
 
 /** The voice options of the briefing (from the Options screen). */
 data class VoiceSettings(
-    val engine: String? = null,
     val voice: String? = null,
     val rate: SpeechRate = SpeechRate.NORMAL,
 )
@@ -40,7 +39,7 @@ class TtsBriefingSpeaker(
 
     override suspend fun speak(text: String): SpeechResult = withContext(Dispatchers.Main) {
         val chosen = settings()
-        val tts = openTextToSpeech(context, chosen.engine) ?: return@withContext SpeechResult.FAILED
+        val tts = openTextToSpeech(context) ?: return@withContext SpeechResult.FAILED
         try {
             val locale = context.resources.configuration.locales[0]
             val inAppLanguage = when (chooseVoice(tts, locale, chosen.voice)) {

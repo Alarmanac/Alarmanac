@@ -33,7 +33,6 @@ class OptionsViewModelTest {
         override suspend fun setThemeMode(mode: ThemeMode) = state.update { it.copy(themeMode = mode) }
         override suspend fun setExcludedCalendars(ids: Set<Long>) = state.update { it.copy(excludedCalendarIds = ids) }
         override suspend fun setUpcomingNoticeMinutes(minutes: Int) = state.update { it.copy(upcomingNoticeMinutes = minutes) }
-        override suspend fun setTtsEngine(engine: String?) = state.update { it.copy(ttsEngine = engine, ttsVoice = null) }
         override suspend fun setTtsVoice(voice: String?) = state.update { it.copy(ttsVoice = voice) }
         override suspend fun setSpeechRate(rate: SpeechRate) = state.update { it.copy(speechRate = rate) }
     }

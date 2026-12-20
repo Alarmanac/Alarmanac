@@ -37,17 +37,16 @@ import java.util.Locale
 
 /** Actions of the "Briefing voice" section. */
 class VoiceActions(
-    val onSelectEngine: (String?) -> Unit,
     val onSelectVoice: (String?) -> Unit,
     val onRateChange: (SpeechRate) -> Unit,
     val onTest: () -> Unit,
     val onDownloadVoices: () -> Unit,
-    val onOpenEnginePage: (String) -> Unit,
 )
 
 /**
- * "Briefing voice": engine, voice, speed, a test button, a warning when the engine has
- * no offline voice for the app language, and a short guide to other free engines.
+ * "Briefing voice": voice of the system default engine, speed, a test button, and a
+ * warning with a download button when that engine has no offline voice for the app
+ * language.
  */
 @Composable
 fun VoiceSection(state: VoiceUiState, language: Locale, actions: VoiceActions) {
@@ -57,12 +56,6 @@ fun VoiceSection(state: VoiceUiState, language: Locale, actions: VoiceActions) {
     if (state.noEngine) {
         Note(stringResource(R.string.voice_no_engine))
     } else {
-        val defaultLabel = state.defaultEngine?.label
-            ?.let { stringResource(R.string.voice_engine_default_named, it) }
-            ?: stringResource(R.string.voice_engine_default)
-        val engineLabel = state.engines.firstOrNull { it.packageName == state.selectedEngine }?.label ?: defaultLabel
-        ValueRow(stringResource(R.string.voice_engine), engineLabel) { dialog = VoiceDialog.ENGINE }
-
         val voiceLabel = state.voices.indexOfFirst { it.name == state.selectedVoice }
             .takeIf { it >= 0 }
             ?.let { voiceLabel(it, state.voices) }
@@ -90,23 +83,8 @@ fun VoiceSection(state: VoiceUiState, language: Locale, actions: VoiceActions) {
             }
         }
     }
-    Note(stringResource(R.string.voice_offline_only))
-    ValueRow(stringResource(R.string.voice_more_engines), null) { dialog = VoiceDialog.GUIDE }
 
     when (dialog) {
-        VoiceDialog.ENGINE -> ChoiceDialog(
-            title = stringResource(R.string.voice_engine),
-            choices = listOf<Pair<String?, String>>(
-                null to (state.defaultEngine?.label?.let { stringResource(R.string.voice_engine_default_named, it) }
-                    ?: stringResource(R.string.voice_engine_default)),
-            ) + state.engines.map { it.packageName to it.label },
-            selected = state.selectedEngine,
-            onSelect = {
-                actions.onSelectEngine(it)
-                dialog = VoiceDialog.NONE
-            },
-            onDismiss = { dialog = VoiceDialog.NONE },
-        )
         VoiceDialog.VOICE -> ChoiceDialog(
             title = stringResource(R.string.voice_voice),
             choices = listOf<Pair<String?, String>>(null to stringResource(R.string.voice_automatic)) +
@@ -118,15 +96,11 @@ fun VoiceSection(state: VoiceUiState, language: Locale, actions: VoiceActions) {
             },
             onDismiss = { dialog = VoiceDialog.NONE },
         )
-        VoiceDialog.GUIDE -> EnginesGuideDialog(
-            onOpen = actions.onOpenEnginePage,
-            onDismiss = { dialog = VoiceDialog.NONE },
-        )
         VoiceDialog.NONE -> Unit
     }
 }
 
-private enum class VoiceDialog { NONE, ENGINE, VOICE, GUIDE }
+private enum class VoiceDialog { NONE, VOICE }
 
 @Composable
 private fun VoiceSectionTitle() {
@@ -241,29 +215,5 @@ private fun ChoiceDialog(
             }
         },
         confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } },
-    )
-}
-
-/** Short guide to free offline engines, with a button to each one's store page. */
-@Composable
-private fun EnginesGuideDialog(onOpen: (String) -> Unit, onDismiss: () -> Unit) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.voice_more_engines)) },
-        text = {
-            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
-                Text(stringResource(R.string.voice_guide_intro))
-                Text(stringResource(R.string.voice_guide_google), modifier = Modifier.padding(top = 12.dp))
-                Button(onClick = { onOpen(VoiceEngineLinks.GOOGLE_TTS) }, modifier = Modifier.fillMaxWidth().padding(top = 4.dp)) {
-                    Text(stringResource(R.string.voice_guide_google_button))
-                }
-                Text(stringResource(R.string.voice_guide_espeak), modifier = Modifier.padding(top = 12.dp))
-                Button(onClick = { onOpen(VoiceEngineLinks.ESPEAK_NG) }, modifier = Modifier.fillMaxWidth().padding(top = 4.dp)) {
-                    Text(stringResource(R.string.voice_guide_espeak_button))
-                }
-                Text(stringResource(R.string.voice_guide_after), modifier = Modifier.padding(top = 12.dp))
-            }
-        },
-        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_ok)) } },
     )
 }
