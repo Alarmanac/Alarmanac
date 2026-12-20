@@ -83,6 +83,7 @@ Released 2026-12-16 (0.3.1 the same day: release build fix). The widgets moved t
 - "What's new" in the app language.
 - "Duplicate" and "Skip next ring" from the list selection (decided 2026-12-20: ⋮ menu
   in the selection bar; copies start off).
+- ⋮ menus with icons, rounded corners and larger text (approved 2026-12-20).
 
 ## Ideas not scheduled yet
 

@@ -13,6 +13,8 @@ project uses [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- The ⋮ menus have icons, rounded corners and larger text.
+
 - "What's new" shows short release notes in the app language, the same as on
   Google Play. This technical changelog stays in English on GitHub.
 

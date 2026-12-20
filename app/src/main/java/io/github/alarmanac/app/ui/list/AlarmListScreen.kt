@@ -1,6 +1,8 @@
 package io.github.alarmanac.app.ui.list
 
 import androidx.activity.compose.BackHandler
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -17,6 +19,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -260,8 +264,8 @@ private fun SelectionTopBar(count: Int, selection: SelectionActions) {
             }
             MenuButton(
                 listOf(
-                    R.string.action_duplicate to selection.onDuplicate,
-                    R.string.action_skip_next to selection.onSkipNext,
+                    MenuEntry(R.string.action_duplicate, R.drawable.ic_content_copy, selection.onDuplicate),
+                    MenuEntry(R.string.action_skip_next, R.drawable.ic_skip_next, selection.onSkipNext),
                 ),
             )
         },
@@ -279,16 +283,22 @@ private fun SelectionTopBar(count: Int, selection: SelectionActions) {
 private fun OverflowMenu(onOpenOptions: () -> Unit, onReportBug: () -> Unit, onOpenInfo: () -> Unit) {
     MenuButton(
         listOf(
-            R.string.menu_options to onOpenOptions,
-            R.string.menu_report_bug to onReportBug,
-            R.string.menu_info to onOpenInfo,
+            MenuEntry(R.string.menu_options, R.drawable.ic_settings, onOpenOptions),
+            MenuEntry(R.string.menu_report_bug, R.drawable.ic_bug_report, onReportBug),
+            MenuEntry(R.string.menu_info, R.drawable.ic_info, onOpenInfo),
         ),
     )
 }
 
-/** A ⋮ button with a menu of [items] (label and action). */
+/** One line of a ⋮ menu: its label, its icon and what it does. */
+private class MenuEntry(@StringRes val label: Int, @DrawableRes val icon: Int, val action: () -> Unit)
+
+/**
+ * A ⋮ button with a menu of [items]: a rounded panel in the theme colors, each line with
+ * an icon and a larger label, no dividers.
+ */
 @Composable
-private fun MenuButton(items: List<Pair<Int, () -> Unit>>) {
+private fun MenuButton(items: List<MenuEntry>) {
     // `by remember { mutableStateOf(...) }`: state kept across recompositions; changing
     // it redraws the menu.
     var expanded by remember { mutableStateOf(false) }
@@ -299,14 +309,22 @@ private fun MenuButton(items: List<Pair<Int, () -> Unit>>) {
                 contentDescription = stringResource(R.string.action_more_options),
             )
         }
-        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-            items.forEach { (label, action) ->
+        DropdownMenu(
+            expanded = expanded,
+            onDismissRequest = { expanded = false },
+            shape = RoundedCornerShape(MENU_CORNER),
+            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+        ) {
+            items.forEach { item ->
                 DropdownMenuItem(
-                    text = { Text(stringResource(label)) },
+                    text = { Text(stringResource(item.label), style = MaterialTheme.typography.titleMedium) },
+                    leadingIcon = { Icon(painterResource(item.icon), contentDescription = null) },
                     onClick = {
                         expanded = false
-                        action()
+                        item.action()
                     },
+                    modifier = Modifier.heightIn(min = MENU_ITEM_HEIGHT),
+                    contentPadding = PaddingValues(horizontal = 20.dp),
                 )
             }
         }
@@ -634,3 +652,9 @@ const val NEXT_ALARM_CARD_TAG = "next_alarm_card"
 
 /** Test tag of the card of the alarm with this [id]. */
 fun alarmCardTag(id: Long): String = "alarm_card_$id"
+
+/** Corner radius of the ⋮ menus: large, so the panel reads as a rounded card. */
+private val MENU_CORNER = 28.dp
+
+/** Minimum height of a line in the ⋮ menus. */
+private val MENU_ITEM_HEIGHT = 56.dp
