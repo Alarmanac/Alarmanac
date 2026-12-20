@@ -48,7 +48,7 @@ class VoiceOptionsViewModelTest {
 
     /** The default engine [engine] with [voices]; no engine at all when [engine] is null. */
     private class FakeCatalog(private val engine: String?, private val voices: List<VoiceInfo>) : VoiceCatalog {
-        override suspend fun load(): VoiceCatalogData? = engine?.let { VoiceCatalogData(it, voices) }
+        override suspend fun load(language: Locale): VoiceCatalogData? = engine?.let { VoiceCatalogData(it, voices) }
     }
 
     private fun viewModel(
@@ -64,7 +64,6 @@ class VoiceOptionsViewModelTest {
         vm.refresh()
         val state = vm.state.value
         assertFalse(state.loading)
-        assertEquals(google, state.defaultEngine)
         assertEquals(listOf(itLocal), state.voices)
         assertFalse(state.missingLanguage)
     }

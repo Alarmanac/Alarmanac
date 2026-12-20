@@ -9,9 +9,9 @@ project uses [Semantic Versioning](https://semver.org/).
 ### Added
 
 - "Briefing voice" in the options: choose the voice, set the speed (slow, normal,
-  fast) and test the voice. The phone's default speech engine reads the briefing. When
-  there is no offline voice for the app language, a button opens the voices on
-  Google Play.
+  fast) and test the voice. The phone's default speech engine reads the briefing; if it has
+  no offline voice for the app language, another installed engine that has one is
+  used. When none has, a button opens the voices on Google Play.
 - Home screen clock widget: time, date and the next alarm ("Tomorrow at 18:30").
   Resizable; at small sizes it shows the time and the next alarm only. A tap opens
   the app.

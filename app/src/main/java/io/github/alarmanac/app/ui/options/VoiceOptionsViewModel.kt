@@ -27,7 +27,6 @@ import kotlinx.coroutines.launch
  * The "Briefing voice" part of Options.
  *
  * @property noEngine no text-to-speech engine could be reached.
- * @property defaultEngine package of the system default engine, whose voices are listed and used.
  * @property voices the engine's offline voices for the app language, in display order.
  * @property selectedVoice the stored voice; null = automatic.
  * @property voiceRemoved a voice was chosen, but it is no longer an offline voice of the engine.
@@ -36,14 +35,13 @@ import kotlinx.coroutines.launch
 data class VoiceUiState(
     val loading: Boolean = true,
     val noEngine: Boolean = false,
-    val defaultEngine: String? = null,
     val voices: List<VoiceInfo> = emptyList(),
     val selectedVoice: String? = null,
     val voiceRemoved: Boolean = false,
     val rate: SpeechRate = SpeechRate.NORMAL,
     val testing: Boolean = false,
 ) {
-    /** The engine has no offline voice for the app language. */
+    /** No installed engine has an offline voice for the app language. */
     val missingLanguage: Boolean get() = !loading && !noEngine && voices.isEmpty()
 }
 
@@ -51,7 +49,6 @@ data class VoiceUiState(
 private data class Catalog(
     val loading: Boolean = true,
     val noEngine: Boolean = false,
-    val defaultEngine: String? = null,
     val voices: List<VoiceInfo> = emptyList(),
 )
 
@@ -74,7 +71,6 @@ class VoiceOptionsViewModel(
         VoiceUiState(
             loading = catalog.loading,
             noEngine = catalog.noEngine,
-            defaultEngine = catalog.defaultEngine,
             voices = catalog.voices,
             selectedVoice = settings.ttsVoice?.takeIf { name -> catalog.voices.any { it.name == name } },
             voiceRemoved = !catalog.loading && settings.ttsVoice != null && catalog.voices.isNotEmpty() &&
@@ -90,14 +86,13 @@ class VoiceOptionsViewModel(
      */
     fun refresh() {
         viewModelScope.launch {
-            val data = catalog.load()
+            val data = catalog.load(language())
             if (data == null) {
                 catalogState.value = Catalog(loading = false, noEngine = true)
                 return@launch
             }
             catalogState.value = Catalog(
                 loading = false,
-                defaultEngine = data.defaultEngine,
                 voices = offlineVoicesFor(data.voices, language()),
             )
         }

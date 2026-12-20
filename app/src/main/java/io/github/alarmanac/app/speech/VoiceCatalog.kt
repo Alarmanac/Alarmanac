@@ -1,37 +1,38 @@
 package io.github.alarmanac.app.speech
 
 import android.content.Context
+import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /**
- * What the Options screen shows about the system default text-to-speech engine.
+ * What the Options screen shows about the engine that reads the briefing.
  *
- * @property defaultEngine package of the default engine, if known.
- * @property voices all voices of the default engine.
+ * @property engine package of that engine (see [openEngineFor]), if known.
+ * @property voices all voices of that engine.
  */
 data class VoiceCatalogData(
-    val defaultEngine: String?,
+    val engine: String?,
     val voices: List<VoiceInfo>,
 )
 
-/** Lists the voices of the default engine. An interface so that tests can use a fake. */
+/** Lists the voices of the engine that reads [language]. An interface so that tests can use a fake. */
 fun interface VoiceCatalog {
     /** Null when no engine can be reached (none installed, or it does not start). */
-    suspend fun load(): VoiceCatalogData?
+    suspend fun load(language: Locale): VoiceCatalogData?
 }
 
-/** [VoiceCatalog] that asks the engine through a short-lived [android.speech.tts.TextToSpeech]. */
+/** [VoiceCatalog] that asks the engines through short-lived [android.speech.tts.TextToSpeech]s. */
 class TtsVoiceCatalog(context: Context) : VoiceCatalog {
 
     private val context = context.applicationContext
 
-    override suspend fun load(): VoiceCatalogData? = withContext(Dispatchers.Main) {
-        val tts = openTextToSpeech(context) ?: return@withContext null
+    override suspend fun load(language: Locale): VoiceCatalogData? = withContext(Dispatchers.Main) {
+        val opened = openEngineFor(context, language) ?: return@withContext null
         try {
-            VoiceCatalogData(defaultEngine = tts.defaultEngine, voices = tts.voiceInfos())
+            VoiceCatalogData(engine = opened.engine, voices = opened.tts.voiceInfos())
         } finally {
-            tts.shutdown()
+            opened.tts.shutdown()
         }
     }
 }

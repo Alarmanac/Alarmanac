@@ -23,8 +23,9 @@ data class VoiceSettings(
  * for each text and closed afterwards, so nothing is kept between alarms.
  *
  * The language is the app language (the locale of the app's resources, which follows
- * the per-app language). Only offline voices are used, so the text never leaves the
- * phone: if the engine has no offline voice for the app language, an offline voice in
+ * the per-app language). The engine is chosen by [openEngineFor]. Only offline voices
+ * are used, so the text never leaves the phone: if no engine has an offline voice for
+ * the app language, an offline voice in
  * another language reads it and the result says so; with no offline voice at all,
  * nothing is read.
  *
@@ -39,9 +40,9 @@ class TtsBriefingSpeaker(
 
     override suspend fun speak(text: String): SpeechResult = withContext(Dispatchers.Main) {
         val chosen = settings()
-        val tts = openTextToSpeech(context) ?: return@withContext SpeechResult.FAILED
+        val locale = context.resources.configuration.locales[0]
+        val tts = openEngineFor(context, locale)?.tts ?: return@withContext SpeechResult.FAILED
         try {
-            val locale = context.resources.configuration.locales[0]
             val inAppLanguage = when (chooseVoice(tts, locale, chosen.voice)) {
                 VoiceOutcome.APP_LANGUAGE -> true
                 VoiceOutcome.OTHER_LANGUAGE -> false

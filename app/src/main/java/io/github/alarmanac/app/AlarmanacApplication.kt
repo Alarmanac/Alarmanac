@@ -79,7 +79,7 @@ class AlarmanacApplication : Application() {
      */
     suspend fun checkVoice(): VoiceIssue? {
         val settings = settingsRepository.settings.first()
-        val data = TtsVoiceCatalog(this).load()
+        val data = TtsVoiceCatalog(this).load(resources.configuration.locales[0])
         // The app's resources follow the per-app language.
         return voiceIssue(data, settings.ttsVoice, resources.configuration.locales[0])
     }
