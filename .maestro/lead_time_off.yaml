@@ -1,7 +1,7 @@
 # Choosing "Off" for the notification before the alarm removes the notifications
 # already shown. Afterwards the option goes back to "1 hour", the default.
 # If you use another lead time on your phone, change the last step of onFlowComplete.
-appId: io.github.alarmanac.app
+appId: io.github.alarmanac.app.debug
 name: Lead time Off removes the upcoming notifications
 onFlowStart:
   - runFlow: common/delete_test_alarms.yaml

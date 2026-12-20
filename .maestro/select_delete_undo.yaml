@@ -1,6 +1,6 @@
 # Long press starts selection mode; the bin deletes the selected alarms, and Undo
 # brings them back. Only the alarms this flow creates are selected and deleted.
-appId: io.github.alarmanac.app
+appId: io.github.alarmanac.app.debug
 name: Select alarms, delete them and undo
 onFlowStart:
   - runFlow: common/delete_test_alarms.yaml

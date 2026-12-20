@@ -1,5 +1,5 @@
 # Undo after a skip: the "Saltata" line goes away and the upcoming notification comes back.
-appId: io.github.alarmanac.app
+appId: io.github.alarmanac.app.debug
 name: Undo a skipped ring
 onFlowStart:
   - runFlow: common/delete_test_alarms.yaml

@@ -151,7 +151,7 @@ Legend: ✅ passed (date) · ⏳ to do · ➖ not possible on this device
 
 ### Crash report (0.3.2)
 
-Debug build: `adb shell am start -n io.github.alarmanac.app/.MainActivity --ez crash_test true`
+Debug build: `adb shell am start -n io.github.alarmanac.app.debug/io.github.alarmanac.app.MainActivity --ez crash_test true`
 makes the app crash on purpose.
 
 | Check | Result |

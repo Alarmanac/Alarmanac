@@ -1,7 +1,7 @@
 # "Cambia colore" in the advanced options: a dialog of color circles, picking one applies
 # it and closes the dialog; the alarm keeps its color when opened again. Only the alarm
 # this flow creates is changed and deleted.
-appId: io.github.alarmanac.app
+appId: io.github.alarmanac.app.debug
 name: Give an alarm a color
 # stopApp first: the cleanup must start from the list, because on the edit screen the
 # label field also matches "Maestro test.*".

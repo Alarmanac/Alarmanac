@@ -1,7 +1,7 @@
 # Scrolls the edit screen until ${TARGET} is visible. It swipes below the time picker on
 # purpose: scrollUntilVisible swipes across the middle of the screen, which drags the
 # picker hand and changes the alarm time.
-appId: io.github.alarmanac.app
+appId: io.github.alarmanac.app.debug
 ---
 - repeat:
     times: 6

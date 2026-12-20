@@ -1,6 +1,6 @@
 # Skip on a repeating alarm: the notification goes away and the list shows
 # "Saltata · prossima: …" with Undo.
-appId: io.github.alarmanac.app
+appId: io.github.alarmanac.app.debug
 name: Skip a repeating alarm from the notification
 onFlowStart:
   - runFlow: common/delete_test_alarms.yaml

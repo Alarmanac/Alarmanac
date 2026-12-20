@@ -1,5 +1,5 @@
 # Skip on a one-time alarm turns the alarm off.
-appId: io.github.alarmanac.app
+appId: io.github.alarmanac.app.debug
 name: Skip a one-time alarm from the notification
 onFlowStart:
   - runFlow: common/delete_test_alarms.yaml

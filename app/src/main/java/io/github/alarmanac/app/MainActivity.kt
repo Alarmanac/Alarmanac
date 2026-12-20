@@ -36,7 +36,7 @@ class MainActivity : ComponentActivity() {
     }
 
     /**
-     * Debug builds only: `adb shell am start -n io.github.alarmanac.app/.MainActivity --ez crash_test true`
+     * Debug builds only: `adb shell am start -n io.github.alarmanac.app.debug/io.github.alarmanac.app.MainActivity --ez crash_test true`
      * makes the app crash on purpose, to check the crash report. BuildConfig.DEBUG is a
      * constant false in release builds, so R8 removes this code there.
      */

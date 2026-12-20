@@ -1,6 +1,6 @@
 # A repeating alarm about 30 minutes ahead shows the upcoming notification at once,
 # with the time, the label and Skip.
-appId: io.github.alarmanac.app
+appId: io.github.alarmanac.app.debug
 name: Upcoming notification for a repeating alarm
 onFlowStart:
   - runFlow: common/delete_test_alarms.yaml

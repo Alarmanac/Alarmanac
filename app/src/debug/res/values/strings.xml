@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Debug builds are a separate app (applicationId ending in .debug): a different name
+         tells them apart from the store version on the same phone. -->
+    <string name="app_name" translatable="false">Alarmanac Dev</string>
+</resources>

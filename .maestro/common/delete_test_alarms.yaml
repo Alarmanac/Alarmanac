@@ -1,7 +1,7 @@
 # Deletes every alarm whose label starts with "Maestro test". Other alarms are not touched.
 # The app is restarted first, so the cleanup starts from the list even when a flow stopped
 # on the edit screen (there the label field also matches "Maestro test.*").
-appId: io.github.alarmanac.app
+appId: io.github.alarmanac.app.debug
 ---
 - launchApp:
     stopApp: true

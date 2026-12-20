@@ -24,6 +24,11 @@ android {
     }
 
     buildTypes {
+        debug {
+            // A separate app ("Alarmanac Dev"), so a debug build installs next to the Play
+            // version instead of replacing it. Its name is in src/debug/res.
+            applicationIdSuffix = ".debug"
+        }
         release {
             optimization {
                 enable = true
