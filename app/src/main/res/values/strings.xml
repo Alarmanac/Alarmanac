@@ -153,7 +153,7 @@
     <string name="calendar_permission_denied">Calendar access is off, so today\'s events cannot be read. You can allow it in the system settings, under Apps, Alarmanac, Permissions.</string>
     <string name="action_ok">OK</string>
 
-    <!-- Debug-only preview of the briefing -->
+    <!-- Preview of the briefing in the alarm detail -->
     <string name="briefing_preview">Preview briefing</string>
     <string name="briefing_preview_no_access">Calendar access is off.</string>
 

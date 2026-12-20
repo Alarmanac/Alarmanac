@@ -121,7 +121,7 @@ class AlarmEditViewModel(
         }
     }
 
-    /** Builds today's briefing, shows it and reads it aloud (debug builds only). */
+    /** Builds today's briefing, shows it and reads it aloud . */
     fun previewBriefing() {
         previewJob?.cancel()
         previewJob = viewModelScope.launch {

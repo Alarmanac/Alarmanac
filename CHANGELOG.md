@@ -6,6 +6,11 @@ project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- "Preview briefing" in the alarm detail is now in every build, not only in debug
+  builds: it shows and reads today's briefing without waiting for the alarm.
+
 ## [0.4.0] - 2026-12-19
 
 ### Added

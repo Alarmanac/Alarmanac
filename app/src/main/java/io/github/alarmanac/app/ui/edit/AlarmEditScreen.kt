@@ -49,7 +49,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import io.github.alarmanac.app.BuildConfig
 import io.github.alarmanac.app.R
 import io.github.alarmanac.app.data.AlarmColor
 import io.github.alarmanac.app.ui.dayName
@@ -209,8 +208,8 @@ private fun AlarmEditForm(
             Switch(checked = uiState.readBriefing, onCheckedChange = onReadBriefingChange)
         }
 
-        // Lets developers check the text without waiting for an alarm.
-        if (BuildConfig.DEBUG && uiState.readBriefing) {
+        // Lets the user hear the briefing without waiting for an alarm.
+        if (uiState.readBriefing) {
             OutlinedButton(onClick = onPreviewBriefing) { Text(stringResource(R.string.briefing_preview)) }
         }
 
