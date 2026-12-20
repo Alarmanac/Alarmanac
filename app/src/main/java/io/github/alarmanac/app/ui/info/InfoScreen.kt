@@ -23,10 +23,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -109,10 +107,10 @@ fun InfoScreen(
             Button(onClick = onWhatsNew, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.info_whats_new))
             }
-            OutlinedButton(onClick = onOpenRepository, modifier = Modifier.fillMaxWidth()) {
+            Button(onClick = onOpenRepository, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.info_source_code))
             }
-            TextButton(onClick = onContact, modifier = Modifier.fillMaxWidth()) {
+            Button(onClick = onContact, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.info_contact, Links.EMAIL))
             }
         }
