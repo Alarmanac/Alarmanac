@@ -2,7 +2,6 @@ package io.github.alarmanac.app.ui.options
 
 import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -12,6 +11,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -210,19 +210,18 @@ private fun CalendarsEntry(calendars: CalendarsState, excluded: Set<Long>, onCli
             }
         }
     }
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 12.dp),
-    ) {
-        Text(stringResource(R.string.options_select_calendars), style = MaterialTheme.typography.bodyLarge)
+    // A filled button like "Save" and "Test the voice"; the summary above it says what is read.
+    Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
         if (summary != null) {
             Text(
                 text = summary,
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(bottom = 8.dp),
             )
+        }
+        Button(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
+            Text(stringResource(R.string.options_select_calendars))
         }
     }
 }
