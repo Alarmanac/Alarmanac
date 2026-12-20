@@ -8,7 +8,20 @@ appId: io.github.alarmanac.app
 - extendedWaitUntil:
     visible: "Prossima sveglia: ${output.time}"
     timeout: 10000
-- tapOn:
-    id: "android:id/expand_button"
-    rightOf: "Prossima sveglia: ${output.time}"
+# A downward drag on a notification expands it. This is tried first because the expand
+# button below can match another notification's button (Pixel emulator).
+- runFlow:
+    when:
+      notVisible: "Salta"
+    commands:
+      - swipe:
+          from: "Prossima sveglia: ${output.time}"
+          direction: DOWN
+- runFlow:
+    when:
+      notVisible: "Salta"
+    commands:
+      - tapOn:
+          id: "android:id/expand_button"
+          rightOf: "Prossima sveglia: ${output.time}"
 - assertVisible: "Salta"

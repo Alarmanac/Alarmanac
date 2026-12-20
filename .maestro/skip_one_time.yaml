@@ -13,7 +13,7 @@ onFlowComplete:
     file: common/create_alarm.yaml
     env:
       REPEAT: "false"
-      LABEL: "Maestro test once"
+      LABEL: "Maestro test singola"
 - extendedWaitUntil:
     # The on/off switch: its description is a child of the element that holds the state.
     visible:

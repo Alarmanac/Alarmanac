@@ -14,37 +14,37 @@ onFlowComplete:
     file: common/create_alarm.yaml
     env:
       REPEAT: "false"
-      LABEL: "Maestro test sel A"
+      LABEL: "Maestro test primo"
 - runFlow:
     file: common/create_alarm.yaml
     env:
       REPEAT: "false"
-      LABEL: "Maestro test sel B"
-- longPressOn: "Maestro test sel A"
+      LABEL: "Maestro test secondo"
+- longPressOn: "Maestro test primo"
 - assertVisible: "1 selezionata"
 # The add button is hidden while selecting.
 - assertNotVisible: "Aggiungi sveglia"
 # In selection mode a tap selects instead of opening the alarm.
-- tapOn: "Maestro test sel B"
+- tapOn: "Maestro test secondo"
 - assertVisible: "2 selezionate"
 - assertNotVisible: "Modifica sveglia"
 - tapOn: "Elimina"
 - assertVisible: "2 sveglie eliminate"
-- assertNotVisible: "Maestro test sel A"
+- assertNotVisible: "Maestro test primo"
 - tapOn: "Annulla"
-- assertVisible: "Maestro test sel A"
-- assertVisible: "Maestro test sel B"
+- assertVisible: "Maestro test primo"
+- assertVisible: "Maestro test secondo"
 # Without Undo the message goes away by itself after about 5 seconds.
-- longPressOn: "Maestro test sel A"
+- longPressOn: "Maestro test primo"
 - tapOn: "Elimina"
 - assertVisible: "1 sveglia eliminata"
 - extendedWaitUntil:
     notVisible: "1 sveglia eliminata"
     timeout: 8000
-- assertNotVisible: "Maestro test sel A"
-- assertVisible: "Maestro test sel B"
+- assertNotVisible: "Maestro test primo"
+- assertVisible: "Maestro test secondo"
 # System Back leaves selection mode.
-- longPressOn: "Maestro test sel B"
+- longPressOn: "Maestro test secondo"
 - assertVisible: "1 selezionata"
 - pressKey: Back
 - assertNotVisible: "1 selezionata"

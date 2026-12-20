@@ -23,7 +23,7 @@ onFlowComplete:
     file: common/create_alarm.yaml
     env:
       REPEAT: "true"
-      LABEL: "Maestro test lead"
+      LABEL: "Maestro test avviso"
 - runFlow: common/open_upcoming_notification.yaml
 - pressKey: Back
 - runFlow: common/open_options.yaml

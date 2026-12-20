@@ -13,7 +13,7 @@ onFlowComplete:
     file: common/create_alarm.yaml
     env:
       REPEAT: "true"
-      LABEL: "Maestro test undo"
+      LABEL: "Maestro test ripristino"
 - runFlow: common/open_upcoming_notification.yaml
 - tapOn: "Salta"
 - extendedWaitUntil:
