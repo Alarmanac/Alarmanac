@@ -21,6 +21,9 @@ import io.github.alarmanac.app.data.AppDatabase
 import io.github.alarmanac.app.data.DataStoreSettingsRepository
 import io.github.alarmanac.app.data.RoomAlarmRepository
 import io.github.alarmanac.app.data.SettingsRepository
+import io.github.alarmanac.app.speech.BriefingSpeaker
+import io.github.alarmanac.app.speech.TtsBriefingSpeaker
+import io.github.alarmanac.app.speech.VoiceSettings
 import java.io.File
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -56,6 +59,13 @@ class AlarmanacApplication : Application() {
 
     val alarmRepository: AlarmRepository by lazy {
         RoomAlarmRepository(AppDatabase.create(this).alarmDao(), alarmScheduler)
+    }
+
+    /** Reads the briefing with the voice chosen in Options. */
+    val briefingSpeaker: BriefingSpeaker by lazy {
+        TtsBriefingSpeaker(this) {
+            settingsRepository.settings.first().let { VoiceSettings(it.ttsEngine, it.ttsVoice, it.speechRate) }
+        }
     }
 
     val settingsRepository: SettingsRepository by lazy {

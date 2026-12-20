@@ -215,4 +215,32 @@
     <string name="info_whats_new">Nouveautés</string>
     <string name="info_source_code">Code source sur GitHub</string>
     <string name="info_contact">Écrire à %1$s</string>
+    <!-- Briefing voice (Options) -->
+    <string name="voice_section">Voix de la lecture</string>
+    <string name="voice_engine">Moteur vocal</string>
+    <string name="voice_engine_default">Par défaut du système</string>
+    <string name="voice_engine_default_named">Par défaut du système (%1$s)</string>
+    <string name="voice_voice">Voix</string>
+    <string name="voice_automatic">Automatique</string>
+    <string name="voice_number">Voix %1$d</string>
+    <string name="voice_high_quality">%1$s, haute qualité</string>
+    <string name="voice_speed">Vitesse</string>
+    <string name="voice_speed_slow">Lente</string>
+    <string name="voice_speed_normal">Normale</string>
+    <string name="voice_speed_fast">Rapide</string>
+    <string name="voice_test">Tester la voix</string>
+    <string name="voice_test_stop">Arrêter</string>
+    <string name="voice_test_sentence">Bonjour. Voici la voix qui lira vos événements.</string>
+    <string name="voice_missing_language">Ce moteur n\'a pas de voix hors ligne en %1$s. Téléchargez-en une ou choisissez un autre moteur.</string>
+    <string name="voice_download">Télécharger des voix</string>
+    <string name="voice_download_unavailable">Ce moteur n\'a pas d\'écran pour télécharger des voix. Cherchez-les dans ses paramètres.</string>
+    <string name="voice_no_engine">Aucun moteur vocal n\'est installé\u00A0: les événements ne peuvent pas être lus à voix haute. Voir «\u00A0Autres moteurs vocaux gratuits\u00A0» ci-dessous.</string>
+    <string name="voice_offline_only">Seules des voix qui fonctionnent sans internet sont utilisées\u00A0: vos événements ne quittent jamais le téléphone.</string>
+    <string name="voice_more_engines">Autres moteurs vocaux gratuits</string>
+    <string name="voice_guide_intro">La voix vient d\'un moteur vocal installé sur le téléphone. Ces deux moteurs sont gratuits et fonctionnent hors ligne\u00A0:</string>
+    <string name="voice_guide_google">Services vocaux Google\u00A0: voix naturelles. Dans ses paramètres, téléchargez la voix de votre langue.</string>
+    <string name="voice_guide_google_button">Ouvrir sur Google Play</string>
+    <string name="voice_guide_espeak">eSpeak NG\u00A0: open source, sur F-Droid. De nombreuses langues, mais une voix plus robotique.</string>
+    <string name="voice_guide_espeak_button">Ouvrir sur F-Droid</string>
+    <string name="voice_guide_after">Après l\'installation, choisissez-le dans «\u00A0Moteur vocal\u00A0».</string>
 </resources>

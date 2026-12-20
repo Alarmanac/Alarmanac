@@ -20,6 +20,13 @@ interface SettingsRepository {
     /** Replaces the set of calendars the briefing does not read. */
     suspend fun setExcludedCalendars(ids: Set<Long>)
     suspend fun setUpcomingNoticeMinutes(minutes: Int)
+
+    /** Chooses the text-to-speech engine (null = system default) and resets the voice. */
+    suspend fun setTtsEngine(engine: String?)
+
+    /** Chooses a voice of the current engine (null = automatic). */
+    suspend fun setTtsVoice(voice: String?)
+    suspend fun setSpeechRate(rate: SpeechRate)
 }
 
 /** [SettingsRepository] stored with Preferences DataStore (a small key-value file). */
@@ -43,6 +50,22 @@ class DataStoreSettingsRepository(private val dataStore: DataStore<Preferences>)
         dataStore.edit { it[UPCOMING_NOTICE] = minutes }
     }
 
+    override suspend fun setTtsEngine(engine: String?) {
+        dataStore.edit {
+            if (engine == null) it.remove(TTS_ENGINE) else it[TTS_ENGINE] = engine
+            // Voice names belong to one engine.
+            it.remove(TTS_VOICE)
+        }
+    }
+
+    override suspend fun setTtsVoice(voice: String?) {
+        dataStore.edit { if (voice == null) it.remove(TTS_VOICE) else it[TTS_VOICE] = voice }
+    }
+
+    override suspend fun setSpeechRate(rate: SpeechRate) {
+        dataStore.edit { it[SPEECH_RATE] = rate.name }
+    }
+
     companion object {
         /** Name of the DataStore file. */
         const val FILE_NAME = "settings"
@@ -57,12 +80,20 @@ class DataStoreSettingsRepository(private val dataStore: DataStore<Preferences>)
         // Minutes; a value that is not one of the choices (none today) means the default.
         private val UPCOMING_NOTICE = intPreferencesKey("upcoming_notice_minutes")
 
+        // Package and voice names as the engine gives them; missing means default / automatic.
+        private val TTS_ENGINE = stringPreferencesKey("tts_engine")
+        private val TTS_VOICE = stringPreferencesKey("tts_voice")
+        private val SPEECH_RATE = stringPreferencesKey("speech_rate")
+
         fun Preferences.toAppSettings() = AppSettings(
             timeFormat = enumOrDefault(this[TIME_FORMAT], TimeFormat.SYSTEM),
             themeMode = enumOrDefault(this[THEME_MODE], ThemeMode.SYSTEM),
             excludedCalendarIds = this[EXCLUDED_CALENDARS].orEmpty().mapNotNullTo(mutableSetOf()) { it.toLongOrNull() },
             upcomingNoticeMinutes = this[UPCOMING_NOTICE]
                 ?.takeIf { it in UPCOMING_NOTICE_CHOICES } ?: DEFAULT_UPCOMING_NOTICE_MINUTES,
+            ttsEngine = this[TTS_ENGINE],
+            ttsVoice = this[TTS_VOICE],
+            speechRate = enumOrDefault(this[SPEECH_RATE], SpeechRate.NORMAL),
         )
 
         private inline fun <reified T : Enum<T>> enumOrDefault(name: String?, default: T): T =

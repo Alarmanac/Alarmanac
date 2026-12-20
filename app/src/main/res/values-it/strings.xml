@@ -219,4 +219,32 @@
     <string name="info_source_code">Codice sorgente su GitHub</string>
     <string name="info_contact">Scrivi a %1$s</string>
     <string name="briefing_preview_no_access">L\'accesso al calendario è disattivato.</string>
+    <!-- Briefing voice (Options) -->
+    <string name="voice_section">Voce della lettura</string>
+    <string name="voice_engine">Motore vocale</string>
+    <string name="voice_engine_default">Predefinito del sistema</string>
+    <string name="voice_engine_default_named">Predefinito del sistema (%1$s)</string>
+    <string name="voice_voice">Voce</string>
+    <string name="voice_automatic">Automatica</string>
+    <string name="voice_number">Voce %1$d</string>
+    <string name="voice_high_quality">%1$s, alta qualità</string>
+    <string name="voice_speed">Velocità</string>
+    <string name="voice_speed_slow">Lenta</string>
+    <string name="voice_speed_normal">Normale</string>
+    <string name="voice_speed_fast">Veloce</string>
+    <string name="voice_test">Prova la voce</string>
+    <string name="voice_test_stop">Interrompi</string>
+    <string name="voice_test_sentence">Buongiorno. Questa è la voce che leggerà i tuoi impegni.</string>
+    <string name="voice_missing_language">Questo motore non ha una voce offline in %1$s. Scaricane una o scegli un altro motore.</string>
+    <string name="voice_download">Scarica le voci</string>
+    <string name="voice_download_unavailable">Questo motore non ha una schermata per scaricare le voci. Cercale nelle sue impostazioni.</string>
+    <string name="voice_no_engine">Non è installato nessun motore vocale, quindi gli impegni non possono essere letti. Vedi \"Altri motori vocali gratuiti\" qui sotto.</string>
+    <string name="voice_offline_only">Sono usate solo voci che funzionano senza internet: i tuoi impegni non lasciano mai il telefono.</string>
+    <string name="voice_more_engines">Altri motori vocali gratuiti</string>
+    <string name="voice_guide_intro">La voce viene da un motore vocale installato sul telefono. Questi due sono gratuiti e funzionano offline:</string>
+    <string name="voice_guide_google">Servizi di sintesi vocale di Google: voci naturali. Nelle sue impostazioni scarica la voce della tua lingua.</string>
+    <string name="voice_guide_google_button">Apri su Google Play</string>
+    <string name="voice_guide_espeak">eSpeak NG: open source, su F-Droid. Molte lingue, ma una voce più robotica.</string>
+    <string name="voice_guide_espeak_button">Apri su F-Droid</string>
+    <string name="voice_guide_after">Dopo averne installato uno, sceglilo in \"Motore vocale\".</string>
 </resources>

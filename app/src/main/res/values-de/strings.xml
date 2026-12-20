@@ -205,4 +205,32 @@
     <string name="info_whats_new">Neuigkeiten</string>
     <string name="info_source_code">Quellcode auf GitHub</string>
     <string name="info_contact">E-Mail an %1$s</string>
+    <!-- Briefing voice (Options) -->
+    <string name="voice_section">Stimme der Ansage</string>
+    <string name="voice_engine">Sprachausgabe</string>
+    <string name="voice_engine_default">Systemstandard</string>
+    <string name="voice_engine_default_named">Systemstandard (%1$s)</string>
+    <string name="voice_voice">Stimme</string>
+    <string name="voice_automatic">Automatisch</string>
+    <string name="voice_number">Stimme %1$d</string>
+    <string name="voice_high_quality">%1$s, hohe Qualität</string>
+    <string name="voice_speed">Geschwindigkeit</string>
+    <string name="voice_speed_slow">Langsam</string>
+    <string name="voice_speed_normal">Normal</string>
+    <string name="voice_speed_fast">Schnell</string>
+    <string name="voice_test">Stimme testen</string>
+    <string name="voice_test_stop">Stopp</string>
+    <string name="voice_test_sentence">Guten Morgen. Das ist die Stimme, die deine Termine vorliest.</string>
+    <string name="voice_missing_language">Diese Sprachausgabe hat keine Offline-Stimme für %1$s. Lade eine herunter oder wähle eine andere Sprachausgabe.</string>
+    <string name="voice_download">Stimmen herunterladen</string>
+    <string name="voice_download_unavailable">Diese Sprachausgabe hat keinen Bildschirm zum Herunterladen von Stimmen. Suche sie in ihren Einstellungen.</string>
+    <string name="voice_no_engine">Es ist keine Sprachausgabe installiert, daher können die Termine nicht vorgelesen werden. Siehe „Weitere kostenlose Sprachausgaben“ unten.</string>
+    <string name="voice_offline_only">Es werden nur Stimmen verwendet, die ohne Internet funktionieren: Deine Termine verlassen nie das Telefon.</string>
+    <string name="voice_more_engines">Weitere kostenlose Sprachausgaben</string>
+    <string name="voice_guide_intro">Die Stimme kommt von einer auf dem Telefon installierten Sprachausgabe. Diese beiden sind kostenlos und funktionieren offline:</string>
+    <string name="voice_guide_google">Sprachdienste von Google: natürliche Stimmen. Lade in den Einstellungen die Stimme für deine Sprache herunter.</string>
+    <string name="voice_guide_google_button">Bei Google Play öffnen</string>
+    <string name="voice_guide_espeak">eSpeak NG: Open Source, bei F-Droid. Viele Sprachen, aber eine eher roboterhafte Stimme.</string>
+    <string name="voice_guide_espeak_button">Bei F-Droid öffnen</string>
+    <string name="voice_guide_after">Wähle sie nach der Installation unter „Sprachausgabe“ aus.</string>
 </resources>

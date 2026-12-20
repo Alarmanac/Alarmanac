@@ -34,6 +34,11 @@ import io.github.alarmanac.app.ui.info.openInBrowser
 import io.github.alarmanac.app.ui.options.CalendarsScreen
 import io.github.alarmanac.app.ui.options.OptionsScreen
 import io.github.alarmanac.app.ui.options.OptionsViewModel
+import io.github.alarmanac.app.ui.options.VoiceActions
+import io.github.alarmanac.app.ui.options.VoiceOptionsViewModel
+import io.github.alarmanac.app.ui.options.openEnginePage
+import io.github.alarmanac.app.ui.options.openVoiceDownload
+import androidx.compose.ui.platform.LocalConfiguration
 import io.github.alarmanac.app.ui.edit.AlarmEditScreen
 import io.github.alarmanac.app.ui.edit.AlarmEditViewModel
 import io.github.alarmanac.app.ui.list.AlarmListScreen
@@ -135,7 +140,25 @@ fun AlarmanacApp() {
             onPauseOrDispose {}
         }
         if (page == Page.OPTIONS) {
+            val voiceViewModel: VoiceOptionsViewModel = viewModel(factory = VoiceOptionsViewModel.Factory)
+            val voice by voiceViewModel.state.collectAsStateWithLifecycle()
+            // Also after returning from a store or an engine's settings, where an engine
+            // or a voice may have been installed. Leaving Options stops "Test the voice".
+            LifecycleResumeEffect(voiceViewModel) {
+                voiceViewModel.refresh()
+                onPauseOrDispose { voiceViewModel.stopTest() }
+            }
             OptionsScreen(
+                voice = voice,
+                voiceLanguage = LocalConfiguration.current.locales[0],
+                voiceActions = VoiceActions(
+                    onSelectEngine = voiceViewModel::selectEngine,
+                    onSelectVoice = voiceViewModel::selectVoice,
+                    onRateChange = voiceViewModel::setRate,
+                    onTest = voiceViewModel::testVoice,
+                    onDownloadVoices = { openVoiceDownload(context, voice.selectedEngine ?: voice.defaultEngine?.packageName) },
+                    onOpenEnginePage = { openEnginePage(context, it) },
+                ),
                 settings = settings,
                 onTimeFormatChange = optionsViewModel::setTimeFormat,
                 onThemeModeChange = optionsViewModel::setThemeMode,

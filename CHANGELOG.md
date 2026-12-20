@@ -6,6 +6,19 @@ project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- "Briefing voice" in the options: choose the speech engine and the voice, set the
+  speed (slow, normal, fast) and test the voice. When the engine has no voice for the
+  app language, a button opens its voice download; a short guide lists free offline
+  engines.
+
+### Changed
+
+- Only voices that work without internet read the briefing, so the events never
+  leave the phone.
+- "Listen to a preview" has the same style as the Save button.
+
 ## [0.4.1] - 2026-12-20
 
 ### Changed

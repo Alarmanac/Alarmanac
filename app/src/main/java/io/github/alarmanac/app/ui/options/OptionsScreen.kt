@@ -35,8 +35,9 @@ import io.github.alarmanac.app.data.AppSettings
 import io.github.alarmanac.app.data.ThemeMode
 import io.github.alarmanac.app.data.TimeFormat
 import io.github.alarmanac.app.ui.theme.AlarmanacTheme
+import java.util.Locale
 
-/** Options: time format and theme (single choices) and the entry to the calendars to read. Stateless. */
+/** Options: time format, theme, upcoming notice, the calendars to read and the briefing voice. Stateless. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun OptionsScreen(
@@ -46,6 +47,9 @@ fun OptionsScreen(
     onUpcomingNoticeChange: (Int) -> Unit,
     calendars: CalendarsState,
     onOpenCalendars: () -> Unit,
+    voice: VoiceUiState,
+    voiceLanguage: Locale,
+    voiceActions: VoiceActions,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -99,6 +103,7 @@ fun OptionsScreen(
             )
             SectionTitle(R.string.options_briefing)
             CalendarsEntry(calendars, settings.excludedCalendarIds, onClick = onOpenCalendars)
+            VoiceSection(voice, voiceLanguage, voiceActions)
         }
     }
 }
@@ -211,6 +216,9 @@ private fun OptionsScreenPreview() {
                 listOf(DeviceCalendar(id = 1, name = "Personal", account = "me@example.com", color = 0xFF3F51B5.toInt())),
             ),
             onOpenCalendars = {},
+            voice = VoiceUiState(loading = false),
+            voiceLanguage = Locale.ITALY,
+            voiceActions = VoiceActions({}, {}, {}, {}, {}, {}),
             onBack = {},
         )
     }

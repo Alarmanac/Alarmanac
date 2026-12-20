@@ -26,7 +26,6 @@ import io.github.alarmanac.app.R
 import io.github.alarmanac.app.data.Alarm
 import io.github.alarmanac.app.speech.AlarmVolumeStream
 import io.github.alarmanac.app.speech.BriefingVolume
-import io.github.alarmanac.app.speech.TtsBriefingSpeaker
 import java.util.Calendar
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -53,7 +52,7 @@ class AlarmService : Service() {
     private val app by lazy { application as AlarmanacApplication }
     private val repository by lazy { app.alarmRepository }
     private val dismissBriefing by lazy {
-        DismissBriefing(app.briefingSource, TtsBriefingSpeaker(this)) {
+        DismissBriefing(app.briefingSource, app.briefingSpeaker) {
             AlarmNotifications.showVoiceDataHint(this)
         }
     }

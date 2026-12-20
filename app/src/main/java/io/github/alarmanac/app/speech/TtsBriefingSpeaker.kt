@@ -5,40 +5,51 @@ import android.media.AudioAttributes
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import android.util.Log
+import io.github.alarmanac.app.data.SpeechRate
+import java.util.Locale
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 
+/** The voice options of the briefing (from the Options screen). */
+data class VoiceSettings(
+    val engine: String? = null,
+    val voice: String? = null,
+    val rate: SpeechRate = SpeechRate.NORMAL,
+)
+
 /**
- * [BriefingSpeaker] backed by the system [TextToSpeech] engine. A new engine connection
- * is opened for each text and closed afterwards, so nothing is kept between alarms.
+ * [BriefingSpeaker] backed by a [TextToSpeech] engine. A new engine connection is opened
+ * for each text and closed afterwards, so nothing is kept between alarms.
  *
  * The language is the app language (the locale of the app's resources, which follows
- * the per-app language). If the engine has no voice data for it, the engine's default
- * voice reads the text and the result says so.
+ * the per-app language). Only offline voices are used, so the text never leaves the
+ * phone: if the engine has no offline voice for the app language, an offline voice in
+ * another language reads it and the result says so; with no offline voice at all,
+ * nothing is read.
+ *
+ * @param settings read at each [speak], so a change in Options applies to the next text.
  */
-class TtsBriefingSpeaker(context: Context) : BriefingSpeaker {
+class TtsBriefingSpeaker(
+    context: Context,
+    private val settings: suspend () -> VoiceSettings = { VoiceSettings() },
+) : BriefingSpeaker {
 
     private val context = context.applicationContext
 
     override suspend fun speak(text: String): SpeechResult = withContext(Dispatchers.Main) {
-        val initStatus = CompletableDeferred<Int>()
-        // The listener may run before the constructor returns, so it only records the status.
-        val tts = TextToSpeech(context) { status -> initStatus.complete(status) }
+        val chosen = settings()
+        val tts = openTextToSpeech(context, chosen.engine) ?: return@withContext SpeechResult.FAILED
         try {
-            val status = withTimeoutOrNull(INIT_TIMEOUT_MS) { initStatus.await() }
-            if (status != TextToSpeech.SUCCESS) {
-                Log.w(TAG, "Text-to-speech engine not available (status $status)")
-                return@withContext SpeechResult.FAILED
+            val locale = context.resources.configuration.locales[0]
+            val inAppLanguage = when (chooseVoice(tts, locale, chosen.voice)) {
+                VoiceOutcome.APP_LANGUAGE -> true
+                VoiceOutcome.OTHER_LANGUAGE -> false
+                VoiceOutcome.NONE -> return@withContext SpeechResult.FAILED
             }
 
-            val locale = context.resources.configuration.locales[0]
-            val availability = tts.isLanguageAvailable(locale)
-            val inAppLanguage = availability >= TextToSpeech.LANG_AVAILABLE &&
-                tts.setLanguage(locale) >= TextToSpeech.LANG_AVAILABLE
-            if (!inAppLanguage) Log.w(TAG, "No voice for $locale ($availability); using the default voice")
-
+            tts.setSpeechRate(chosen.rate.factor)
             tts.setAudioAttributes(AUDIO_ATTRIBUTES)
             val finished = CompletableDeferred<Boolean>()
             tts.setOnUtteranceProgressListener(CompletionListener(finished))
@@ -57,6 +68,33 @@ class TtsBriefingSpeaker(context: Context) : BriefingSpeaker {
             tts.stop()
             tts.shutdown()
         }
+    }
+
+    private enum class VoiceOutcome { APP_LANGUAGE, OTHER_LANGUAGE, NONE }
+
+    /** Sets an offline voice on [tts]: the [preferred] one or the best for [locale]. */
+    private fun chooseVoice(tts: TextToSpeech, locale: Locale, preferred: String?): VoiceOutcome {
+        val voices = tts.voiceInfos()
+        if (voices.isEmpty()) {
+            // Engines that do not list voices: choose by language, as before Android 5.
+            // Such engines cannot say whether they use the network.
+            val available = tts.isLanguageAvailable(locale) >= TextToSpeech.LANG_AVAILABLE &&
+                tts.setLanguage(locale) >= TextToSpeech.LANG_AVAILABLE
+            if (!available) Log.w(TAG, "No voice for $locale; using the default voice")
+            return if (available) VoiceOutcome.APP_LANGUAGE else VoiceOutcome.OTHER_LANGUAGE
+        }
+        pickVoice(voices, locale, preferred)?.let { voice ->
+            tts.voiceNamed(voice.name)?.let { tts.setVoice(it) }
+            return VoiceOutcome.APP_LANGUAGE
+        }
+        Log.w(TAG, "No offline voice for $locale")
+        val defaultLanguage = runCatching { tts.defaultVoice?.locale }.getOrNull()
+        val fallback = fallbackOfflineVoice(voices, defaultLanguage) ?: run {
+            Log.w(TAG, "The engine has no offline voice: nothing is read")
+            return VoiceOutcome.NONE
+        }
+        tts.voiceNamed(fallback.name)?.let { tts.setVoice(it) }
+        return VoiceOutcome.OTHER_LANGUAGE
     }
 
     /** Completes [finished] with true when the text was read to the end, false otherwise. */
@@ -84,7 +122,6 @@ class TtsBriefingSpeaker(context: Context) : BriefingSpeaker {
     private companion object {
         const val TAG = "TtsBriefingSpeaker"
         const val UTTERANCE_ID = "briefing"
-        const val INIT_TIMEOUT_MS = 10_000L
 
         /** Upper bound for one briefing; it normally takes well under a minute. */
         const val SPEAK_TIMEOUT_MS = 5 * 60_000L

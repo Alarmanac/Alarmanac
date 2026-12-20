@@ -193,7 +193,7 @@ class AlarmEditViewModel(
                 AlarmEditViewModel(
                     app.alarmRepository,
                     alarmId,
-                    speaker = TtsBriefingSpeaker(app),
+                    speaker = app.briefingSpeaker,
                     ringtoneTitles = SystemRingtoneTitles(app),
                     briefingSource = app.briefingSource,
                 )

@@ -54,6 +54,25 @@ class SettingsTest {
     }
 
     @Test
+    fun repository_storesVoiceChoices_andEngineResetsVoice() = runBlocking {
+        val repository = DataStoreSettingsRepository(dataStore)
+        repository.setTtsEngine("org.example.tts")
+        repository.setTtsVoice("it-it-x-local")
+        repository.setSpeechRate(SpeechRate.FAST)
+        val stored = repository.settings.first()
+        assertEquals("org.example.tts", stored.ttsEngine)
+        assertEquals("it-it-x-local", stored.ttsVoice)
+        assertEquals(SpeechRate.FAST, stored.speechRate)
+
+        // Voice names belong to one engine: choosing another engine forgets the voice.
+        repository.setTtsEngine(null)
+        val reset = repository.settings.first()
+        assertEquals(null, reset.ttsEngine)
+        assertEquals(null, reset.ttsVoice)
+        assertEquals(SpeechRate.FAST, reset.speechRate)
+    }
+
+    @Test
     fun repository_storesChoices() = runBlocking {
         val repository = DataStoreSettingsRepository(dataStore)
         repository.setTimeFormat(TimeFormat.H24)
