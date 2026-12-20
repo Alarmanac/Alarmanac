@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug builds ("Alarmanac Dev"): the store artwork with an orange ring, to tell the two
+     apps apart on the same phone. The ring sits just inside the visible part of the icon. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@mipmap/ic_launcher_foreground" />
+    <item>
+        <inset android:inset="19%">
+            <shape android:shape="oval">
+                <stroke
+                    android:width="6dp"
+                    android:color="#F57C00" />
+            </shape>
+        </inset>
+    </item>
+</layer-list>
