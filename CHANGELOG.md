@@ -23,8 +23,7 @@ project uses [Semantic Versioning](https://semver.org/).
 
 - Only voices that work without internet read the briefing, so the events never
   leave the phone.
-- "Listen to a preview", "Select calendars", "Allow access" and the buttons on the
-  Info screen have the same style as the Save button.
+- "Listen to a preview" and "Select calendars" have the same style as the Save button.
 
 ## [0.4.1] - 2026-12-20
 
