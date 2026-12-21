@@ -87,6 +87,8 @@ Released 2026-12-16 (0.3.1 the same day: release build fix). The widgets moved t
 
 ## Ideas not scheduled yet
 
+- Second widget (asked 2026-12-21, to plan together): a small alarm-clock drawing with the
+  time of the next alarm on it, no clock, to place under the system clock widget.
 - Optional "first event tomorrow" at the end of the briefing.
 - Configurable snooze length.
 - Pick any audio file as the alarm sound (system file picker + persistable URI
