@@ -7,14 +7,17 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.text.format.DateFormat
+import androidx.compose.ui.graphics.toArgb
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import io.github.alarmanac.app.MainActivity
 import io.github.alarmanac.app.R
 import io.github.alarmanac.app.data.Alarm
+import io.github.alarmanac.app.data.AlarmColor
 import io.github.alarmanac.app.data.TimeFormat
 import io.github.alarmanac.app.data.use24Hour
 import io.github.alarmanac.app.ui.ring.RingActivity
+import io.github.alarmanac.app.ui.theme.tint
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 
@@ -139,9 +142,12 @@ object AlarmNotifications {
     /**
      * Ongoing notification shown while an alarm rings. Its full-screen intent opens
      * [RingActivity]; if the app may not use full-screen intents, Android shows it as a
-     * heads-up notification instead, and the actions still work.
+     * heads-up notification instead, and the actions still work. Android also shows it as a
+     * heads-up notification while the phone is in use, so it takes the alarm's color
+     * (allowed for a foreground service notification) to stand out, and says that a tap
+     * opens the ring screen.
      */
-    fun ringing(context: Context, title: String, text: String): Notification {
+    fun ringing(context: Context, title: String, text: String, color: AlarmColor? = null): Notification {
         val ringScreen = PendingIntent.getActivity(
             context,
             0,
@@ -151,7 +157,14 @@ object AlarmNotifications {
         return NotificationCompat.Builder(context, CHANNEL_RINGING)
             .setSmallIcon(R.drawable.ic_alarm)
             .setContentTitle(title)
-            .setContentText(text)
+            .setContentText(
+                context.getString(
+                    R.string.notification_ringing_text,
+                    text.ifBlank { context.getString(R.string.notification_alarm_title) },
+                ),
+            )
+            .setColor((color ?: AlarmColor.BLUE).tint(dark = false).accent.toArgb())
+            .setColorized(true)
             .setCategory(NotificationCompat.CATEGORY_ALARM)
             .setPriority(NotificationCompat.PRIORITY_MAX)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)

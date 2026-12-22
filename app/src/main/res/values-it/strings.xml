@@ -107,6 +107,7 @@
     <!-- Notifications -->
     <string name="notification_channel_ringing">Sveglie che suonano</string>
     <string name="notification_alarm_title">Sveglia</string>
+    <string name="notification_ringing_text">%1$s · Tocca per aprire</string>
     <string name="notification_channel_hints">Suggerimenti</string>
     <string name="notification_channel_upcoming">Sveglie in arrivo</string>
     <string name="notification_upcoming_title">Prossima sveglia: %1$s</string>

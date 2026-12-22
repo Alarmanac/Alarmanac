@@ -15,6 +15,10 @@ project uses [Semantic Versioning](https://semver.org/).
 
 - The ⋮ menus have icons, rounded corners and larger text.
 
+- While the phone is in use, Android shows a ringing alarm as a notification instead of
+  the full screen. That notification now has the alarm's color and says that a tap opens
+  the alarm screen.
+
 - "What's new" shows short release notes in the app language, the same as on
   Google Play. This technical changelog stays in English on GitHub.
 

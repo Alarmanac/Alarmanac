@@ -99,6 +99,7 @@
     <!-- Notifications -->
     <string name="notification_channel_ringing">Klingelnde Wecker</string>
     <string name="notification_alarm_title">Wecker</string>
+    <string name="notification_ringing_text">%1$s · Zum Öffnen tippen</string>
     <string name="notification_channel_hints">Tipps</string>
     <string name="notification_channel_upcoming">Anstehende Wecker</string>
     <string name="notification_upcoming_title">Nächster Wecker: %1$s</string>

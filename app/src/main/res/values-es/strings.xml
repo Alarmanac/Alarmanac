@@ -106,6 +106,7 @@
     <!-- Notifications -->
     <string name="notification_channel_ringing">Alarmas sonando</string>
     <string name="notification_alarm_title">Alarma</string>
+    <string name="notification_ringing_text">%1$s · Toca para abrir</string>
     <string name="notification_channel_hints">Consejos</string>
     <string name="notification_channel_upcoming">Próximas alarmas</string>
     <string name="notification_upcoming_title">Próxima alarma: %1$s</string>

@@ -105,7 +105,7 @@ class AlarmService : Service() {
             ringing = alarm
             RingingAlarm.set(alarm)
             SystemUpcomingNotices.removeShown(this@AlarmService, alarm.id)
-            goForeground(AlarmNotifications.ringing(this@AlarmService, timeText(alarm), alarm.label))
+            goForeground(AlarmNotifications.ringing(this@AlarmService, timeText(alarm), alarm.label, alarm.color))
             startOutput(alarm)
             timeoutJob?.cancel()
             timeoutJob = launch {

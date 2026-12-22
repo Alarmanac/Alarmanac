@@ -84,6 +84,8 @@ Released 2026-12-16 (0.3.1 the same day: release build fix). The widgets moved t
 - "Duplicate" and "Skip next ring" from the list selection (decided 2026-12-20: ⋮ menu
   in the selection bar; copies start off).
 - ⋮ menus with icons, rounded corners and larger text (approved 2026-12-20).
+- Colored ringing notification with "Tap to open" (approved 2026-12-22; Snooze stays
+  before Dismiss, as in Google Clock).
 
 ## Ideas not scheduled yet
 
