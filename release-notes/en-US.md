@@ -4,6 +4,13 @@ Short notes for users, one section per version. The newest section is pasted int
 Play Console ("Release notes") and the app shows this file in "What's new". The
 technical history is in CHANGELOG.md. Keep every language file in step.
 
+## [0.5.1] - 2026-12-22
+
+- Duplicate an alarm or skip its next ring: long-press the alarm and open the ⋮ menu.
+- Menus with icons and larger text.
+- "What's new" is now in the app language.
+- If you are using the phone when the alarm rings, the notification has the alarm's color: tap it to open the alarm.
+
 ## [0.5.0] - 2026-12-20
 
 - Briefing voice: choose the voice and the speed, and test it in the options.

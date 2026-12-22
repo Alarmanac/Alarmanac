@@ -22,7 +22,7 @@ review is all the payment I need. 🙂
 
 *Alarmanac is an independent project and is not affiliated with or endorsed by Google.*
 
-> **Status:** version 0.5.0. What comes next is in
+> **Status:** version 0.5.1. What comes next is in
 > [docs/ROADMAP.md](docs/ROADMAP.md). Not yet published on a store.
 
 ## Features
@@ -44,7 +44,8 @@ Working now:
   or turning on an alarm; one-time alarms show their day.
 - A silent notification before each alarm (30 minutes, 1 or 2 hours before, or off)
   with a Skip button; a skipped ring can be restored from the list.
-- Long press to select alarms and delete several at once, with Undo.
+- Long press to select alarms and delete, duplicate or skip the next ring of several at
+  once, with Undo.
 - Alarms are scheduled again after a reboot, a clock or time-zone change and an
   app update.
 - Banners on the alarm list when a setting stops alarms from working properly
@@ -72,7 +73,7 @@ Working now:
   you would like to improve it, just send an email to <alarmanac@gmail.com> and I will
   fix it right away. Thank you!
 
-## Known limitations (0.5.0)
+## Known limitations (0.5.1)
 
 - If Alarmanac's notifications are blocked, the alarm still sounds but the ring
   screen cannot open by itself: open the app to reach Dismiss and Snooze.

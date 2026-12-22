@@ -2,6 +2,13 @@
 
 Kurze Hinweise für Nutzer, ein Abschnitt pro Version (siehe en-US.md).
 
+## [0.5.1] - 2026-12-22
+
+- Wecker duplizieren oder das nächste Klingeln überspringen: Wecker lange drücken und das Menü ⋮ öffnen.
+- Menüs mit Symbolen und größerer Schrift.
+- „Neuigkeiten“ ist jetzt in der Sprache der App.
+- Wenn du das Handy benutzt, während der Wecker klingelt, hat die Benachrichtigung die Farbe des Weckers: Tippe darauf, um ihn zu öffnen.
+
 ## [0.5.0] - 2026-12-20
 
 - Stimme der Ansage: Stimme und Geschwindigkeit in den Optionen wählen und testen.

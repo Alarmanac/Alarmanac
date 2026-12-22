@@ -2,6 +2,13 @@
 
 Notas breves para los usuarios, una sección por versión (ver en-US.md).
 
+## [0.5.1] - 2026-12-22
+
+- Duplica una alarma o salta su próximo sonido: mantén pulsada la alarma y abre el menú ⋮.
+- Menús con iconos y texto más grande.
+- "Novedades" ahora está en el idioma de la app.
+- Si estás usando el teléfono cuando suena la alarma, la notificación tiene el color de la alarma: tócala para abrirla.
+
 ## [0.5.0] - 2026-12-20
 
 - Voz de la lectura: elige la voz y la velocidad, y pruébala en las opciones.

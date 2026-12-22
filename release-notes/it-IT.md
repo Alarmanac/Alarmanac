@@ -2,6 +2,13 @@
 
 Note brevi per gli utenti, una sezione per versione (vedi en-US.md).
 
+## [0.5.1] - 2026-12-22
+
+- Duplica una sveglia o salta il suo prossimo squillo: tieni premuta la sveglia e apri il menu ⋮.
+- Menu con icone e testo più grande.
+- "Novità" ora è nella lingua dell'app.
+- Se stai usando il telefono quando suona la sveglia, la notifica ha il colore della sveglia: toccala per aprirla.
+
 ## [0.5.0] - 2026-12-20
 
 - Voce della lettura: scegli la voce e la velocità e provala nelle opzioni.

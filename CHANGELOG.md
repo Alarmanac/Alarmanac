@@ -6,6 +6,8 @@ project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-22
+
 ### Added
 
 - "Duplicate" and "Skip next ring" in the ⋮ menu of the list selection (long press on

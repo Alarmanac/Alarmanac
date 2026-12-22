@@ -2,6 +2,13 @@
 
 Notes courtes pour les utilisateurs, une section par version (voir en-US.md).
 
+## [0.5.1] - 2026-12-22
+
+- Dupliquez une alarme ou ignorez sa prochaine sonnerie : appuyez longuement sur l'alarme et ouvrez le menu ⋮.
+- Menus avec icônes et texte plus grand.
+- « Nouveautés » est maintenant dans la langue de l'application.
+- Si vous utilisez le téléphone quand l'alarme sonne, la notification prend la couleur de l'alarme : appuyez dessus pour l'ouvrir.
+
 ## [0.5.0] - 2026-12-20
 
 - Voix de la lecture : choisissez la voix et la vitesse, et testez-la dans les options.

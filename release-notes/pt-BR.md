@@ -2,6 +2,13 @@
 
 Notas curtas para os usuários, uma seção por versão (veja en-US.md).
 
+## [0.5.1] - 2026-12-22
+
+- Duplique um alarme ou pule o próximo toque: mantenha o alarme pressionado e abra o menu ⋮.
+- Menus com ícones e texto maior.
+- "Novidades" agora está no idioma do app.
+- Se você estiver usando o celular quando o alarme tocar, a notificação tem a cor do alarme: toque nela para abri-lo.
+
 ## [0.5.0] - 2026-12-20
 
 - Voz da leitura: escolha a voz e a velocidade e teste nas opções.

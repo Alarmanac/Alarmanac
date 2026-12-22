@@ -78,7 +78,7 @@ Released 2026-12-16 (0.3.1 the same day: release build fix). The widgets moved t
 - Open: on a Samsung phone the app sees only Google's speech engine, not Samsung's
   (cause not investigated, decided 2026-12-20).
 
-## 0.5.1 — In progress
+## 0.5.1 — Done (2026-12-22)
 
 - "What's new" in the app language.
 - "Duplicate" and "Skip next ring" from the list selection (decided 2026-12-20: ⋮ menu
