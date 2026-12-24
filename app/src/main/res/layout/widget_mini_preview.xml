@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mini widget as shown in the launcher's widget list: the drawing with a sample time. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="2dp">
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="fitCenter"
+        android:src="@drawable/widget_mini_clock"
+        android:importantForAccessibility="no" />
+
+    <TextView
+        style="@style/Widget.Alarmanac.ClockText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginTop="4dp"
+        android:text="@string/widget_mini_preview_time"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+</FrameLayout>

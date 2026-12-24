@@ -257,6 +257,9 @@
         <item quantity="many">%1$s alle %2$s</item>
         <item quantity="other">%1$s alle %2$s</item>
     </plurals>
+    <string name="widget_mini_label">Prossima sveglia</string>
+    <string name="widget_mini_description">L\'ora della prossima sveglia</string>
+    <string name="widget_mini_no_alarm">Nessuna sveglia attiva</string>
     <!-- Banners above the alarm list when the briefing voice has a problem -->
     <string name="voice_issue_no_engine">Nessun motore vocale funziona: la lettura degli impegni non è possibile.</string>
     <string name="voice_issue_no_voice">Nessuna voce in %1$s funziona senza internet: gli impegni potrebbero essere letti in un\'altra lingua o non essere letti.</string>

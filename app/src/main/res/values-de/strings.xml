@@ -240,6 +240,9 @@
         <item quantity="one">%1$s um %2$s</item>
         <item quantity="other">%1$s um %2$s</item>
     </plurals>
+    <string name="widget_mini_label">Nächster Wecker</string>
+    <string name="widget_mini_description">Die Uhrzeit deines nächsten Weckers</string>
+    <string name="widget_mini_no_alarm">Kein Wecker aktiv</string>
     <!-- Banners above the alarm list when the briefing voice has a problem -->
     <string name="voice_issue_no_engine">Keine Sprachausgabe funktioniert: Die Ansage ist nicht möglich.</string>
     <string name="voice_issue_no_voice">Keine Stimme auf %1$s funktioniert ohne Internet: Die Ansage erfolgt eventuell in einer anderen Sprache oder gar nicht.</string>

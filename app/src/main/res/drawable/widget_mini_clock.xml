@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Alarm clock drawing of the mini widget (original, made for Alarmanac): white bells,
+     ring and legs, a face in the blue of the app icon and a soft shadow. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Shadow -->
+    <path
+        android:fillColor="#46000000"
+        android:pathData="M6.5,27.5 a18,18 0 1,0 36,0 a18,18 0 1,0 -36,0 z" />
+    <!-- Bells -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M4,15 Q4,4 16,4 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M44,15 Q44,4 32,4 Z" />
+    <!-- Legs -->
+    <path
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:pathData="M13,40 L9,45 M35,40 L39,45" />
+    <!-- Ring and face -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M6,26 a18,18 0 1,0 36,0 a18,18 0 1,0 -36,0 z" />
+    <path
+        android:fillColor="@color/ic_launcher_background"
+        android:pathData="M9,26 a15,15 0 1,0 30,0 a15,15 0 1,0 -30,0 z" />
+</vector>

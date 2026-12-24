@@ -87,10 +87,14 @@ Released 2026-12-16 (0.3.1 the same day: release build fix). The widgets moved t
 - Colored ringing notification with "Tap to open" (approved 2026-12-22; Snooze stays
   before Dismiss, as in Google Clock).
 
+## Next — In progress
+
+- Second widget "Next alarm" (1x1, approved 2026-12-24): an alarm-clock drawing with the
+  time of the next alarm on its face, the short weekday or date above it when the alarm
+  is not today or tomorrow, "--:--" when no alarm is on; a tap opens Alarmanac.
+
 ## Ideas not scheduled yet
 
-- Second widget (asked 2026-12-21, to plan together): a small alarm-clock drawing with the
-  time of the next alarm on it, no clock, to place under the system clock widget.
 - Optional "first event tomorrow" at the end of the briefing.
 - Configurable snooze length.
 - Pick any audio file as the alarm sound (system file picker + persistable URI

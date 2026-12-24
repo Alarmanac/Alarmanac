@@ -11,6 +11,7 @@ import io.github.alarmanac.app.ui.ring.RingActivity
 import io.github.alarmanac.app.ui.AlarmanacApp
 import io.github.alarmanac.app.ui.setAlarmanacContent
 import io.github.alarmanac.app.widget.ClockWidgetProvider
+import io.github.alarmanac.app.widget.MiniWidgetProvider
 import kotlinx.coroutines.launch
 
 /**
@@ -31,8 +32,9 @@ class MainActivity : ComponentActivity() {
 
     override fun onStop() {
         super.onStop()
-        // The app language or time format may have changed: redraw the clock widget.
+        // The app language or time format may have changed: redraw the widgets.
         ClockWidgetProvider.requestUpdate(this)
+        MiniWidgetProvider.requestUpdate(this)
     }
 
     /**

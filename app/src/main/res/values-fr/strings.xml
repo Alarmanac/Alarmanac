@@ -253,6 +253,9 @@
         <item quantity="many">%1$s à %2$s</item>
         <item quantity="other">%1$s à %2$s</item>
     </plurals>
+    <string name="widget_mini_label">Prochaine alarme</string>
+    <string name="widget_mini_description">L\'heure de votre prochaine alarme</string>
+    <string name="widget_mini_no_alarm">Aucune alarme activée</string>
     <!-- Banners above the alarm list when the briefing voice has a problem -->
     <string name="voice_issue_no_engine">Aucun moteur vocal ne fonctionne\u00A0: la lecture est impossible.</string>
     <string name="voice_issue_no_voice">Aucune voix en %1$s ne fonctionne sans internet\u00A0: la lecture pourrait se faire dans une autre langue, ou pas du tout.</string>

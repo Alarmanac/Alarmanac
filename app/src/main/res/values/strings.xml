@@ -259,6 +259,12 @@
         <item quantity="one">%1$s at %2$s</item>
         <item quantity="other">%1$s at %2$s</item>
     </plurals>
+    <!-- Mini widget (one cell): the next alarm above an alarm clock drawing -->
+    <string name="widget_mini_label">Next alarm</string>
+    <string name="widget_mini_description">The time of your next alarm</string>
+    <string name="widget_mini_none" translatable="false">--:--</string>
+    <string name="widget_mini_preview_time" translatable="false">7:00</string>
+    <string name="widget_mini_no_alarm">No alarm on</string>
     <!-- Banners above the alarm list when the briefing voice has a problem -->
     <string name="voice_issue_no_engine">No speech engine works: the briefing cannot be read.</string>
     <!-- %1$s: the app language, e.g. "Italian" -->

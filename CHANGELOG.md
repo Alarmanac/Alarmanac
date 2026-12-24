@@ -6,6 +6,11 @@ project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- A second home screen widget, "Next alarm" (1x1): an alarm clock with the time of the next
+  alarm on its face, the day above it when the alarm is not today or tomorrow.
+
 ## [0.5.1] - 2026-12-22
 
 ### Added

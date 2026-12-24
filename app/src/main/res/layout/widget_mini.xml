@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mini widget (1x1): an alarm clock drawing with the time of the next Alarmanac alarm on
+     its face. The app draws both into one bitmap, because widgets cannot draw outlined
+     text and the text must sit on the face at any widget size. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_mini_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="2dp">
+
+    <ImageView
+        android:id="@+id/widget_mini_image"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="fitCenter"
+        android:src="@drawable/widget_mini_clock"
+        android:importantForAccessibility="no" />
+</FrameLayout>

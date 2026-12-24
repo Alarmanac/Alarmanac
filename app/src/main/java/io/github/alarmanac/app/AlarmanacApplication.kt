@@ -28,6 +28,7 @@ import io.github.alarmanac.app.speech.TtsVoiceCatalog
 import io.github.alarmanac.app.speech.VoiceIssue
 import io.github.alarmanac.app.speech.voiceIssue
 import io.github.alarmanac.app.widget.ClockWidgetProvider
+import io.github.alarmanac.app.widget.MiniWidgetProvider
 import java.io.File
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -47,7 +48,10 @@ class AlarmanacApplication : Application() {
             clock = SystemExactAlarmClock(this),
             notices = SystemUpcomingNotices(this),
             noticeMinutes = { settingsRepository.settings.first().upcomingNoticeMinutes },
-            afterChange = { ClockWidgetProvider.requestUpdate(this) },
+            afterChange = {
+                ClockWidgetProvider.requestUpdate(this)
+                MiniWidgetProvider.requestUpdate(this)
+            },
         )
     }
 
