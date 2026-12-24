@@ -4,6 +4,11 @@ Short notes for users, one section per version. The newest section is pasted int
 Play Console ("Release notes") and the app shows this file in "What's new". The
 technical history is in CHANGELOG.md. Keep every language file in step.
 
+## [0.6.0] - 2026-12-24
+
+- New 1x1 home screen widget "Next alarm": a small alarm clock with the time of your next alarm.
+- Tidier options: each option shows its current value; tap it to change it in a small window, including the calendars to read.
+
 ## [0.5.1] - 2026-12-22
 
 - Duplicate an alarm or skip its next ring: long-press the alarm and open the ⋮ menu.

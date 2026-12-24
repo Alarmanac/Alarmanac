@@ -2,6 +2,11 @@
 
 Note brevi per gli utenti, una sezione per versione (vedi en-US.md).
 
+## [0.6.0] - 2026-12-24
+
+- Nuovo widget 1x1 "Prossima sveglia": una piccola sveglia con l'ora della tua prossima sveglia.
+- Opzioni più ordinate: ogni opzione mostra il valore scelto; toccala per cambiarlo in una piccola finestra, compresi i calendari da leggere.
+
 ## [0.5.1] - 2026-12-22
 
 - Duplica una sveglia o salta il suo prossimo squillo: tieni premuta la sveglia e apri il menu ⋮.

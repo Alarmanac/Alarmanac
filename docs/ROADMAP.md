@@ -87,11 +87,13 @@ Released 2026-12-16 (0.3.1 the same day: release build fix). The widgets moved t
 - Colored ringing notification with "Tap to open" (approved 2026-12-22; Snooze stays
   before Dismiss, as in Google Clock).
 
-## Next — In progress
+## 0.6.0 — Done (2026-12-24)
 
 - Second widget "Next alarm" (1x1, approved 2026-12-24): an alarm-clock drawing with the
   time of the next alarm on its face, the short weekday or date above it when the alarm
   is not today or tomorrow, "--:--" when no alarm is on; a tap opens Alarmanac.
+- Options as rows with the current value; a tap opens a dialog with the choices, the
+  calendars to read included (approved 2026-12-24, after the stock clock app settings).
 
 ## Ideas not scheduled yet
 

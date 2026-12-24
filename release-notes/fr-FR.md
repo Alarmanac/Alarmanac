@@ -2,6 +2,11 @@
 
 Notes courtes pour les utilisateurs, une section par version (voir en-US.md).
 
+## [0.6.0] - 2026-12-24
+
+- Nouveau widget 1x1 « Prochaine alarme » : un petit réveil avec l'heure de votre prochaine alarme.
+- Options plus claires : chaque option affiche sa valeur actuelle ; touchez-la pour la modifier dans une petite fenêtre, y compris les calendriers à lire.
+
 ## [0.5.1] - 2026-12-22
 
 - Dupliquez une alarme ou ignorez sa prochaine sonnerie : appuyez longuement sur l'alarme et ouvrez le menu ⋮.

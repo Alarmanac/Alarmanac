@@ -2,6 +2,11 @@
 
 Kurze Hinweise für Nutzer, ein Abschnitt pro Version (siehe en-US.md).
 
+## [0.6.0] - 2026-12-24
+
+- Neues 1x1-Widget „Nächster Wecker“: ein kleiner Wecker mit der Uhrzeit deines nächsten Weckers.
+- Übersichtlichere Optionen: Jede Option zeigt ihren aktuellen Wert; tippe darauf, um ihn in einem kleinen Fenster zu ändern, auch die vorgelesenen Kalender.
+
 ## [0.5.1] - 2026-12-22
 
 - Wecker duplizieren oder das nächste Klingeln überspringen: Wecker lange drücken und das Menü ⋮ öffnen.
