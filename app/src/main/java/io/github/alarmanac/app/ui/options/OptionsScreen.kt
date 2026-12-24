@@ -3,20 +3,16 @@ package io.github.alarmanac.app.ui.options
 import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -25,15 +21,14 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import io.github.alarmanac.app.R
@@ -53,7 +48,8 @@ fun OptionsScreen(
     onThemeModeChange: (ThemeMode) -> Unit,
     onUpcomingNoticeChange: (Int) -> Unit,
     calendars: CalendarsState,
-    onOpenCalendars: () -> Unit,
+    onCalendarsConfirm: (excluded: Set<Long>) -> Unit,
+    onRequestCalendarAccess: () -> Unit,
     voice: VoiceUiState,
     voiceLanguage: Locale,
     voiceActions: VoiceActions,
@@ -92,7 +88,7 @@ fun OptionsScreen(
                 .verticalScroll(scroll)
                 .padding(vertical = 8.dp),
         ) {
-            ChoiceGroup(
+            ChoiceRow(
                 title = R.string.options_time_format,
                 choices = listOf(
                     TimeFormat.SYSTEM to R.string.options_same_as_system,
@@ -102,7 +98,7 @@ fun OptionsScreen(
                 selected = settings.timeFormat,
                 onSelect = onTimeFormatChange,
             )
-            ChoiceGroup(
+            ChoiceRow(
                 title = R.string.options_theme,
                 choices = listOf(
                     ThemeMode.SYSTEM to R.string.options_same_as_system,
@@ -112,7 +108,7 @@ fun OptionsScreen(
                 selected = settings.themeMode,
                 onSelect = onThemeModeChange,
             )
-            ChoiceGroup(
+            ChoiceRow(
                 title = R.string.options_upcoming,
                 choices = listOf(
                     0 to R.string.options_upcoming_off,
@@ -124,7 +120,20 @@ fun OptionsScreen(
                 onSelect = onUpcomingNoticeChange,
             )
             SectionTitle(R.string.options_briefing)
-            CalendarsEntry(calendars, settings.excludedCalendarIds, onClick = onOpenCalendars)
+            var calendarsOpen by rememberSaveable { mutableStateOf(false) }
+            CalendarsEntry(calendars, settings.excludedCalendarIds, onClick = { calendarsOpen = true })
+            if (calendarsOpen) {
+                CalendarsDialog(
+                    state = calendars,
+                    excluded = settings.excludedCalendarIds,
+                    onConfirm = {
+                        onCalendarsConfirm(it)
+                        calendarsOpen = false
+                    },
+                    onRequestCalendarAccess = onRequestCalendarAccess,
+                    onDismiss = { calendarsOpen = false },
+                )
+            }
             Column(modifier = Modifier.onGloballyPositioned { voiceTop = it.positionInParent().y.toInt() }) {
                 VoiceSection(voice, voiceLanguage, voiceActions)
             }
@@ -154,44 +163,41 @@ private fun SectionTitle(@StringRes title: Int) {
 }
 
 /**
- * A titled list of radio buttons. `<T>` makes it generic: the same composable works
- * for [TimeFormat] and [ThemeMode].
+ * One option as a row: its name and, below, the chosen value. A tap opens a dialog with
+ * all the choices. `<T>` makes it generic: the same composable works for [TimeFormat],
+ * [ThemeMode] and the notice minutes.
  */
 @Composable
-private fun <T> ChoiceGroup(
+private fun <T> ChoiceRow(
     @StringRes title: Int,
     choices: List<Pair<T, Int>>,
     selected: T,
     onSelect: (T) -> Unit,
 ) {
-    SectionTitle(title)
-    // selectableGroup + selectable: screen readers announce "1 of 3, selected".
-    Column(modifier = Modifier.selectableGroup()) {
-        choices.forEach { (value, label) ->
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .selectable(
-                        selected = value == selected,
-                        onClick = { onSelect(value) },
-                        role = Role.RadioButton,
-                    )
-                    .padding(horizontal = 16.dp, vertical = 4.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                RadioButton(selected = value == selected, onClick = null)
-                Text(
-                    text = stringResource(label),
-                    style = MaterialTheme.typography.bodyLarge,
-                    modifier = Modifier.padding(start = 16.dp),
-                )
-            }
-        }
+    var open by rememberSaveable { mutableStateOf(false) }
+    val labels = choices.map { (value, label) -> value to stringResource(label) }
+    ValueRow(
+        label = stringResource(title),
+        value = labels.firstOrNull { it.first == selected }?.second,
+        onClick = { open = true },
+    )
+    if (open) {
+        ChoiceDialog(
+            title = stringResource(title),
+            choices = labels,
+            selected = selected,
+            onSelect = {
+                onSelect(it)
+                open = false
+            },
+            onDismiss = { open = false },
+        )
     }
 }
 
+
 /**
- * "Select calendars" row; its second line says how many calendars are read, or that
+ * "Calendars to read" row; its second line says how many calendars are read, or that
  * calendar access is missing.
  */
 @Composable
@@ -210,20 +216,8 @@ private fun CalendarsEntry(calendars: CalendarsState, excluded: Set<Long>, onCli
             }
         }
     }
-    // A filled button like "Save" and "Test the voice"; the summary above it says what is read.
-    Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
-        if (summary != null) {
-            Text(
-                text = summary,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(bottom = 8.dp),
-            )
-        }
-        Button(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
-            Text(stringResource(R.string.options_select_calendars))
-        }
-    }
+    // A row like the other options: a tap opens the calendars dialog.
+    ValueRow(label = stringResource(R.string.options_calendars), value = summary, onClick = onClick)
 }
 
 @Preview(showBackground = true)
@@ -238,7 +232,8 @@ private fun OptionsScreenPreview() {
             calendars = CalendarsState.Loaded(
                 listOf(DeviceCalendar(id = 1, name = "Personal", account = "me@example.com", color = 0xFF3F51B5.toInt())),
             ),
-            onOpenCalendars = {},
+            onCalendarsConfirm = {},
+            onRequestCalendarAccess = {},
             voice = VoiceUiState(loading = false),
             voiceLanguage = Locale.ITALY,
             voiceActions = VoiceActions({}, {}, {}, {}),

@@ -13,6 +13,7 @@ onFlowComplete:
       when:
         notVisible: "Avviso prima della sveglia"
       file: common/open_options.yaml
+  - tapOn: "Avviso prima della sveglia"
   - tapOn: "1 ora prima"
   - pressKey: Back
   - runFlow: common/delete_test_alarms.yaml
@@ -27,6 +28,7 @@ onFlowComplete:
 - runFlow: common/open_upcoming_notification.yaml
 - pressKey: Back
 - runFlow: common/open_options.yaml
+- tapOn: "Avviso prima della sveglia"
 - tapOn: "Disattivato"
 - pressKey: Back
 - swipe:

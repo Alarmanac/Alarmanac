@@ -14,14 +14,10 @@ import io.github.alarmanac.app.data.AppSettings
 import io.github.alarmanac.app.data.SettingsRepository
 import io.github.alarmanac.app.data.ThemeMode
 import io.github.alarmanac.app.data.TimeFormat
-import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharedFlow
-import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -50,11 +46,6 @@ class OptionsViewModel(
     private val _calendars = MutableStateFlow<CalendarsState>(CalendarsState.Loading)
     val calendars: StateFlow<CalendarsState> = _calendars.asStateFlow()
 
-    // A one-off event, not state: the screen shows a message once when the user
-    // unticks the last calendar, and not again when it is reopened.
-    private val _allCalendarsOff = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
-    val allCalendarsOff: SharedFlow<Unit> = _allCalendarsOff.asSharedFlow()
-
     fun setTimeFormat(format: TimeFormat) {
         viewModelScope.launch { repository.setTimeFormat(format) }
     }
@@ -82,14 +73,15 @@ class OptionsViewModel(
         }
     }
 
-    /** Turns the briefing on ([read] true) or off for one calendar. */
-    fun setCalendarRead(calendarId: Long, read: Boolean) {
+    /**
+     * Stores the calendars the briefing skips, as confirmed with OK in the calendars
+     * dialog. Ids that are no longer on the device are dropped, so the stored set does
+     * not keep growing with removed calendars. Ignored until the list is loaded.
+     */
+    fun setExcludedCalendars(excluded: Set<Long>) {
         val listed = (_calendars.value as? CalendarsState.Loaded)?.calendars ?: return
         viewModelScope.launch {
-            val current = repository.settings.first().excludedCalendarIds
-            val updated = updatedExclusions(current, listed.mapTo(mutableSetOf()) { it.id }, calendarId, read)
-            repository.setExcludedCalendars(updated)
-            if (!read && allCalendarsOff(listed, updated)) _allCalendarsOff.tryEmit(Unit)
+            repository.setExcludedCalendars(excluded intersect listed.mapTo(mutableSetOf()) { it.id })
         }
     }
 

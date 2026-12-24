@@ -198,7 +198,6 @@
     <string name="options_calendars_none">No calendars on this phone.</string>
     <string name="options_calendars_all_off">No calendar selected: the alarm will say that you have no events.</string>
     <string name="options_briefing">Calendar briefing</string>
-    <string name="options_select_calendars">Select calendars</string>
     <string name="options_calendars_all">All calendars</string>
     <string name="options_calendars_none_ticked">No calendar</string>
     <string name="options_calendars_no_access_short">Calendar access not allowed</string>

@@ -31,7 +31,6 @@ import io.github.alarmanac.app.ui.info.bugReportUrl
 import io.github.alarmanac.app.ui.info.currentBugReportInfo
 import io.github.alarmanac.app.ui.info.openContactEmail
 import io.github.alarmanac.app.ui.info.openInBrowser
-import io.github.alarmanac.app.ui.options.CalendarsScreen
 import io.github.alarmanac.app.ui.options.OptionsScreen
 import io.github.alarmanac.app.ui.options.OptionsViewModel
 import io.github.alarmanac.app.ui.options.VoiceActions
@@ -49,7 +48,7 @@ import java.time.ZoneId
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-private enum class Page { LIST, OPTIONS, CALENDARS, INFO, CHANGELOG }
+private enum class Page { LIST, OPTIONS, INFO, CHANGELOG }
 
 /** Explains what "Report a bug" does before leaving the app. */
 @Composable
@@ -130,8 +129,7 @@ fun AlarmanacApp() {
     }
 
     val id = editingId
-    if (id == null && (page == Page.OPTIONS || page == Page.CALENDARS)) {
-        // Both pages share one OptionsViewModel (it lives as long as the activity).
+    if (id == null && page == Page.OPTIONS) {
         val optionsViewModel: OptionsViewModel = viewModel(factory = OptionsViewModel.Factory)
         val settings by optionsViewModel.settings.collectAsStateWithLifecycle()
         val calendars by optionsViewModel.calendars.collectAsStateWithLifecycle()
@@ -140,47 +138,37 @@ fun AlarmanacApp() {
             optionsViewModel.refreshCalendars()
             onPauseOrDispose {}
         }
-        if (page == Page.OPTIONS) {
-            val voiceViewModel: VoiceOptionsViewModel = viewModel(factory = VoiceOptionsViewModel.Factory)
-            val voice by voiceViewModel.state.collectAsStateWithLifecycle()
-            // Also after returning from the store, where a voice may have been
-            // installed. Leaving Options stops "Test the voice".
-            LifecycleResumeEffect(voiceViewModel) {
-                voiceViewModel.refresh()
-                onPauseOrDispose { voiceViewModel.stopTest() }
-            }
-            OptionsScreen(
-                voice = voice,
-                voiceLanguage = LocalConfiguration.current.locales[0],
-                voiceActions = VoiceActions(
-                    onSelectVoice = voiceViewModel::selectVoice,
-                    onRateChange = voiceViewModel::setRate,
-                    onTest = voiceViewModel::testVoice,
-                    onDownloadVoices = { openVoicesStorePage(context) },
-                ),
-                settings = settings,
-                onTimeFormatChange = optionsViewModel::setTimeFormat,
-                onThemeModeChange = optionsViewModel::setThemeMode,
-                onUpcomingNoticeChange = optionsViewModel::setUpcomingNoticeMinutes,
-                calendars = calendars,
-                onOpenCalendars = { page = Page.CALENDARS },
-                onBack = { page = Page.LIST },
-                scrollToVoice = optionsAtVoice,
-                onScrolledToVoice = { optionsAtVoice = false },
-            )
-        } else {
-            CalendarsScreen(
-                state = calendars,
-                excluded = settings?.excludedCalendarIds.orEmpty(),
-                allCalendarsOff = optionsViewModel.allCalendarsOff,
-                onCalendarReadChange = optionsViewModel::setCalendarRead,
-                onRequestCalendarAccess = {
-                    onCalendarResult = { granted -> if (granted) optionsViewModel.refreshCalendars() }
-                    requestCalendarPermission()
-                },
-                onBack = { page = Page.OPTIONS },
-            )
+        val voiceViewModel: VoiceOptionsViewModel = viewModel(factory = VoiceOptionsViewModel.Factory)
+        val voice by voiceViewModel.state.collectAsStateWithLifecycle()
+        // Also after returning from the store, where a voice may have been
+        // installed. Leaving Options stops "Test the voice".
+        LifecycleResumeEffect(voiceViewModel) {
+            voiceViewModel.refresh()
+            onPauseOrDispose { voiceViewModel.stopTest() }
         }
+        OptionsScreen(
+            voice = voice,
+            voiceLanguage = LocalConfiguration.current.locales[0],
+            voiceActions = VoiceActions(
+                onSelectVoice = voiceViewModel::selectVoice,
+                onRateChange = voiceViewModel::setRate,
+                onTest = voiceViewModel::testVoice,
+                onDownloadVoices = { openVoicesStorePage(context) },
+            ),
+            settings = settings,
+            onTimeFormatChange = optionsViewModel::setTimeFormat,
+            onThemeModeChange = optionsViewModel::setThemeMode,
+            onUpcomingNoticeChange = optionsViewModel::setUpcomingNoticeMinutes,
+            calendars = calendars,
+            onCalendarsConfirm = optionsViewModel::setExcludedCalendars,
+            onRequestCalendarAccess = {
+                onCalendarResult = { granted -> if (granted) optionsViewModel.refreshCalendars() }
+                requestCalendarPermission()
+            },
+            onBack = { page = Page.LIST },
+            scrollToVoice = optionsAtVoice,
+            onScrolledToVoice = { optionsAtVoice = false },
+        )
     } else if (id == null && page == Page.INFO) {
         InfoScreen(
             versionName = BuildConfig.VERSION_NAME,

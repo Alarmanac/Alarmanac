@@ -199,7 +199,6 @@
     <string name="options_calendars_none">Nenhuma agenda neste celular.</string>
     <string name="options_calendars_all_off">Nenhuma agenda selecionada: o alarme vai dizer que você não tem compromissos.</string>
     <string name="options_briefing">Leitura dos compromissos</string>
-    <string name="options_select_calendars">Selecionar agendas</string>
     <string name="options_calendars_all">Todas as agendas</string>
     <string name="options_calendars_none_ticked">Nenhuma agenda</string>
     <string name="options_calendars_no_access_short">Acesso à agenda não permitido</string>

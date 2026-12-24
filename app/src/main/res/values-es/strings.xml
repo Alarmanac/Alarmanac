@@ -198,7 +198,6 @@
     <string name="options_calendars_none">No hay calendarios en este teléfono.</string>
     <string name="options_calendars_all_off">Ningún calendario seleccionado: la alarma dirá que no tienes eventos.</string>
     <string name="options_briefing">Lectura de eventos</string>
-    <string name="options_select_calendars">Seleccionar calendarios</string>
     <string name="options_calendars_all">Todos los calendarios</string>
     <string name="options_calendars_none_ticked">Ningún calendario</string>
     <string name="options_calendars_no_access_short">Acceso al calendario no permitido</string>

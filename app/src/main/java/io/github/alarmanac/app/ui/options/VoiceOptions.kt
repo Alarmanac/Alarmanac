@@ -136,7 +136,7 @@ private fun voiceLabel(index: Int, voices: List<VoiceInfo>): String {
 
 /** A row with a label and, below it, the current value; opens a choice when tapped. */
 @Composable
-private fun ValueRow(label: String, value: String?, onClick: () -> Unit) {
+internal fun ValueRow(label: String, value: String?, onClick: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -190,11 +190,11 @@ private fun SpeechRate.label(): Int = when (this) {
 
 /** A dialog with one radio button per choice; picking one closes it. */
 @Composable
-private fun ChoiceDialog(
+internal fun <T> ChoiceDialog(
     title: String,
-    choices: List<Pair<String?, String>>,
-    selected: String?,
-    onSelect: (String?) -> Unit,
+    choices: List<Pair<T, String>>,
+    selected: T,
+    onSelect: (T) -> Unit,
     onDismiss: () -> Unit,
 ) {
     AlertDialog(

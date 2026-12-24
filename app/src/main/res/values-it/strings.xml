@@ -200,7 +200,6 @@
     <string name="options_calendars_none">Nessun calendario su questo telefono.</string>
     <string name="options_calendars_all_off">Nessun calendario selezionato: la sveglia dirà che non hai impegni.</string>
     <string name="options_briefing">Lettura impegni</string>
-    <string name="options_select_calendars">Seleziona calendari</string>
     <string name="options_calendars_all">Tutti i calendari</string>
     <string name="options_calendars_none_ticked">Nessun calendario</string>
     <string name="options_calendars_no_access_short">Accesso al calendario non consentito</string>

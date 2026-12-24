@@ -11,6 +11,12 @@ project uses [Semantic Versioning](https://semver.org/).
 - A second home screen widget, "Next alarm" (1x1): an alarm clock with the time of the next
   alarm on its face, the day above it when the alarm is not today or tomorrow.
 
+### Changed
+
+- Options look like the stock clock app settings: each option is a row with its current
+  value, and a tap opens a dialog with the choices. The calendars to read are picked in a
+  dialog too, confirmed with OK.
+
 ## [0.5.1] - 2026-12-22
 
 ### Added

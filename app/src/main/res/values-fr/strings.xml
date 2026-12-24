@@ -197,7 +197,6 @@
     <string name="options_calendars_none">Aucun agenda sur ce téléphone.</string>
     <string name="options_calendars_all_off">Aucun agenda sélectionné\u00A0: l\'alarme dira que vous n\'avez aucun événement.</string>
     <string name="options_briefing">Lecture des événements</string>
-    <string name="options_select_calendars">Choisir les agendas</string>
     <string name="options_calendars_all">Tous les agendas</string>
     <string name="options_calendars_none_ticked">Aucun agenda</string>
     <string name="options_calendars_no_access_short">Accès à l\'agenda non autorisé</string>

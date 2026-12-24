@@ -186,7 +186,6 @@
     <string name="options_calendars_none">Keine Kalender auf diesem Smartphone.</string>
     <string name="options_calendars_all_off">Kein Kalender ausgewählt: Der Wecker sagt, dass du keine Termine hast.</string>
     <string name="options_briefing">Terminansage</string>
-    <string name="options_select_calendars">Kalender auswählen</string>
     <string name="options_calendars_all">Alle Kalender</string>
     <string name="options_calendars_none_ticked">Kein Kalender</string>
     <string name="options_calendars_no_access_short">Kalenderzugriff nicht erlaubt</string>

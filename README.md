@@ -59,9 +59,11 @@ Working now:
   app language, set the speed and test it. Only offline voices are used; if there is
   none, a warning above the alarms leads to a button that opens the voices on Google
   Play.
-- Home screen clock widget with the date and the next alarm; resizable.
+- Home screen widgets: a resizable clock with the date and the next alarm, and a 1x1
+  alarm clock with the time of the next alarm.
 - Options: 12/24-hour format and light/dark theme, each "Same as system" by default,
-  and "Select calendars" to choose which calendars the briefing reads.
+  and "Calendars to read" to choose which calendars the briefing reads; each option
+  opens a dialog with the choices.
 - Info screen with version, "What's new" (short release notes in the app language)
   and source code link; "Report a bug" opens the GitHub issue form in the browser;
   "Email" writes to the project.
